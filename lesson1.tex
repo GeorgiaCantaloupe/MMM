@@ -1,0 +1,204 @@
+\lesson{1}
+
+% Transcribed from handwritten notes (OCR quality limited)
+% Prof. E. Cirillo, A. Barra
+% M.M.M. (Mathematical Methods)
+
+\subsection{Definizioni}
+njhbhbjhbjhbjbjhbjhbjhbjhbjhbjhbsdfsdsd
+
+\begin{definition}[Soluzione di un'equazione differenziale]
+    Sia $\Omega$ un aperto di $\mathbb{R}^{n+1}$ e sia $F : \Omega \to \mathbb{R}$ una funzione continua. 
+    Una funzione continua e tale che definisca un' equazione differenziale di ordine (n):
+    \begin{equation}
+    F(t, x, x', x'', \ldots, x^{(n)}) = 0
+    \end{equation}
+    allora la funzione $x : I \to \mathbb{R}$ di classe $C^n(I)$,
+    con $I$ intervallo di $\mathbb{R}$,
+    Si dice "soluzione Locale" se per ogni $t \in I$ si ha:
+    \begin{equation}
+    (t, x(t), x'(t), \ldots, x^{(n)}(t)) \in \Omega
+    \end{equation}
+    e
+    \begin{equation}
+    F(t, x(t), x'(t), \ldots, x^{(n)}(t)) = 0, \quad \forall t \in I
+    \end{equation}
+\end{definition} 
+
+\begin{remark}
+    \begin{equation}
+        \dot{x}^2 + x^2 +1 = 0 \Rightarrow \text{ non ha soluzioni reali}
+    \end{equation}
+\end{remark}
+
+\begin{exercise}
+    Soluzione diretta per integrazione:\\
+    Si consideri l'equazione differenziale:
+\begin{equation}
+        x^{(n)} = 0, \quad t\in \mathbb{R}\\
+        x(t)=c_1 +c_2(t) +c_3t^2 + \ldots + c_nt^{n-1}
+\end{equation}
+    di cui i moti Galileiani sono un esempio concreto:
+\begin{equation}
+        x''(t) = 0 \quad \rightarrow \quad x(t) = v_0t + x_0
+\end{equation}
+\end{exercise}
+
+\begin{remark}
+    Non è detto che se la soluzione esiste allora sia unica.
+    Esempio:
+
+\begin{equation}
+\begin{cases}
+\dot{x}_1 = \tau + c_1 \rightarrow \ddot{x}_1 \cdot t = \dot{x}_1 \\
+\dot{x}_2 = \tau + c_2 \rightarrow \ddot{x}_2 \cdot (-1) = \dot{x}_2 \cdot 1
+\end{cases}
+\end{equation}
+\end{remark}
+
+
+\begin{definition}[Forma Normale]
+    Un'equazione differenziale di ordine n è in forma normale se è scritta come:
+    \begin{equation}
+    x^{(n)} = f(t, x, x', \ldots, x^{(n-1)})
+    \end{equation}
+\end{definition}   
+
+\begin{definition}[Problema di Cauchy]
+    Dati $(\alpha,\beta_0, \ldots. \beta_{n-1})  \in \Omega$,
+    Una soluzione locale del problema di Cauchy è una soluzione
+    $x : I \to \mathbb{R}$ dell'equazione differenziale in forma normale tale che:
+    \begin{equation}
+    \begin{cases}
+    x^i(t=\alpha) = \beta_i \quad i=0, \ldots, n-1
+    \end{cases}
+    \end{equation}
+    E le condizioni: $x^i(t=\alpha)=\beta_i$ si chiamamno "dati di Cauchy"
+\end{definition}
+
+\begin{definition}[Soluzione Massimale]
+    Una soluzione massimale del problma di Cauchy è una soluzione locale su un intervallo
+    $J \subseteq \mathbb{R}$ tale che ogni altra soluzione definita su un intervallo $I \subseteq \mathbb{R}$
+    risulti con $I \subseteq J$.
+\end{definition}
+
+\begin{remark}
+    Insidie da evitare:
+    \begin{equation}
+    \begin{cases}
+        \dot{x} = F(t,x) \rightarrow dx/dt = F(t,x)\\
+        x(\alpha) = \beta\\
+        x(t) \neq \beta + \int_{\alpha}^{t} F(t', x(t')) dt'
+    \end{cases}
+    \end{equation}
+\end{remark}
+ 
+ \begin{example}[Metodo degli Ansatz]
+    Consideriamo l'equazione differenziale(dell' oscillatore armonico):
+  \begin{equation}
+    x'' + x = 0 \quad ma = -kx 
+    \quad \quad a=-x \rightarrow x'' =-x
+  \end{equation}  
+ La sua soluzione generale è:
+ \begin{equation}
+ \begin{aligned}
+ x(t) &= a \cos(t) + b \sin(t)\\
+ x'(t) &= -a \sin(t) + b \cos(t)\\
+ x''(t) &= -a \cos(t) - b \sin(t)\\
+ x'' + x &= -a\cos(t)-b\cos(t)+a\cos(t)+b\sin(t)=0
+ \end{aligned}
+\end{equation}
+\end{example}
+
+\begin{example}[Metodo degli Ansatz parziali]
+    Consideriamo l'equazione differenziale:
+  \begin{equation}
+    x'' + x = \cos(t)
+  \end{equation}  
+Ansatz:
+ \begin{equation}
+ x(t) = a \cos(t) + b \sin(t) + c \cos(2t)
+ \end{equation}
+ Verifica(lasciata al lettore) che se c=-1/3 allora la proposta è soluzione.
+\end{example}
+
+\begin{definition}[Equazione Differenziale Autonoma]
+    In forma normale, un'equazione differenziale si dice autonoma se la funzione in forma normale
+    \begin{equation}
+    x^{(n)} = f(t, x, x', \ldots, x^{(n-1)})
+    \end{equation}
+    se non esiste una $f(t)$ esplicita.
+\end{definition}
+
+
+\begin{theorem}[Traslabilità temporale]
+    Se l'ODE è autonoma, Sia $x \in C^n(I)$ una soluzione locale.
+    Allora anche $y(t) = x(t-T)$ è soluzione.
+\end{theorem}
+
+\begin{proof}[Non Richiesta]
+    Sia $y(t) = x(t-T)$ con $t \in I_T = \{t \in \mathbb{R} : t-T \in I\}$.
+    Allora:
+    \begin{equation}
+    y^{(n)}(t) = x^{(n)}(t-T) = f(x(t-T), x'(t-T), \ldots, x^{(n-1)}(t-T)) = f(y(t), y'(t), \ldots, y^{(n-1)}(t))
+    \end{equation}
+    Quindi y è soluzione dell'equazione differenziale.
+\end{proof}
+
+\begin{example}
+    Consideriamo l'equazione differenziale:
+  \begin{equation}
+    \begin{cases}
+     x'' = 0\\
+     x'(0) = 1\\   
+     x(0)= x_0
+    \end{cases}
+   \end{equation}
+    Allora la soluzione è:
+  \begin{equation}
+    x(t) = t + x_0
+    \end{equation}  
+    metti foto grafico
+ \end{example}
+
+\newpage
+
+ \subsection{Separazione di variabili}
+ \begin{itemize}
+ \item Si consideri un'equazione differenziale autonoma del primo ordine:
+ \item  \begin{equation}
+    \dot{x} = \phi(t)
+    \end{equation}
+ \end{itemize}
+ \begin{equation}
+    dx/dt = \phi(t)\psi(t) \quad \Rightarrow \quad dx/\phi(x) = \psi(t) dt
+ \end{equation}
+ Esempio:\\
+ Detrminiamo la soluzione massimale di $x(t)$ dell'equazione differenziale:
+    \begin{equation}
+        \begin{cases}
+        \dot{x} = xt \quad \rightarrow \quad dx/dt = xt \quad \rightarrow \quad \int_{x_0}^{x_t} dx/x = \int_{x_0}^{t}dt=\\
+        = ln |x(t)/x_0| \Big|_{x_0}^{x_t} = t^2/2  \quad \rightarrow \quad x(t) = x_0 e^{t^2/2} \quad t \in \mathbb{R}\\
+        \end{cases}
+    \end{equation}
+\begin{example}
+    Consideriamo l'equazione differenziale:
+  \begin{equation}
+    \begin{cases}
+     \dot{x}=x^2
+     \dot{x}(t=0) = x_0 >0\\ \quad \rightarrow \quad dx/dt = x^2\\
+    \end{cases}
+   \end{equation}
+    Allora:
+  \begin{equation}
+   dx/x^2=dt \quad \rightarrow \quad \int_{x_0}^{x(t)} dx/x^2 = \int_{0}^{t} dt = t-0
+  \end{equation}
+  con $t \in [-\pi/2, \pi/2]$.
+    Dove:
+  \begin{align}
+    \int_{x_0}^{x(t)} dx/x^2 &= -1/x \Big|_{x_0}^{x(t)} = -1/x(t) + 1/x_0 = t = \frac{-x_0 + x}{x x_0} \quad \rightarrow \quad -x_0 + x = t x x_0 \notag\\
+    &\rightarrow -x_0/x +1 = tx_0 \quad \rightarrow \quad -x_0/x = tx_0 -1 \notag\\
+    &\rightarrow \quad x(t) = \frac{x_0}{1- t x_0} \rightarrow I = (-\infty, 1/x_0^{-1})
+  \end{align}
+\end{example}
+ 

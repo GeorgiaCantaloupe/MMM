@@ -1,0 +1,30 @@
+\section{Approfondimenti}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{funzioni_definite_implicitamente}
+    \caption{Funzioni definite implicitamente}
+    \label{fig:funzioni_implicite}
+\end{figure}
+
+\subsection{Teorema delle Funzioni Implicite (Teorema di Dini)}
+
+\begin{theorem}[Funzioni Implicite - Dini] %\cite{tauraso_notes}
+Sia $f \in C^1(A)$ con $A$ insieme aperto di $\mathbb{R}^{n+1}$.
+
+Sia $(\vec{x}_0, y_0) \in A$ tale che $f(\vec{x}_0, y_0) = 0$.
+
+Se $f_y(\vec{x}_0, y_0) \neq 0$ allora $\exists r, s > 0$ e $\exists$ un'unica funzione
+\[
+    \varphi: B_r(\vec{x}_0) \longrightarrow (y_0 - s, y_0 + s)
+\]
+tale che $\varphi(\vec{x}_0) = y_0$ e
+\[
+    f(\vec{x}, \varphi(\vec{x})) = 0 \quad \forall \vec{x} \in B_r(\vec{x}_0).
+\]
+
+Inoltre $\varphi \in C^1(B_r(\vec{x}_0))$ e per $j = 1, \dots, n$
+\[
+    \varphi_{x_j}(\vec{x}) = - \frac{f_{x_j}(\vec{x}, \varphi(\vec{x}))}{f_y(\vec{x}, \varphi(\vec{x}))} \quad \forall \vec{x} \in B_r(\vec{x}_0).
+\]
+\end{theorem}

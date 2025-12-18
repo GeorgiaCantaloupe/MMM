@@ -1,0 +1,367 @@
+\section{Lezione 2 - 26/12/25}
+Take Home Messages:
+\begin{itemize}
+    \item Disuguaglianza di Gronwall
+    \item Analisi qualirariva moti del tipo: $\dot{x}=f(x)$
+    \item esempio sulle variabili separabili
+\end{itemize}
+
+\subsection{Disuguaglianza di Gronwall}
+A cosa serve?
+è uno strumento cardine unito a Lipschitz per dimostrare teoremi di esistenza e unicità delle soluzioni di 
+equazioni differenziali ordinarie.
+
+\begin{theorem}
+sia $I=[a,b) \in \mathbb{R}$ un intervallo, $(a<b)$\\
+e siano $\beta(t), U(t): I \to \mathbb{R}$ funzioni continue di classe $C^1$
+
+
+Ipotesi:
+Se vale che $\dot{U}(t) \leq \beta(t) U(t) \forall t \in I $ 
+allora: $U(t) $ è limitata dalla soluzione di $ \dot{y}(t) = \beta(t)y(t) $:
+$U(t) \leq e^{\int_0^t \beta(\tilde{t}) d\tilde{t}} \quad \forall t \in I$
+
+\end{theorem}
+
+\begin{proof}
+Consideriamo la funzione ausiliaria:
+$$V(t) = e^{\int_a^t \beta(\tilde{t}) d\tilde{t}}$$
+E notimo che:
+${V} $ soddisfa l'equazione differenziale:
+$$\dot{V}(t) = exp( \int_{a}^{t} \beta(\tilde{t}) d\tilde{t}) $$
+con $V(a) = 1$ e $V(t) > 0 $
+Quindi:
+$$ d/dt \frac{U(t)}{V(t)} = \frac{\dot{U}V - U\dot{V}}{V^2} = \frac{\dot{u}V - \beta U V}{V^2} = \frac{\dot{U} - \beta U}{V} \leq 0$$  per Ipotesi\\
+Quindi la derivata del rapporto U/V è negativa e la funzione U/V è decrescente limitata superiormente dal suo valore nell' estremo sinistro:
+$$ \frac{U(t)}{V(t)} \leq \frac{U(a)}{V(a)} = U(a) $$
+da cui:
+$$ U(t) \leq U(a) V(t)  $$
+cioè:
+$$ U(t) \leq U(a) e^{\int_a^t \beta(\tilde{t}) d\tilde{t}} $$
+\end{proof}
+
+\begin{lemma}(Di Gronwall 1.18 sul testo)
+    Sia $X \in C^1 (a,b)$, con $x>0$, $\sigma \geq 0$, $c>0$ costanti:
+    Se vale, per ipotesi che $\dot{X}(t) \leq \sigma  + cx(t)$ , allora:
+    per $a<t_0 < t <t_1 < b $ si ha che:
+    $$ (cx(t_1) + \sigma)e^{c(t - t_1)} \leq cx(t) + \sigma \leq ( cx(t_0) + \sigma)e^{c(t - t_0)}$$
+    Vale ovviamente anche l'opposto.
+    
+\end{lemma}
+
+\begin{proof}
+    Siccome non possiamo escludere che $cx(t) + \sigma = 0$ aggiungo un $\epsilon > 0$
+    nella proof e poi faccio tendere $\epsilon$ a 0.
+    Notiamo che $ \forall t \in (a,b) $ vale che:
+    $$ \frac{d}{dt}ln(cx(t) + \sigma + \epsilon) = \frac{c\dot{x}(t)}{cx(t) + \sigma + \epsilon} \leq c $$ dato che $ \dot{X} \leq cx + \sigma + \epsilon $ per ipotesi.
+    Integrando tra $t_0$ e $t$ otteniamo $per t<t_0$ abbiamo:
+    $$ ln(\frac{(cx(t) + \sigma + \epsilon)}{(cx(t) + \sigma + \epsilon)})  \leq c(t - t_0) $$ da cui:
+    $$ (cx(t) + \sigma + \epsilon) \leq (cx(t_0) + \sigma + \epsilon)e^{c(t - t_0)} $$
+    Facendo tendere $\epsilon$ a 0 otteniamo la disuguaglianza voluta.
+    Per $t>t_1$ si procede in modo analogo e ottengo l'altro lato della disuguaglianza.
+\end{proof}
+
+\begin{corollary}
+Sia $X \in C^1(a,b)$, $\exists \sigma \geq 0, c>0$ costanti.
+Se vale che $|\dot{X}(t)| \leq \sigma + c|X(t)|$, allora:
+$ \forall ( t, s) \in (a,b) $ vale che:
+$$ c|x(t)| + \sigma| \leq (|c|x(t)| + \sigma)e^{c|t - s|} $$
+\end{corollary}
+
+\begin{proof}
+    sul libro
+\end{proof}
+
+
+
+\begin{remark}
+    se riprendiamo l'esercizio 1.14 che ci chiedeva di trovare la soluzione
+    massimale di $\dot{x}=x^2$ con $x(0)=x_0>0$.
+    La soluzione esplicita è $x(t) = \frac{x_0}{1 - x_0 t}$ 
+    il lemma di Gronwall non si applica, infatti:
+    per $t \to \frac{1}{x_0}^-$ la soluzione diverge.
+    questo perché la funzione $f(x) = x^2$ non è maggiorabile da
+    una funzione affine lineare come $ \dot{x} \leq ax + b $
+
+    
+\end{remark}
+
+
+\subsection{Esercizi sulla separazione delle variabili}
+\begin{exercise}
+    \begin{equation}
+        \begin{cases}
+            y' = e^{x-y} \\
+            y(0) = 0
+        \end{cases}
+    \end{equation}
+    Soluzione:
+    \begin{equation}
+        \frac{dy}{dx}= e^x e^{-y} \implies e^y dy = e^x dx \implies \int e^y dy = \int e^x dx 
+        \implies e^y = e^x + c \implies y(x) = ln(e^x + c)
+    \end{equation}
+    imponendo la condizione iniziale otteniamo $c=0$ quindi:
+    \begin{equation}
+        y= x
+    \end{equation}
+    La soluzione massimale y=x è definita su tutto $\mathbb{R}$
+\end{exercise}
+
+\begin{exercise}(per casa)
+    \begin{itemize}
+        \item \begin{equation} y' = (y-1) cos(x) \end{equation}
+        \item \begin{equation} y' = 2xcos^2(y) \end{equation}
+    \end{itemize}
+\end{exercise}
+    
+
+\subsection{Analisi qualitativa}
+(gergo tecnico consono)
+ \begin{itemize}
+    \item l' ODE autonoma in forma normale $\dot{x} = f(x)$ con $$f: I \subset \mathbb{R} \to \mathbb{R}$$ "detto campo delle direzioni"
+    Si chiama " sistema dinamico $1D$".
+    \item Le soluzioni si chiamano " curve integrali"
+    \item il generico evoluto da $(x_0,t_0)$ si chiama " linea di fase"
+    \item La tangente alla linea di fase è ovviamente il campo delle direzioni $f(x) = \dot{x}$
+ \end{itemize}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{media/lesson1/linea_di_fase}   \caption{Linea di fase}
+    \label{fig:linea_di_fase}
+\end{figure}
+
+ \begin{definition} (1.24 Punto di Equilibrio (importante))
+    Un punto $X_{eq} \in I$ si dice "fisso" o " di equilibrio"
+    per $\dot{x} = f(x)$ se e solo se $f(X_{eq}) = 0$
+ \end{definition}
+
+ \begin{remark}
+    Le linee di fase emergenti dai punti fissi sono costanti nel tempo
+ \end{remark}
+
+ \begin{theorem}(Teorema 1.25)
+    Si consideri il sistema dinamico 1D $\dot{x} = f(x)$ 
+    Sia $X_{eq} \in I$ un punto di equilibrio, cioè tale che $f(X_{eq}) = 0$.
+    Allora: il Problema di Cauchy:
+    \begin{equation}
+        \begin{cases}
+            \dot{x} = f(x) \\
+            x(0) = X_{eq}
+        \end{cases}
+    \end{equation}
+    ammette come unica soluzione la soluzione costante $\phi(t) = X_{eq}$ 
+
+    
+ \end{theorem}
+
+\begin{definition}(Ritratto di fase)
+    è l'insieme di tutte le linee di fase al variare del dato iniziale nel tempo:
+    \begin{equation}
+            \dot{x} = f(x)= kx, k>0 \implies x(t) = x_0 e^{kt}, \quad x(t_0) = x_0
+    \end{equation}   
+\end{definition}
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}{0.5\textwidth}
+        Il problema di ritratto di fase per $\dot{x} = kx$ con $k>0$ mostra che:
+        \begin{itemize}
+            \item Per $x_0 > 0$: le soluzioni crescono esponenzialmente
+            \item Per $x_0 = 0$: la soluzione rimane costante (punto di equilibrio)
+            \item Per $x_0 < 0$: le soluzioni decrescono verso $-\infty$
+        \end{itemize}
+    \end{minipage}%
+    \hfill
+    \begin{minipage}{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{media/lesson1/slope_field}
+        \caption{Ritratto di fase}
+        \label{fig:slope_field}
+    \end{minipage}
+\end{figure}
+
+\subsection (Studio Qualitativo delle soluzioni)
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{media/lesson1/studio_qualitativo}
+    \caption{Studio qualitativo delle soluzioni}
+    \label{fig:studio_qualitativo}
+\end{figure}
+
+
+\begin{remark}
+    è importante capire che la lineadi fase dinamiche approcciano
+    le linee costanti $x_1$ e $x_2$ solo asintoticamente, altrimenti
+    si violerebbe l'unicità della soluzione.
+    IMPORTANTE differenza tra approccio matematico e fisico nel significato
+    di convergenza esponenziale.
+\end{remark}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{media/lesson1/sqdm}
+    \caption{Studio qualitativo dei moti 1D}
+    \label{fig:sqdm}
+\end{figure}
+
+
+\begin{lemma}(1.26)
+    Sia $X \in C^1(0,\infty)$ si supponga che:
+    \begin{equation}
+        \lim_{t \to \infty} X(t) = L \in \mathbb{R} \text{ and } \lim_{t \to \infty} \dot{X}(t) = v^* \implies v^* = 0
+    \end{equation}
+ \begin{proof}
+Per assurdo, supponiamo che $v^* > 0$. allora:
+per il teorema della permanenza del segno, si avrebbe:
+
+    $$\dot{X}(t) > \epsilon$$ per $t > t^*$ per opportuni $\epsilon_1 t^*$
+    Ma allora: $\forall t > t^*$: possiamo scrivere:
+    $$ X(t) = X(t^*) + \int_{t^*}^{t} \dot{X}(t') dt' > X(t^*) + \epsilon (t - t^*) $$
+    che diverge per $t \to \infty$ per $t \to \infty $ 
+
+\end{proof}
+\end{lemma}
+
+
+Come posso fisicamente fermare un moto?
+
+\begin{corollary}(1.27)
+    Sia $ X \in C^1(0,\infty)$ una soluzione di:
+    \begin{equation}
+        \dot{X}(t) = f(X(t))
+    \end{equation}
+    se:
+    \begin{equation}
+        \lim_{t \to \infty} X(t) = L \in \mathbb{R} \rightarrow f(L) = 0 \rightarrow L \text{ è un punto di equilibrio}
+    \end{equation}
+\end{corollary}
+
+\begin{proof}
+    Se:
+    \begin{equation}
+        \lim_{t \to \infty} X(t) = L \implies \lim_{t \to \infty} \dot{X}(t) = \lim_{t \to \infty} f(X) = f(L)
+    \end{equation}
+    allora:
+    per il lemma precedente (1.26) si ha che $f(L) = 0 \implies L= x_{eq} $    
+
+\end{proof}
+
+\subsection{Stabilità dei punti di equilibrio}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\textwidth]{media/lesson1/stabilitàeq}
+    \caption{Stabilità dei punti di equilibrio}
+    \label{fig:stabilitaeq}
+\end{figure}
+
+Formalizziamo questi concetti:
+\begin{definition}(1.28 equazione stabile)
+    Sia $X_{eq}$ un punto di equilibrio per il sistema dinamico 1D $\dot{x} = f(x)$
+    Allora $X_{eq}$ si dice:
+    \begin{itemize}
+        \item \textbf{stabile} se e solo se : $\forall \epsilon > 0, \exists \delta > 0$ tale che:
+        considerato:
+        \begin{equation}
+            |(X_{eq} - \delta , X_{eq} - \delta ) | \subset I \implies \forall x_0 \in (X_{eq} - \delta , X_{eq} + \delta) \quad \Rightarrow 
+        \end{equation}
+        la soluzione del problema di Cauchy:
+        \begin{equation}
+            \phi(t): 
+            \begin{cases}
+                \dot{x} = f(x) \\
+                x(0) = x_0
+            \end{cases}
+        \end{equation}
+        Esiste tale che:
+
+            
+        \begin{equation}
+           \phi(t) \in (x_{eq} - \epsilon , X_{eq} + \epsilon)  
+        \end{equation}
+        \item \textbf{instabile} se non è stabile
+    \end{itemize}
+    se parto da lì vicino lì vicino rimango.
+\end{definition}
+
+\begin{exercise}(1.29 per casa)
+    Dimostrare che $x_{eq}$ è un punto fisso instabile per la dinamica di malthus.
+    \begin{equation}
+         \dot{x} = f(x) = kx \quad k>0 
+    \end{equation}
+   
+\end{exercise}
+
+\begin{example}(1.30 Legge di Newton per la temperatura)
+    Sia T(t) la temperatura di un corpo immerso in un bagno termico
+    e sia $ T = T_e $ la temperatura del bagno termico.
+    Newton osservò che:
+    \begin{equation}
+        \frac{dT}{dt} = -k(T - T_e) 
+    \end{equation}
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.6\textwidth]{media/lesson1/newtonlaw}
+        \caption{Legge di Newton per il raffreddamento}
+        \label{fig:newton_law}
+    \end{figure}
+    per casa risolvere l'ode e fare il ritratto di fase.
+
+    Risolviamo ora l'ode:
+    \begin{equation}
+        \frac{dT}{dt} = -k(T - T_e) = \dot{T}
+    \end{equation}
+    osservo che: $ \dot{T} = 0 \implies T = T_e $ usiamo il metodo delle variabili separabili:
+    \begin{align}
+        \frac{dT}{T - T_e} &= -k dt \implies \ln|T - T_e| = -kt \implies |T(t) - T_e| = (T_0  - T_e) e^{-kt} \\
+        &\implies T(t) = T_e + (T_0 - T_e)e^{-kt} \quad \text{e} \quad \lim_{t \to \infty } T(t) = T_e
+    \end{align}
+\end{example}
+    
+\begin{example}(modello di verhulst (malthus Improved))
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=0.6\textwidth]{media/lesson1/verhulst}
+        \caption{Modello di Verhulst}
+        \label{fig:verhulst}
+    \end{figure}
+    \begin{align}
+        \dot{X} &= x (1-x) \implies \frac{dx}{dt} = x(1-x) \notag\\
+        &\implies \int_{x_0}^{x} \frac{1}{x(1-x)} dx = \int_0^t dt \notag\\
+        &\implies \ln\left(\frac{x(1-X_0)}{x_0(1-x)}\right) = t \notag\\
+        &\implies x(1-x_0) = x_0(1-x)e^{t} \notag\\
+        &\implies x(t) = \frac{x_0}{x_0 + (1-x_0)e^{-t}} \quad \text{e} \quad \lim_{t \to \infty} x(t) = 1
+    \end{align}
+        tranne che se parto da $x_0 = 0$ .
+\end{example}
+
+\begin{remark}
+    Inesistenza di soluzioni periodiche (non costanti)
+    Dagli esempi di studi qualitativi e dall' unicità della soluzione
+    sembra che esistano moti costanti e moti asintotici
+    ma non moti periodici. per sistemi dinamici 1D del primo ordine del tipo:
+    $ x = f(x)$ mostriamo che sia effettivamente così.
+\end{remark}
+
+\begin{theorem}
+Sia $ \dot{X} = f(x)$ 1D allora: $f \nexists $ soluzioni periodiche.
+\end{theorem}
+\begin{proof}
+    Sia $$ \dot{X} \in C'(R)$$ la soluzione.
+    Ragionando per assurdo assumiamo che il moto sia periodico:
+    \begin{equation}
+        \exists M,m | M := \max_{x \in R} \geq  \min_{x \in R} := m 
+    \end{equation}
+Se fosse $f(s) = 0 \forall s \in [m,M]$ allora avremmo $\dot{X} = f(x) = 0 \quad \forall t $
+Questo contraddice l'ipotesi che. $X(T)$ non sia costante.
+Allora  $ \exists x_0 \in [m,M]| f(x) >0 $ (posso alternativamnete identificare il caso $f(x) <0$)
+Quindi $ \exists E | x(E) = x_0 $ poiché $ \dot{X} = f(x(E)) > f(x_0) > 0 $
+Risulta quindi che $ x(t) > x_0 \quad $ per $ t \in ( E, E + \delta) $ per un opportuno $\delta > 0 $
+Ora uso l'ipotesi che x sia periodica echiamo t' il "primo tempo dopo" quando il moto torna a $ x_0$:
+\begin{equation}
+    t' := \min \{ t > E | x(t) = x_0 \}
+\end{equation}
+Ma poiché $ x(t) > x_0 $ per $ t \in (E, t') $ si deve
+avere che $ \dot{X}(t) $ ma ciò è impossibile poiché:
+$$ \dot{X}(t') = f(x(t)) = f'(x_0) > 0 $$
+\end{proof}

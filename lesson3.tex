@@ -1,0 +1,185 @@
+\section{Lezione 3}
+
+Take Home Messages:
+\begin{itemize}
+\item Analisi qualitativa da malthus a verhulst
+\item Teorema di esistenza ( diretto Dini) unicità
+\item teorema esistenza e unicità tramite lipschitz + Gronwall
+\end{itemize}
+
+% OCR-extracted content from 14 pages - requires extensive manual correction
+% Mathematical formulas extracted from handwritten notes
+
+\subsection{Esistenza di soluzioni per $ \dot{x}= f(x)$ 1D}
+
+\begin{theorem}(1.36)(esistenza di soluzioni in 1D)
+    Il problema di Cauchy:
+    \[
+        \begin{cases}
+            \dot{x} = f(x) \\
+            x(0) = x_0
+        \end{cases}
+    \]
+    ammette almeno una soluzione locale
+
+    
+\end{theorem}
+
+
+\begin{proof}
+    \begin{itemize}
+        \item STEP1: $  se f(x_0) = 0 \implies \exists $ soluzione costante.
+        \begin{equation}
+            \frac{dx}{xt}= f(x) \implies\frac{dx}{f(x)}  = dt
+        \end{equation}
+        \item STEP2: 
+        \begin{equation}
+            \frac{dx}{xt}= f(x) \implies \int \frac{dx}{f(x)}  = \int dt
+        \end{equation}
+        \item STEP3: Se $ f(x) \neq 0 :$
+        \begin{equation}
+            I(x_0) \implies \int_{x_0}^{\phi(t)} \frac{dx}{f(x)} = t
+        \end{equation}
+         questo teorema non mi torna studiare meglio dini
+    \end{itemize}
+\end{proof}
+
+\begin{definition}
+    S
+\end{definition}
+% Page 1 - Introduction
+% OCR: "Tecniche DI STA..." (likely "Stabilità")
+% TODO: Add introduction content
+
+% Page 2-3 - Equazioni e variabili
+% OCR suggests differential equations with variables x(t)
+
+% OCR fragments: x(1-x), VAR, f(t)
+Considerare l'equazione:
+% TODO: Verify and complete
+$$x'(t) = f(x)$$
+
+% Page 3 - Analisi
+% OCR: "x(1-x) = ..." suggests logistic-type equation
+$$x(1-x) = \cdots$$
+
+% TODO: Complete analysis
+
+% Page 4 - Teorema (Thm. 1.22?)
+\subsection{Teorema di Stabilità}
+
+\begin{theorem}
+% OCR: "Thm. 1.22 ... Paraboli"
+% TODO: Extract theorem statement
+Sia $x \in C(\mathbb{R})$. % TODO: verify domain
+
+Se:
+\begin{itemize}
+\item $f'(x) < 0$ % TODO: verify condition
+\item % TODO: add other conditions
+\end{itemize}
+
+Allora:
+% TODO: add conclusions
+\end{theorem}
+
+% OCR suggests: "ASSURDO" - proof by contradiction
+\begin{proof}
+Per assurdo, supponiamo che % TODO: complete
+% TODO: extract proof steps
+\end{proof}
+
+% Page 5-6 - Soluzioni
+\subsection{Soluzioni e Integrali}
+
+% OCR: "x(t) = x_0 e^{...}"
+Soluzione della forma:
+% TODO: verify exponential form
+$$x(t) = x_0 e^{\int \cdots dt}$$
+
+% Page 6 - 
+% OCR suggests: interval notation, conditions
+% TODO: Extract specific conditions
+
+% Page 7 - Equazioni differenziali
+\subsection{Equazioni Differenziali}
+
+% OCR: "dx = ...", "V=0", integral expressions
+Equazione:
+$$\frac{dx}{dt} = f(x,t)$$
+
+% OCR suggests: "Valor = ... V(0) = 0"
+Condizioni iniziali:
+$$V(0) = 0$$
+
+% TODO: Complete equation and solution
+
+% Page 8 - Corollario (Cor. 1.34?)
+\begin{corollary}
+% OCR: "Cor. 1.34 ... Criteri di Liapunov"
+% Criterio di Liapunov (Lyapunov)
+% TODO: Extract Lyapunov criterion
+\end{corollary}
+
+% Page 9 - Definizioni
+\subsection{Definizioni}
+
+\begin{definition}
+% OCR: "Def ... LIPSCHITZ"
+% Condizione di Lipschitz
+Sia $L: I \to \mathbb{R}^n$. % TODO: verify
+
+Si dice che $f$ soddisfa la condizione di \textbf{Lipschitz} se:
+$$|f(x) - f(y)| \leq L|x - y|$$
+
+per qualche costante $L > 0$ (costante di Lipschitz). % TODO: verify
+\end{definition}
+
+% Page 10 - Criteri
+\subsection{Criteri}
+
+% OCR: "CRITERIO ... Lipschitz"
+% TODO: Extract Lipschitz criterion conditions
+
+\begin{theorem}[Criterio di Lipschitz]
+% TODO: Complete theorem statement
+Se $f \in C^1$ % TODO: add domain and conditions
+allora $f$ soddisfa la condizione di Lipschitz locale.
+\end{theorem}
+
+% Page 11 - 
+% OCR: "x = ... dalla ..."
+% TODO: Extract additional results
+
+% Page 12 - Teorema A
+\subsection{Teorema}
+
+\begin{theorem}
+% OCR: "Teorema A ... Grönwall"
+% Likely refers to Grönwall's inequality (Disuguaglianza di Grönwall)
+% TODO: Extract Grönwall theorem statement
+\end{theorem}
+
+% Page 13-14 - Separazione delle variabili
+\subsection{Separazione delle Variabili}
+
+% OCR: "Sep. Var." (Separazione Variabili)
+Metodo di separazione delle variabili:
+% TODO: Add explanation and examples
+
+% OCR: "IND. BARRA AK" (likely initials/signature)
+% End of lesson notes
+
+% ============================================
+% NOTE: This lesson has extremely poor OCR
+% Very limited text extracted (3746 characters total)
+% Major topics detected:
+% 1. Tecniche di stabilità
+% 2. Teoremi (possibly 1.22)
+% 3. Criteri di Liapunov
+% 4. Condizione di Lipschitz
+% 5. Teorema di Grönwall
+% 6. Separazione delle variabili
+%
+% Manual transcription strongly recommended
+% ============================================
