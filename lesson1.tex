@@ -5,46 +5,68 @@
 % M.M.M. (Mathematical Methods)
 
 \subsection{Definizioni}
-njhbhbjhbjhbjbjhbjhbjhbjhbjhbjhbsdfsdsd
 
 \begin{definition}[Soluzione di un'equazione differenziale]
-    Sia $\Omega$ un aperto di $\mathbb{R}^{n+1}$ e sia $F : \Omega \to \mathbb{R}$ una funzione continua. 
-    Una funzione continua e tale che definisca un' equazione differenziale di ordine (n):
+    Sia $\Omega$ un aperto di $\mathbb{R}^{n+2}$ e sia \\ 
+    $F : \Omega \to \mathbb{R}$ una funzione continua. \\
+    tale che definisca un' equazione differenziale di ordine (n):
     \begin{equation}
-    F(t, x, x', x'', \ldots, x^{(n)}) = 0
+    F(t, X, \dot{X}, \ddot{X}, \ldots, X^{(n)}) = 0
     \end{equation}
-    allora la funzione $x : I \to \mathbb{R}$ di classe $C^n(I)$,
-    con $I$ intervallo di $\mathbb{R}$,
-    Si dice "soluzione Locale" se per ogni $t \in I$ si ha:
+    allora la funzione $X(t) : J \to \mathbb{R}$ di classe $C^n(J)$,
+    con $J$ intervallo di $\mathbb{R}$,\\
+    Si dice "soluzione Locale" se per ogni $t \in J$ si ha:
     \begin{equation}
-    (t, x(t), x'(t), \ldots, x^{(n)}(t)) \in \Omega
+    (t, X(t), \dot{X}(t), \ldots, X^{(n)}(t)) \in \Omega
     \end{equation}
     e
     \begin{equation}
-    F(t, x(t), x'(t), \ldots, x^{(n)}(t)) = 0, \quad \forall t \in I
+    F(t, x(t), x'(t), \ldots, x^{(n)}(t)) = 0, \quad \forall t \in J
     \end{equation}
 \end{definition} 
 
 \begin{remark}
+    Non tutte le equazioni differenziali ammettono soluzioni reali.\\
+    (Quindi saremo costretti a usare comodi teoremi che ne garantiscano l'esistenza).\\
+    Esempio:
     \begin{equation}
-        \dot{x}^2 + x^2 +1 = 0 \Rightarrow \text{ non ha soluzioni reali}
+        \dot{X}^2 + X^2 +1 = 0 \Rightarrow \text{ non ha soluzioni reali}
     \end{equation}
+    dato che $X^2 \geq 0 ,\dot{X}^2 \geq 0\quad \forall X \in \mathbb{R}$
 \end{remark}
 
-\begin{exercise}
+\begin{example}
     Soluzione diretta per integrazione:\\
     Si consideri l'equazione differenziale:
 \begin{equation}
-        x^{(n)} = 0, \quad t\in \mathbb{R}\\
-        x(t)=c_1 +c_2(t) +c_3t^2 + \ldots + c_nt^{n-1}
+  x^{(n)} = 0, \quad t\in \mathbb{R}
+\end{equation}
+Integrando ricorsivamente n volte otteniamo l'integrale generale:
+\begin{equation}
+  x(t)=c_1 +c_2(t) +c_3t^2 + \ldots + c_nt^{n-1}
 \end{equation}
     di cui i moti Galileiani sono un esempio concreto:
 \begin{equation}
         x''(t) = 0 \quad \rightarrow \quad x(t) = v_0t + x_0
 \end{equation}
-\end{exercise}
+Inoltre essento la soluzione un polinomio, per il principio di 
+identità dei polinomi possono fissare le n costanti $C_k$ , cioè:
+\begin{equation}
+   f(x)= \sum_{n=0}^{\infty} \frac{f^n(x_0)}{n!}(x-x_0)^n =
+\end{equation}
+\begin{equation}
+    = \sum_{n=1}^{\infty} \frac{f^{n-1}(x_0)}{(n-1)!}(x-x_0)^{n-1} 
+\end{equation}
+da cui:
+\begin{equation}
+  x(t)=c_1+c_2(t)+ \ldots + c_nt^{n-1} \quad t\in \mathbb{R}
+\end{equation}
+\begin{equation}
+c_i = \frac{x ^ {(i-1)}(t=0)}{(i-1)!}
+\end{equation}
+\end{example}
 
-\begin{remark}
+\begin{remark}(1.4 unicità della soluzione)
     Non è detto che se la soluzione esiste allora sia unica.
     Esempio:
 
@@ -54,26 +76,37 @@ njhbhbjhbjhbjbjhbjhbjhbjhbjhbjhbsdfsdsd
 \dot{x}_2 = \tau + c_2 \rightarrow \ddot{x}_2 \cdot (-1) = \dot{x}_2 \cdot 1
 \end{cases}
 \end{equation}
+
+add example in the notes
 \end{remark}
 
 
 \begin{definition}[Forma Normale]
-    Un'equazione differenziale di ordine n è in forma normale se è scritta come:
+    Un'equazione differenziale di ordine n è in forma normale se se la derivata di ordine massimo è esplicitata, \\ cioè è scritta come:
     \begin{equation}
     x^{(n)} = f(t, x, x', \ldots, x^{(n-1)})
     \end{equation}
+    Per una fnzione continua $F : \Omega \to \mathbb{R}$, con $\Omega$ aperto di $\mathbb{R}^{n+1}$.
 \end{definition}   
 
+aggiungi nota sulla legge di newton che è un' eq differenziale
+
 \begin{definition}[Problema di Cauchy]
-    Dati $(\alpha,\beta_0, \ldots. \beta_{n-1})  \in \Omega$,
-    Una soluzione locale del problema di Cauchy è una soluzione
+    Dati $(\alpha,\beta_0, \ldots. \beta_{n-1})  \in \Omega$,\\
+    Una soluzione locale del problema di Cauchy,\\ detto anche problema a valori iniziali, è una soluzione
     $x : I \to \mathbb{R}$ dell'equazione differenziale in forma normale tale che:
-    \begin{equation}
-    \begin{cases}
-    x^i(t=\alpha) = \beta_i \quad i=0, \ldots, n-1
-    \end{cases}
-    \end{equation}
-    E le condizioni: $x^i(t=\alpha)=\beta_i$ si chiamamno "dati di Cauchy"
+
+\begin{equation}
+    X^{(n)} = F(t, X, X^{(1)}, \dots, X^{(n-1)}) \tag{1.7}
+\end{equation}
+\begin{equation}
+    X^{(i)}(t=\alpha) = \beta_i \quad i = 0, 1, \dots, n-1 \tag{1.8}
+\end{equation}
+
+è 1 soluzione locale di (1.7), definita in 1 intervallo $J : \alpha \in J$, e tale che valgano le (1.8).
+
+Il DATO $(\beta_0, \dots, \beta_{n-1})$ si chiama dato di Cauchy o dato iniziale.
+Il valore $t=\alpha$ si chiama ISTANTE INIZIALE.
 \end{definition}
 
 \begin{definition}[Soluzione Massimale]

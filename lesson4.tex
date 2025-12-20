@@ -1,180 +1,185 @@
 \section{Lezione 4}
-
-% OCR-extracted content from 19 pages - requires extensive manual correction
-% Mathematical formulas extracted from handwritten notes
-
-\subsection{Sistemi Dinamici Lineari}
-
-% Page 1 - Introduction
-% OCR: "SISTEMI DI ... LINEARI"
-% TODO: Add introduction to linear dynamical systems
-
-% Page 2 - Sistemi di tempo continuo
-\subsection{Sistemi di Tempo Continuo}
-
-% OCR: "SIST di Tempo DN (continuo?)"
-% OCR suggests differential equations with x, derivatives
-
-Sistema generale:
-$$\frac{dx}{dt} = f(x,t)$$
-
-% OCR: "x_0, Tempo"
-Condizione iniziale: $x(0) = x_0$
-
-% TODO: Add specific system form
-
-% Page 3 - Esempio 1.28
-\subsection{Esempi}
-
-\begin{example}
-% OCR: "EX. 1.28 ... LOGISTICA"
-% Equazione logistica
-$$\frac{dx}{dt} = ax - bx^2$$
-
-% OCR suggests: quadratic terms, parameters a, b
-% TODO: Complete logistic equation example
-\end{example}
-
-% Page 4 - Soluzione del sistema
-% OCR: "passa per punto ... x_0, y_0"
-Soluzione che passa per il punto $(x_0, y_0)$:
-% TODO: Extract solution formula
-
-$$x - x_0 = \cdots$$
-
-Integrazione:
-$$\int \frac{dx}{f(x)} = \int dt$$
-
-% TODO: Complete integration
-
-% Page 5 - Sistema di Massa
-% OCR: "SIST DI MASSA"
-
-Equazione del moto:
-$$m\frac{d^2x}{dt^2} = F(x)$$
-
-% TODO: Add details of mass-spring system
-
-% Page 6-7 - Analisi
-\subsection{Analisi delle Soluzioni}
-
-% OCR: "Anl dos x = L(t)"
-Soluzione: $x = L(t)$
-
-Condizione iniziale: $x(0) = x_0$
-
-\begin{definition}
-% OCR: "DEF ... ATTRATTORE"
-% Definizione di attrattore
-% TODO: Complete attractor definition
-Un insieme si dice \textbf{attrattore} se % TODO: add conditions
-\end{definition}
-
-% Page 7-8 - Teoremi
-% OCR: "THM ... Lipschitz"
-
-\begin{theorem}
-% OCR suggests Lipschitz conditions
-Sia $f: D \to \mathbb{R}$ con condizioni di Lipschitz. % TODO: verify
-
-Allora:
-$$|f(x) - f(y)| \leq L|x - y|$$
-
-% TODO: Add conclusions
-\end{theorem}
-
-% Page 9 - Relazioni
-% OCR: "Relazione 1.40?"
-
-\begin{theorem}
-% OCR suggests inequalities and estimates
-% TODO: Extract theorem statement
-\end{theorem}
-
-% Page 10 - Formula della soluzione
-% OCR: "Formula della soluzione ... Teorema"
-
-Soluzione generale:
-$$x(t) = x_0 + \int_0^t f(s) \, ds$$
-
-% TODO: Verify formula
-
-% Page 11 - Esempio 1.44
-\begin{example}
-% OCR: "EX. 1.44"
-% TODO: Extract example
-$$\frac{dy}{dt} = 3y - 2t + 1$$
-
-% OCR suggests: linear equation with constant coefficients
-\end{example}
-
-% Page 12 - Esempio 1.66
-\begin{example}
-% OCR: "EX 1.66 SIST Di T..."
-% Sistema di tempo
-$$\frac{dx}{dt} = f(x,t)$$
-
-% TODO: Complete system example
-\end{example}
-
-% Page 13-14 - Equazioni e integrali
-% OCR: Integration expressions
-
-$$\int \frac{dx}{f(x)} = t + C$$
-
-% OCR: "k < 0", "k > 0" - cases based on parameter k
-Casi:
+Take Home Messages:
 \begin{itemize}
-\item $k < 0$: % TODO: describe behavior
-\item $k > 0$: % TODO: describe behavior
+\item Tempi di percorrenza e loro stima.
+\item estendere al caso non autonomo $\dot{x}=f(x,t)$
+\item teorema di dipendenza continua
+\item esercizi
 \end{itemize}
 
-% Page 15 - Sezione (Sez. C?)
-\subsection{Equazioni Differenziali}
+\subsection {stima dei Tempi di percorrenza}
 
-% OCR: "SE ... Diff. ed. Lineare"
-Equazione differenziale lineare:
-$$x'(t) = a(t)x + b(t)$$
+\begin{remark}(1.37)
+    \begin{equation}
+        \dot{x}= f(x) \quad \rightarrow \quad \frac{dx}{dt} = f(x) \quad \Rightarrow \quad \frac{dx}{f(x)} = dt
+    \end{equation}
+    integro tra $x_0$ e $x_1$
+    \begin{equation}
+        \int_{x_0}^{x_1} \frac{dx}{f(x)} = \int_{0}^{t_1} dt = \Delta T = t_1 - t_0 = T_p
+    \end{equation}
+\end{remark}
+con $t_p$ tempo di percorrenza.
+\begin{example}(1.38)(Modello logistico)
+    \begin{equation}
+        \dot{x} = x(1-x) \implies \int_{x_0}^{x_1} \frac{dx}{x(1-x)} = \int_{0}^{t_1} dt= T_p
+    \end{equation}
+    \begin{equation}
+        T_{esatto} = [lnx - ln(1-x)]_{x_0}^{x_1} = ln\left(\frac{x_1(1-x_0)}{x_0(1-x_1)}\right)
+    \end{equation}
+    se $ x_0 = 1/2 $ e $ x_1 = 3/4$
+    \begin{equation}
+        T_{esatto} = ln(3)
+    \end{equation}
+\end{example}
 
-% OCR suggests: time-varying coefficients $a(t)$, $b(t)$
-% TODO: Add solution method
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.6\textwidth]{media/modello_logistico}
+        \caption{Modello logistico}
+        \label{fig:modello_logistico}
+    \end{figure}
+    posso stimare il tempo di percorrenza usando la secante passante per i punti $(x_0,f(x_0))$ e $(x_1,f(x_1))$ con l'equazione della retta passante per i due punti:
+    \begin{equation}
+        y - f(x_0) = \frac{f(x_1) - f(x_0)}{x_1 - x_0} (x - x_0)
+    \end{equation}
+    
+    \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.6\textwidth]{media/es1.38}
+        \caption{Esempio 1.38}
+        \label{fig:es_1_38}
+    \end{figure}
+      \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.6\textwidth]{media/es1.38.1}
+        \caption{Esempio 1.38}
+        
+    \end{figure}
+      \begin{figure}[h]
+        \centering
+        \includegraphics[width=0.6\textwidth]{media/es1.38.2}
+        \caption{Esempio 1.38}
+      
+    \end{figure}
 
-% Page 16 - Soluzioni
-% OCR: "Soluzione ... Cauchy problem"
+    \subsection{Esistenza e unicità di sistemi dinamici del tipo: $\dot{x} = f(x,t)$}
+        \begin{definition}(1.44)
+            Sia $ F: A \to R \quad A \subset \mathbb{R^2} $ aperto, si dice che F 
+            è globalmente lipschitz in A se esiste  una costante $ L >0 $ tale che:
+            \begin{equation}
+                | F(t,x) - F(t,y)| \leq L(|x - y| + |t_1 - t_2|) \quad \forall (t,x) \text{ and } (t,y) \in A
+            \end{equation}
+            F è localmente lipschitz su un compatto $ K \subset A $ esiste $ L_K >0 $ tale che:
+            \begin{equation}
+                | F(t,x) - F(t,y)| \leq L_K(|x - y|) \quad \forall (t,x) \text{ and } (t,y) \in K
+            \end{equation}
+        \end{definition}
 
-Soluzione del problema di Cauchy:
-$$x(t) = \cdots$$
+        \begin{theorem}(1.45)( teorema della dipendenza continua)
+            Sia $ F \in C(A) $ localmente lipschitz, siano $ \phi_1 (t) $ e $ \phi_2 (t) $ due soluzioni 
+            del problema di Cauchy con dati iniziali rispettivamente $ X^1_0 $ e $ X^2_0 $.
+                \begin{equation}
+                    |\phi_1 (t) - \phi_2 (t)| \leq |X^1_0 - X^2_0| e^{L_kt}
+                \end{equation}
+            \end{theorem}
+    \begin{proof}
+        Per  $t \in I$
+        \begin{equation}
+            \phi_1 (t) - \phi_2 (t) = |F(t,\psi_1)-F(t,\psi_2)| \leq L_k |\psi_1 - \psi_2|
+        \end{equation}
+        Valida per Gronwall (cor.1.18) con 
+        \begin{equation}
+            | \psi_1 - \psi_2| \leq |X^1_0 - X^2_0|exp(L_k(t-t_0))
+        \end{equation}
 
-% TODO: Extract explicit solution formula
+    \end{proof}
 
-% Page 17-18 - Metodi risolutivi
-% OCR: Multiple integration formulas
+    \begin{corollary}(1.46)(unicità di soluzioni)
+        Se $ x_0^1 \equiv x_0^2 $ allora $ \phi_1 (t) \equiv \phi_2 (t) \quad \exists ! sol$
 
-$$\int a(t) \, dt$$
+        
+    \end{corollary}
 
-% OCR: "Trovare soluzione ... della variazione"
-Metodo della variazione delle costanti % TODO: expand
+\subsection{Frattura fra determinismo e prevedibilità}
+    Il teorema di dipendenza continua afferma che:
+    \begin{align}
+        |X^A(t)-X^B(t)| &\leq Q \leftarrow \epsilon e^{Lt} \leq \\
+        \text{cioè:} \quad \epsilon &\leq \frac{Q}{e^{Lt}} \quad \rightarrow \quad t( \epsilon , Q) = \frac{1}{L} \ln\left(\frac{Q}{\epsilon}\right)
+    \end{align}
+Dove $ \epsilon \leq Q e^{-Lt} $ è detto "tempo di previsione"
 
-% Page 18 - Formula generale
-Formula generale della soluzione:
-$$x(t) = e^{\int a(t) dt} \left( \int b(t) e^{-\int a(t) dt} dt + C \right)$$
 
-% TODO: Verify and complete
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{media/ex_1.47.png}
+    \caption{Esempio 1.47}
+    \label{fig:ex_1_47}
+\end{figure}
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.6\textwidth]{media/ex_1.47.1.png}
+    \caption{Esempio 1.47.1}
+    \label{fig:ex_1_47_1}
+\end{figure}
 
-% Page 19 - Conclusione
-% OCR: Final formulas and notes
-% TODO: Add concluding remarks
 
-% ============================================
-% NOTE: OCR extracted 5053 characters from 19 pages
-% Major topics detected:
-% 1. Sistemi dinamici lineari (Linear dynamical systems)
-% 2. Equazioni logistiche (Logistic equations)
-% 3. Sistemi di massa (Mass-spring systems)
-% 4. Condizioni di Lipschitz (Lipschitz conditions)
-% 5. Equazioni differenziali lineari (Linear differential equations)
-% 6. Metodo della variazione delle costanti
-% 7. Formula risolutiva generale
-%
-% Manual transcription strongly recommended
-% ============================================
+\subsection{1.6 Equaioni Differenziali del primo ordine in $\mathbb{R}$}
+    Consideiamo un' equazione differenziale del tipo:
+    \begin{equation}(1.84)
+        \dot{x} = a(t)x(t) = g(t)
+    \end{equation}
+    \begin{itemize}
+        \item Se g=0 l'equazione si dice omogenea.
+        \item Se g$\neq$0 l'equazione si dice completa.
+    \end{itemize}
+    \begin{equation}
+        L:= ( \frac{d}{dt} + a(t) )
+    \end{equation}
+    L è lineare se e solo se:
+    \begin{equation}
+        L(k_1x_1 + k_2 x_2) := k_1 L(x_1) + k_2 L(x_2)
+    \end{equation}
+
+
+\begin{definition}(Integrale Generale)
+Se $x_1$ e $x_2$ sono soluzioni dell' equazione completa allora: $ x_1-x_2$ risolve
+la completa ed è detto Integrale Generale.
+\begin{equation}
+    \begin{cases}
+        \dot{w} + aw = generico \rightarrow \quad \frac{d}{dt}(w+z) + a(w+z) = g+ 0 =g \\
+        \dot{z} + az = 0 
+    \end{cases}
+\end{equation}
+L' integrale generale ha la forma
+\begin{equation}
+    x(t) = cZ(t) + w(t)
+\end{equation}
+STEP1: L'equazione omogenea associata è:
+\begin{align}
+   \dot{Z} &= -a(t)z \\
+   Z(t) &= e^{-\int_{t_0}^{t} a(t) dt}\cdot \frac{d}{dt}[-\int_{t_0}^{t} a(t) dt]0 -a(t)e^{-\int_{t_0}^{t} a(t) dt} \\
+   &= -az
+\end{align}
+Possiamo trovare W tramite il metodo di variaizione della costante con il seguente ansatz:
+\begin{align}
+    w(t) &= c(t)Z(t), \quad \dot{W}+aw =g\\
+    &\rightarrow \dot{c}z +c\dot{z} +acz =g \\
+    \text{where} \quad c(\dot{z}+az) &=0 \quad \Rightarrow \\
+    \dot{c} &=z^{-1} g \quad \Rightarrow \quad \dot{c} = \frac{g}{z} \\
+    \dot{c}(t) &=e^{\int_{t_0}^{t}}g(t)dt
+\end{align}
+dove $ z(t) = e^{-\int_{t_0}^{t} a(t) dt} $
+quindi
+\begin{equation}
+    c(t) = c_0 + \int_{t_0}^{t} g(s)e^{\int_{t_0}^{s} a(t) dt} ds
+\end{equation}
+L'integrale generale è quindi:
+\begin{equation}
+    x(t) = c e^{-\int_{t_0}^{t} a(t) dt} + e^{-\int_{t_0}^{t} a(t) dt} \int_{t_0}^{t} g(s)e^{\int_{t_0}^{s} a(t) dt} ds
+\end{equation}
+fare esempio per:
+\begin{equation}
+    \dot{x} + tx = t^3
+\end{equation}
+\end{definition}
+

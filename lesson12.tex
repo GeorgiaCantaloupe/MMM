@@ -1,0 +1,193 @@
+\lesson{12}
+
+
+Se (3.62) $\dot{X} = AX$ con $A$ matrice costante, allora vale il seguente teorema.
+
+\subsection{Thm 3.33: Matrice Esponenziale}
+Sia $A$ una matrice reale $N \times N$. La matrice $e^{tA}$ è definita come:
+\begin{equation}
+    e^{tA} := \sum_{n=0}^{\infty} \frac{t^n A^n}{n!} = \mathbb{I} + tA + \frac{t^2 A^2}{2!} + \frac{t^3 A^3}{3!} + \dots
+\end{equation}
+Risulta definita $\forall t \in \mathbb{R}$ e vale che:
+\begin{equation}
+    \frac{d}{dt} \left( e^{tA} \right) = A e^{tA} = e^{tA} A
+\end{equation}
+Inoltre $e^{0A} = \mathbb{I}$.
+(La derivazione di matrici si intende elemento per elemento. La serie converge assolutamente).
+
+\subsection{Thm 3.35}
+La matrice di transizione di (3.62) è, in $t=\phi$, $e^{tA}$, quindi la soluzione di (3.62) con $X(0) = X_0 \in \mathbb{R}^N$ è:
+\begin{equation}
+    X(t) = e^{tA} X_0, \quad t \in \mathbb{R}
+\end{equation}
+
+\textbf{Proof:}
+Immediata, via "Brute Force":
+$$ \frac{d}{dt} X(t) = \frac{d}{dt} \left( e^{tA} X_0 \right) = A e^{tA} X_0 = A X(t) $$
+Inoltre $X(0) = e^{0A} X_0 = \mathbb{I} X_0 = X_0$. $\quad \square$
+
+\newpage
+
+\begin{itemize}
+    \item In genere $e^{tA}$ NON si calcola (serve sommare $\infty$ termini...).
+    \item Quello che si fa, guidati dalla teoria sviluppata, è trovare $N$ soluzioni linearmente indipendenti; con queste costruire l'integrale generale. Trovata 1 matrice risolvente $Y(t)$, la matrice di transizione in $t=0$ è $Y(t)Y(0)^{-1}$, ma è comunque molto lungo.
+    \item $\to$ Segui il testo, Pag 93.
+\end{itemize}
+
+Le sezioni 3.4.1 e 3.4.2 prendile dal testo.
+
+\textbf{Nota:} "Next Tool" si applica solo se $A$ ammette $N$ autovettori DISTINTI (il precedente deve essere Fully Automatic).
+
+\begin{itemize}
+    \item Con questo metodo calcoliamo l'esponenziale delle matrici, cioè:
+    $$ \dot{X} = AX \to X(t) = e^{tA} X_0 \quad \text{liscio liscio.} $$
+    \item Qui chiamo $\mu$ gli autovalori di $A$.
+    \item I $\mu_k \in \mathbb{C}$ possono essere sol. con molteplicità $> 1$ del polinomio caratteristico, inoltre possono $\exists \notin \mathbb{C}$ (se sono complessi sono a coppie coniugati).
+    \item Per hp $\exists N$ autovettori Lin. Indip. e $\Gamma$ è la Matrice le cui colonne sono gli autovettori.
+    Allora $\det \Gamma \neq 0$ e $\Gamma$ è invertibile ($\exists \Gamma^{-1}$).
+\end{itemize}
+
+\newpage
+
+Allora $\det \Gamma \neq 0 \to$ La Matrice $\Gamma$ definisce 1 cambiamento di base nello spazio vettoriale $\mathbb{C}^N$.
+
+\subsection{Metodo di calcolo dell'esponenziale di Matrice}
+(Da cui deriva direttamente la matrice di transizione in $t_0 = 0$).
+
+\textbf{Thm 3.40}
+1) $\Gamma^{-1} A \Gamma$ è la matrice diagonale con gli autovalori $\mu_k$ sulla diagonale, cioè:
+\begin{equation}
+    \Gamma^{-1} A \Gamma = (\mu_i \delta_{ij}), \quad i,j \in (1 \dots N) \tag{3.77}
+\end{equation}
+
+2) L'esponenziale di $t \Gamma^{-1} A \Gamma$ è 1 matrice diagonale con gli elementi che sono gli esponenziali degli autovalori moltiplicati per $t$, ovvero:
+\begin{equation}
+    e^{t \Gamma^{-1} A \Gamma} = \left( e^{t \mu_i} \delta_{ij} \right), \quad i,j \in (1 \dots N) \tag{3.78}
+\end{equation}
+
+3) Per l'esponenziale di $tA$ si trova:
+\begin{equation}
+    \boxed{ e^{tA} = \Gamma e^{t \Gamma^{-1} A \Gamma} \Gamma^{-1} }
+\end{equation}
+
+\textbf{Proof:}
+1) Indichiamo con $(A)_{\cdot j}$ l'elemento $a_{\cdot j}$. Siccome le colonne di $\Gamma$ sono gli autovettori di $A$, segue direttamente che:
+$$ (A \Gamma)_{kj} = \sum_{s=1}^N A_{ks} (\Gamma)_{sj} = \mu_j (\Gamma)_{kj} $$
+cioè ogni colonna di $A\Gamma$ è uguale alla corrispondente colonna di $\Gamma$ moltiplicata per il relativo autovalore. Allora:
+$$ (\Gamma^{-1} A \Gamma)_{ij} = \sum_{k}^N (\Gamma^{-1})_{ik} \mu_j (\Gamma)_{kj} = \mu_j \sum_{k}^N (\Gamma^{-1})_{ik} (\Gamma)_{kj} = \mu_j \delta_{ij} $$
+
+2) L'eq. (3.78) è immediata non appena si nota che, data la struttura diagonale di $\Gamma^{-1} A \Gamma$, si ha:
+$$ (t \Gamma^{-1} A \Gamma)^n = (t^n \mu_i^n \delta_{ij}) \quad (\to \text{serve pensare come } \sum_{n=0}^\infty \dots) $$
+
+3) Siccome i prodotti righe per colonne coinvolti sono in numero FINITO, tutte le serie coinvolte convergono assolutamente. Quindi ha senso scrivere:
+$$ \Gamma e^{t \Gamma^{-1} A \Gamma} \Gamma^{-1} = \Gamma \left[ \sum_{n=0}^\infty \frac{t^n (\Gamma^{-1} A \Gamma)^n}{n!} \right] \Gamma^{-1} $$
+$$ = \sum_{n=0}^\infty \Gamma (\Gamma^{-1} A \Gamma)^n \Gamma^{-1} t^n / n! $$
+Ma scritto esplicitamente è:
+$$ \Gamma (\Gamma^{-1} A \Gamma) (\Gamma^{-1} A \Gamma) \dots (\Gamma^{-1} A \Gamma) \Gamma^{-1} \frac{t^n}{n!} = $$
+$$ = \underbrace{(\Gamma \Gamma^{-1})}_{I} A \underbrace{(\Gamma \Gamma^{-1})}_{I} A \dots A \underbrace{(\Gamma \Gamma^{-1})}_{I} \frac{t^n}{n!} $$
+$$ = \sum_{n=0}^\infty \frac{t^n A^n}{n!} = e^{tA} \quad \square $$
+
+\newpage
+
+
+$$ \dot{X} = AX \implies \begin{pmatrix} \dot{x}_1 \\ \dot{x}_2 \end{pmatrix} = \begin{pmatrix} 7 & -4 \\ 5 & -2 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} $$
+$$ \begin{cases} \dot{x}_1 = 7x_1 - 4x_2 \\ \dot{x}_2 = 5x_1 - 2x_2 \end{cases} $$
+
+Chiamo gli autovalori $\mu_1$ e $\mu_2$.
+$$ |A - \lambda I| = 0 \implies \left| \begin{pmatrix} 7-\lambda & -4 \\ 5 & 2-\lambda \end{pmatrix} \right| = 0 \implies \lambda_{1,2} = \frac{5 \pm \sqrt{25-24}}{2} \implies \begin{cases} \mu_1 = 3 \\ \mu_2 = 2 \end{cases} $$
+
+Autovettori:
+Per $\mu_1 = 3$: $(A-3I)\binom{V_{1x}}{V_{1y}} = \binom{0}{0} \implies \binom{4 \ -4}{5 \ -5} \implies V_1 = \binom{1}{1}$.
+Per $\mu_2 = 2$: $(A-2I)\binom{V_{2x}}{V_{2y}} = \binom{0}{0} \implies \binom{5 \ -4}{5 \ -4} \implies V_2 = \binom{4}{5}$.
+
+Matrice degli autovettori:
+$$ \Gamma = (V_1 V_2) = \begin{pmatrix} 1 & 4 \\ 1 & 5 \end{pmatrix} $$
+Verifica $A\Gamma$:
+$$ A\Gamma = \begin{pmatrix} 7 & -4 \\ 5 & -2 \end{pmatrix} \begin{pmatrix} 1 & 4 \\ 1 & 5 \end{pmatrix} = \begin{pmatrix} 3 & 8 \\ 3 & 10 \end{pmatrix} $$
+Ogni colonna di $A\Gamma$ è uguale al suo $\mu$ per la corrispondente colonna di $\Gamma$:
+1a colonna: $3 \binom{1}{1} = \binom{3}{3}$. OK.
+2a colonna: $2 \binom{4}{5} = \binom{8}{10}$. OK.
+
+Ora cerco l'inversa $\Gamma^{-1}$.
+Cofattori: $\begin{pmatrix} 5 & -1 \\ -4 & 1 \end{pmatrix}^T = \begin{pmatrix} 5 & -4 \\ -1 & 1 \end{pmatrix}$.
+$\det \Gamma = 5-4 = 1$.
+Quindi $\Gamma^{-1} = \begin{pmatrix} 5 & -4 \\ -1 & 1 \end{pmatrix}$.
+Check $\Gamma^{-1} \Gamma = I$:
+$$ \begin{pmatrix} 5 & -4 \\ -1 & 1 \end{pmatrix} \begin{pmatrix} 1 & 4 \\ 1 & 5 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} \text{ OK.} $$
+
+Da cui $\Gamma^{-1} A \Gamma = M = \begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}$.
+
+La soluzione è allora scrivibile come $X(t) = e^{At} X_0$.
+Con $e^{tA} = \Gamma e^{t \Gamma^{-1} A \Gamma} \Gamma^{-1} = \Gamma e^{t \begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}} \Gamma^{-1}$.
+(Metodo I e Primo di Pag 98).
+
+$$ e^{tA} = \Gamma \begin{pmatrix} e^{3t} & 0 \\ 0 & e^{2t} \end{pmatrix} \Gamma^{-1} $$
+$$ = \begin{pmatrix} 1 & 4 \\ 1 & 5 \end{pmatrix} \begin{pmatrix} e^{3t} & 0 \\ 0 & e^{2t} \end{pmatrix} \begin{pmatrix} 5 & -4 \\ -1 & 1 \end{pmatrix} $$
+$$ = \begin{pmatrix} 1 & 4 \\ 1 & 5 \end{pmatrix} \begin{pmatrix} 5e^{3t} & -4e^{3t} \\ -e^{2t} & e^{2t} \end{pmatrix} \quad \text{(Errata corrige nei passaggi intermedi: $\Gamma \times Diag \times \Gamma^{-1}$)} $$
+Calcolo corretto:
+$\Gamma \times \text{Diag} = \begin{pmatrix} e^{3t} & 4e^{2t} \\ e^{3t} & 5e^{2t} \end{pmatrix}$.
+Moltiplico per $\Gamma^{-1}$:
+$$ e^{tA} = \begin{pmatrix} e^{3t} & 4e^{2t} \\ e^{3t} & 5e^{2t} \end{pmatrix} \begin{pmatrix} 5 & -4 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 5e^{3t}-4e^{2t} & -4e^{3t}+4e^{2t} \\ 5e^{3t}-5e^{2t} & -4e^{3t}+5e^{2t} \end{pmatrix} $$
+
+Quindi:
+$$ X(t) = e^{tA} X_0 \implies X(t) = \begin{pmatrix} 5e^{3t}-4e^{2t} & 4(e^{2t}-e^{3t}) \\ 5(e^{3t}-e^{2t}) & 5e^{2t}-4e^{3t} \end{pmatrix} \begin{pmatrix} x_{01} \\ x_{02} \end{pmatrix} $$
+
+Espandendo:
+$$ X_1(t) = (5e^{3t}-4e^{2t})x_{01} + 4(e^{2t}-e^{3t})x_{02} $$
+$$ X_2(t) = 5(e^{3t}-e^{2t})x_{01} + (5e^{2t}-4e^{3t})x_{02} $$
+Questo è l'integrale generale. Controlliamo se soddisfa il sistema.
+Vediamo la 1a componente $X_1$:
+$$ \dot{X}_1 = (15e^{3t} - 8e^{2t})x_{01} + (8e^{2t} - 12e^{3t})x_{02} $$
+Viene che $\dot{X}_1 = 7X_1 - 4X_2$?
+$$ 7X_1 - 4X_2 = 7[ (5e^{3t}-4e^{2t})x_{01} + 4(e^{2t}-e^{3t})x_{02} ] - 4 [ 5(e^{3t}-e^{2t})x_{01} + (5e^{2t}-4e^{3t})x_{02} ] $$
+$$ = (35e^{3t} - 28e^{2t})x_{01} + (28e^{2t} - 28e^{3t})x_{02} + (-20e^{3t} + 20e^{2t})x_{01} + (-20e^{2t} + 16e^{3t})x_{02} $$
+$$ = (15e^{3t} - 8e^{2t})x_{01} + (8e^{2t} - 12e^{3t})x_{02} \quad \square \text{ Check OK.} $$
+
+\newpage
+
+Quindi con il I Metodo, siccome ho già gli autovalori ed autovettori, ho già la soluzione...
+$$ \begin{pmatrix} X_1(t) \\ X_2(t) \end{pmatrix} = c_1 e^{2t} \begin{pmatrix} 4 \\ 5 \end{pmatrix} + c_2 e^{3t} \begin{pmatrix} 1 \\ 1 \end{pmatrix} $$
+cioè:
+$$ X_1 = 4c_1 e^{2t} + 1c_2 e^{3t} $$
+$$ X_2 = 5c_1 e^{2t} + 1c_2 e^{3t} $$
+
+Ma è vero che $\dot{X}_1 = 7X_1 - 4X_2$?
+$$ \dot{X}_1 = 8c_1 e^{2t} + 3c_2 e^{3t} $$
+$$ \stackrel{?}{=} 7(4c_1 e^{2t} + c_2 e^{3t}) - 4(5c_1 e^{2t} + c_2 e^{3t}) $$
+$$ = 28c_1 e^{2t} + 7c_2 e^{3t} - 20c_1 e^{2t} - 4c_2 e^{3t} $$
+$$ = 8c_1 e^{2t} + 3c_2 e^{3t} $$
+E analogamente per $\dot{X}_2 = 5X_1 - 2X_2$.
+$$ \dot{X}_2 = 10c_1 e^{2t} + 3c_2 e^{3t} $$
+$$ 5X_1 - 2X_2 = 5(4c_1 e^{2t} + c_2 e^{3t}) - 2(5c_1 e^{2t} + c_2 e^{3t}) $$
+$$ = 20c_1 e^{2t} + 5c_2 e^{3t} - 10c_1 e^{2t} - 2c_2 e^{3t} $$
+$$ = 10c_1 e^{2t} + 3c_2 e^{3t} \quad \text{OK.} $$
+
+\newpage
+
+\subsection{Matrice esponenziale per l'Oscillatore Armonico}
+$$ \ddot{x} + x = 0 \implies \dot{X} = AX \quad \text{con } A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} $$
+Sol. $x(t) = c_1 x_1(t) + c_2 x_2(t)$ con $x_1(t) = \binom{\cos t}{\sin t}, x_2(t) = \binom{-\sin t}{\cos t}$.
+$|A-\lambda I| = 0 \to \lambda^2 + 1 = 0 \to \lambda_1 = +i, \lambda_2 = -i$.
+Cerchiamo i due autovettori:
+Per $\lambda_1 = -i$:
+$$ \begin{pmatrix} i & -1 \\ 1 & i \end{pmatrix} \begin{pmatrix} V_x \\ V_y \end{pmatrix} = \binom{0}{0} \implies iV_x - V_y = 0 \implies V_y = iV_x \implies V = \begin{pmatrix} 1 \\ i \end{pmatrix} $$
+(Nota: Nelle note manoscritte è indicato $V=\binom{-i}{1}$, che è equivalente moltiplicando per $-i$).
+Per $\lambda_2 = +i$:
+$$ \begin{pmatrix} -i & -1 \\ 1 & -i \end{pmatrix} \begin{pmatrix} U_x \\ U_y \end{pmatrix} = \binom{0}{0} \implies -iU_x - U_y = 0 \implies U = \begin{pmatrix} i \\ 1 \end{pmatrix} $$
+
+Costruisco $\Gamma$:
+$$ \Gamma = \begin{pmatrix} i & -i \\ 1 & 1 \end{pmatrix} \implies \det \Gamma = i - (-i) = 2i $$
+$$ \Gamma^{-1} = \frac{1}{2i} \begin{pmatrix} 1 & -1 \\ -1 & i \end{pmatrix}^T = \frac{1}{2i} \begin{pmatrix} 1 & i \\ -1 & i \end{pmatrix} $$
+(Attenzione ai segni dei cofattori).
+Verifica:
+$$ \Gamma^{-1} A \Gamma = \frac{1}{2i} \begin{pmatrix} 1 & i \\ -1 & i \end{pmatrix} \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} i & -i \\ 1 & 1 \end{pmatrix} $$
+(Questo porta alla matrice diagonale degli autovalori).
+
+Quindi $e^{t\Gamma^{-1} A \Gamma} = \begin{pmatrix} e^{it} & 0 \\ 0 & e^{-it} \end{pmatrix}$.
+E la soluzione è:
+$$ e^{tA} = \Gamma e^{\dots} \Gamma^{-1} = \begin{pmatrix} i & -i \\ 1 & 1 \end{pmatrix} \begin{pmatrix} e^{it} & 0 \\ 0 & e^{-it} \end{pmatrix} \frac{1}{2i} \begin{pmatrix} 1 & i \\ 1 & i \end{pmatrix} \text{(Errata corrige nei segni dell'inversa nel manoscritto)} $$
+Correggiamo con l'inversa corretta $\Gamma^{-1} = \frac{1}{2i} \binom{1 \ i}{-1 \ i}$:
+$$ = \frac{1}{2i} \begin{pmatrix} i e^{it} & -i e^{-it} \\ e^{it} & e^{-it} \end{pmatrix} \begin{pmatrix} 1 & i \\ -1 & i \end{pmatrix} $$
+$$ = \frac{1}{2i} \begin{pmatrix} i(e^{it} + e^{-it}) & -(e^{it} - e^{-it}) \\ e^{it} - e^{-it} & i(e^{it} + e^{-it}) \end{pmatrix} $$
+Sapendo che $\cos t = \frac{e^{it} + e^{-it}}{2}$ e $\sin t = \frac{e^{it} - e^{-it}}{2i}$:
+$$ \implies e^{tA} = \begin{pmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{pmatrix} $$

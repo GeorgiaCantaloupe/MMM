@@ -1,0 +1,272 @@
+\lesson{13}
+
+\subsection{4.1 Richiami e preliminari su Sistemi Autonomi}
+Si vedano i Par. 1.1 e 1.3. Assumiamo le ipotesi del Corollario 2.33.
+Consideriamo il problema di Cauchy:
+\begin{equation}
+    \dot{x} = \Phi(x), \quad x(t_0) = x_0 \tag{4.1}
+\end{equation}
+con $\Phi \in C(A)$, $A \subset \mathbb{R}^N$ aperto e $\Phi$ localmente Lipschitziana in $A$.
+
+\textbf{Def 4.1 (Sistema Autonomo):} Il sistema dinamico definito dall'eq. (4.1), ove $\Phi(x)$ non dipende esplicitamente dal tempo $t$ (cioè non è $\Phi(x,t)$), si dice \textbf{AUTONOMO}. A volte si chiama "Legge di Fase".
+
+\textbf{Def 4.2 (Orbita e Grafico):} Sia $\varphi \in C^1(J)$ una soluzione di (4.1). Allora la curva
+$$ \{ \varphi(t) \mid t \in J \} \subset \mathbb{R}^N $$
+si dice \textbf{ORBITA}, mentre la curva
+$$ \{ (t, \varphi(t)) \mid t \in J \} \in \mathbb{R}^{N+1} $$
+si dice \textbf{TRAIETTORIA} (o GRAFICO) di $\varphi$.
+
+\textbf{Oss 4.3 (Traslabilità dei Tempi):} La scelta dell'istante iniziale, $t_0$, per il problema (4.1) è ininfluente per i sistemi autonomi. Infatti la soluzione massimale $\bar{\varphi}$ di $\dot{\bar{\varphi}} = \Phi(\bar{\varphi}), \bar{\varphi}(t_0) = x_0$ è data da $\bar{\varphi}(t) = \varphi(t - \bar{t}_0 + t_0)$, $t \in (J - t_0 + \bar{t}_0)$, come conseguenza del teorema di esistenza e unicità.
+
+\textbf{Def 4.3 (Ritratto di Fase):} L'insieme di tutte le orbite di un sistema dinamico è detto "Ritratto di Fase".
+
+Siccome c'è il teorema di esistenza e unicità (Thm di $!\exists$), due orbite generali soluzioni di $\dot{x} = \Phi(x)$ o sono disgiunte o sono identiche (non si intersecano mai). Questo è un concetto importante per tracciare il ritratto di fase.
+
+\textbf{Ex. Oscillatore Armonico (il tempo di percorrenza):}
+$$ \dot{x} = \pm \sqrt{\frac{2}{m}(E - V(x))} $$
+Vedi Thm 4.63.
+Da cui:
+$$ \Delta t = \int_{t_0}^t d\xi = \int_{x_0}^{x(t)} \frac{d\xi}{\sqrt{\frac{2}{m}[E - V(\xi)]}} $$
+Periodo delle oscillazioni.
+
+\subsection{Integrazione: Gallavotti Capitolo Due - Aspetti Qualitativi dei Moti Unidimensionali}
+
+\textbf{Thm 4.6.1:} I moti 1-D derivanti da forze solo posizionali sono CONSERVATIVI.
+\textbf{Def 2.1:} Dove il "moto" di 1 particella di massa $m$ osservato al tempo $t \in I \subset \mathbb{R}$ è 1 funzione $t \to x(t)$:
+$$ m\ddot{x}(t) = f(x(t)), \quad \forall t \in I. $$
+\textbf{Proof:} Si prende $m\ddot{x} = f(x)$ e si moltiplica per la velocità momentanea:
+\begin{equation}
+m\ddot{x}\dot{x} - f(x)\dot{x} = 0 \tag{2.12a}
+\end{equation}
+Definiamo $T(\eta) \equiv \frac{1}{2}m\eta^2$ (Energia Cinetica) e $U(\xi) = -\int^\xi f(x)dx$ (Energia Potenziale).
+E si nota che $\dot{T} = m\dot{x}\ddot{x}$ e $\dot{U} = -f(x)\dot{x}$.
+Da cui la (2.12a) diventa:
+$$ \frac{d}{dt} (T(\dot{x}) + U(x)) = 0 $$
+$$ \implies E(x, \dot{x}) = T(\dot{x}) + U(x) = \text{Costante} $$
+
+\textbf{Postilla:} Il Duale in Mecc. Stat. e non Mecc. Analitica si legge: "Non esistono Transizioni di Fase in una dimensione" (Ising Model $\beta > 0 \to \dots$).
+
+\textbf{Thm 2.2:} I moti con attrito (e.g. $-\beta \dot{x}$) sono dissipativi.
+$\sum F = ma \implies m\ddot{x} = -\beta \dot{x} + F(x) \implies m\ddot{x} - F(x) = -\beta \dot{x}$.
+Ma allora:
+$$ \dot{E} = \frac{d}{dt} \left( \frac{1}{2}m\dot{x}^2 + U(x) \right) = \dot{x}(m\ddot{x} - F(x)) = -\beta \dot{x}^2 \le 0 $$
+(eq 2.9.8 del Gallavotti).
+
+\subsection{Soluzioni Periodiche}
+
+\textbf{Oss 4.4:} Comunque due soluzioni, ottenute una dall'altra per traslazione temporale, hanno la stessa orbita ma NON lo stesso grafico.
+Se la soluzione massimale $\varphi$ del problema (4.1) soddisfa per un $T > 0$, che
+$$ \varphi(T+t_0) = \varphi(t_0) $$
+Segue, dall'oss 4.3 e dall'unicità della sol., che
+$$ \varphi(T+t) = \varphi(t), \quad \forall t \in \mathbb{R} \quad \text{ossia che} $$
+$\varphi$ è Periodica con Periodo $T$.
+Il seguente risultato è la versione vettoriale del lemma 1.25.
+
+\textbf{Lemma 4.5:} Sia $X \in C^1([0, +\infty))$. Supponiamo che
+$$ \lim_{t \to +\infty} X(t) = X_L \in \mathbb{R}^N \land \lim_{t \to +\infty} \dot{X}(t) = P_L \in \mathbb{R}^N $$
+Allora $P_L = 0 \in \mathbb{R}^N$.
+\textbf{Proof:} Si applica il Lemma 1.25 a ogni componente di $X$, cioè supponiamo per assurdo che $P_L \neq 0$, se c'è solo 1 sua componente $P_{L,j} \neq 0$ basta, allora - per il thm della permanenza del segno - si deve avere $\dot{X}_j(t) > \epsilon > 0$, per $t > t_0$ opportuni.
+Ma allora per $t > t_0$ si ha:
+$$ X_j(t) = X_j(t_0) + \int_{t_0}^t \dot{X}_j(\tau) d\tau > X_j(t_0) + \epsilon(t-t_0) \xrightarrow{t \to \infty} \infty $$
+Contro l'ipotesi che il limite sia $X_L$. $\square$
+
+\subsection{Ex 4.4 Still Harmonies, Conserved Quantities}
+Consideriamo il sistema dinamico degli esempi 2.3 e 3.22:
+$$
+\begin{cases}
+    \dot{x}_1 = -x_2 \quad (4.7) \\
+    \dot{x}_2 = x_1 \quad (4.8)
+\end{cases}
+$$
+Moltiplicando la (4.7) per $x_1$ e la (4.8) per $x_2$ e sommando si ottiene:
+$$ x_1 \dot{x}_1 + x_2 \dot{x}_2 = 0 $$
+da cui, per tutte le soluzioni (definite per $t \in \phi$), si ha:
+$$ X_1^2(t) + X_2^2(t) = X_1^2(0) + X_2^2(0) = R^2 $$
+Cioè l'orbita è 1 circonferenza.
+Ora dimostriamo anche che l'oscillatore la percorre tutta (periodicamente) e non solo un pezzettino: ragioniamo come segue.
+Chiamo $\varphi$ la sol. massimale. Uso il corollario 2.23 (con $A=\mathbb{R}^2$) per ottenere che $\varphi$ è definita su tutto $(-\infty, +\infty)$.
+Studio le derivate, in particolare i loro segni, nei vari quadranti per mostrare che il punto $\varphi(t)$ si muove sulla circonferenza in verso ANTIORARIO. Allora $\exists$ solo due casi:
+1) $\exists T > 0 : \varphi(T) = \varphi(0) \implies$ sol. periodica che spazza l'intera circonferenza.
+2) $\varphi$ non torna più alla posizione iniziale $\varphi(0)$. Allora $\exists X_L$ sulla circonferenza tale che $\varphi(t) \to X_L$ per $t \to +\infty$.
+Ma questo è impossibile perché si avrebbe:
+$$ \lim_{t \to +\infty} \dot{\varphi}(t) = \lim_{t \to +\infty} (-\varphi_2(t), \varphi_1(t)) = (-X_{L,2}, X_{L,1}) \neq 0 $$
+Contro il lemma 4.5. $\square$
+
+\subsection{Def 4.9 Integrale Primo}
+Considerato il sistema dinamico $\begin{cases} \dot{x} = \Phi(x) \\ x(t_0) = x_0 \end{cases}$, un suo integrale primo è una funzione $U \in C^1(A)$ tale che:
+$$ \frac{d}{dt} U(\varphi(t)) = \nabla U(\varphi(t)) \cdot \Phi(\varphi(t)) = 0, \quad t \in J, \quad (4.11) $$
+per qualunque soluzione $\varphi \in C^1(J)$.
+
+\textbf{Lemma 4.10:} La funzione $U \in C^1(A)$ è 1 integrale primo se e solo se
+$$ \nabla U \cdot \Phi(x) = 0, \quad \forall x \in A \quad (4.12) $$
+\textbf{Proof:} Per la regola di derivazione della funzione composta, se la (4.12) è vera, allora anche (4.11) lo è, cioè $U$ è integrale primo.
+Viceversa, suppongo $U$ integrale primo. Allora preso $x_0 \in A$, per l'unicità della sol. (Corollario 2.16) $\exists! \varphi(t)$ con $\varphi(0)=x_0$ e per questo:
+$$ 0 = \nabla U(\varphi(0)) \cdot \Phi(\varphi(0)) = \nabla U(x_0) \cdot \Phi(x_0) $$
+e dall'arbitrarietà di $x_0$ segue l'asserto.
+
+Perché sono importanti gli integrali primi? Spiego tutti i concetti:
+1) Se ho es. semplici passo da problemi differenziali a metodi algebrici (da Newton a Noether).
+2) Da grandi sistemi in alta dimensione $\implies$ abbasso di 1D il problema.
+
+\subsection{4.2 Equilibrio}
+Riprendiamo lo studio della sez. 1.3 (dedicata solo a ODE scalari).
+
+\textbf{Def 4.13:} Un punto $x_e \in A$ si dice "Di Equilibrio" o "Critico/Fisso" per il sys. autonomo $\dot{x} = \Phi(x)$ se e solo se $\Phi(x_e) = 0$.
+
+\textbf{Oss 4.14:} Come già osservato nel Thm 1.24, la Def 4.7 è motivata dal fatto che, se $x_e$ è di equilibrio, il Problema di Cauchy (4.11) con dato iniziale $\varphi(t_0) = x_e$ ha come soluzione quella costante $\varphi(t) = x_e, \forall t \in \mathbb{R}$.
+
+\textbf{Iniziamo a studiare il sys autonomo VICINO ai punti di equilibrio} (spiega potenziali locali, Godbillon-Vey etc).
+
+\textbf{Lemma 4.15 (Comportamento vicino ai punti di equilibrio):}
+Sia $\varphi \in C^1([\alpha, \beta))$ una soluzione del sys. auton. (4.1).
+Supponiamo che $\lim_{t \to \beta^-} \varphi(t) = x_L \in A$.
+Supponiamo anche che $\varphi(t)$ non sia la sol. costante.
+Allora valgono:
+\begin{enumerate}
+    \item $\Phi(x_L) = 0$ se e solo se $\beta = +\infty$. (4.15)
+    \item $\Phi(x_L) \neq 0$ se e solo se $\beta < +\infty$. (4.16)
+\end{enumerate}
+(Ex. Fisica 1 Paracadute di Aristotele, Fisica 2 scarica di 1 condensatore).
+
+\textbf{Proof:}
+A) Dimostriamo che $\Phi(x_L) = 0 \implies \beta = +\infty$.
+(L'argomento è simile a quello di lemma 2.17 $\to$ qui prolungamento con la costante).
+Se, per assurdo, $\beta < +\infty$ allora definisco:
+$$ \tilde{\varphi}(t) = \begin{cases} \varphi(t) & t < \beta \\ x_L & t \ge \beta \end{cases} $$
+e si vede subito che, usando l'hp $\varphi(\beta^-) = x_L$, che $\tilde{\varphi}$ è 1 sol. di classe $C^1([\alpha, +\infty))$ ma questo contraddice l'UNICITÀ di soluzione del problema di Cauchy:
+$\dot{x} = \Phi(x), X(\beta) = x_L$.
+Che ha una soluzione la costante, contro l'hp che $\varphi(t)$ non sia costante.
+
+B) Dimostriamo che $\beta \to \infty \implies \Phi(x_L) = 0$.
+Questo segue dal Lemma 4.5 con $P_L = \Phi(x_L)$ poiché, per le hp fatte,
+$$ \lim_{t \to +\infty} \dot{\varphi}(t) = \lim_{t \to +\infty} \Phi(\varphi(t)) = \Phi(x_L) \stackrel{\text{Lemma 4.5}}{=} 0 \quad \square $$
+
+Vediamo ora se l'equilibrio è STABILE, INSTABILE o ASINTOTICAMENTE STABILE.
+
+\subsection{Definizioni di Stabilità}
+
+\textbf{Def 4.10 (Stabile):} Il punto di equilibrio $x_e$ si dice "STABILE" se:
+$$ \forall \epsilon > 0, \exists \delta > 0 : \text{se } |x_0 - x_e| < \delta $$
+allora l'unica sol. massimale $\varphi$ del P.d.C. $\begin{cases} \dot{x} = \Phi(x) \\ x(0) = x_0 \end{cases}$ risulta definita almeno su $[0, +\infty)$, inoltre
+$$ |\varphi(t) - x_e| < \epsilon, \quad \forall t \in [0, +\infty). $$
+ALTRIMENTI SI DICE "INSTABILE".
+
+\textbf{Def 4.11 (Asintoticamente Stabile):} Un punto di eq. si dice "ASINTOTICAMENTE STABILE" se è stabile e se, inoltre, $\exists d > 0$ tale che se $|x_0 - x_e| < d$ allora la sol. di (4.17) soddisfa:
+$$ \lim_{t \to +\infty} \varphi(t) = x_e $$
+$\rightarrow$ Parla dei Fenomeni Dissipativi.
+
+Se torniamo all'es. dell'Osc. Arm. (ex 4.6), quello è 1 eq. STABILE ma NON ASINTOTICAMENTE STABILE, infatti c'è 1 integrale primo, la circonferenza nello spazio delle fasi, cioè l'energia si conserva.
+Come modificarlo affinché sia $\dot{E} < 0$? Con l'attrito! $E = \text{cost} \implies \text{IPTD}$.
+
+\textbf{Thm 4.19:} Se il sistema dinamico $\dot{x} = \Phi(x), x(0)=x_0$ ammette un integrale primo NON identicamente costante su alcun sottoinsieme aperto di $A$, allora il sys. dyn. non ha punti fissi ASINTOTICAMENTE stabili.
+(Fai l'esempio dell'energia meccanica 1D).
+Sia caso non dissipativo vs caso dissipativo (prendilo dal Gallavotti).
+Caso 1) $E = T + U = \text{cost}$.
+Caso 2) $q = 0$ (Sys isolato su $x$ e fermo...).
+Lagrangiane covariante per traslazioni $\implies$ Noether dice che è banale perché il punto è fermo in $x$.
+
+\subsection{Oscillatore Smorzato}
+Considero $\ddot{x} = -x - \dot{x}$ e pongo $\begin{cases} x_1 = x \\ x_2 = -\dot{x} \end{cases}$. Ottenendo:
+$$
+\begin{cases}
+    \dot{x}_1 = -x_2 \quad (4.23) \\
+    \dot{x}_2 = x_1 - x_2 \quad (4.24)
+\end{cases}
+$$
+Come in Ex 4.6 moltiplichiamo (4.23) per $x_1$ e (4.24) per $x_2$ e sommiamo ottenendo:
+$$ \frac{dE}{dt} = -2x_2^2, \quad E(t) = x_1^2(t) + x_2^2(t) $$
+$\implies \dot{E} \le 0$.
+
+\subsection{4.3 Equilibrio per sistemi lineari a coeff. costanti}
+Nota: dato che l'equilibrio Tutti i sys. sono LINEARI (Linearizzazione delle piccole oscillazioni, Taylor, ecc...).
+Studiamo l'eq. stabile e asintotico di $x_E = 0$ per
+$$ \dot{x} = Ax \quad (4.26) $$
+con $A$ matrice reale $N \times N$.
+
+\textbf{Thm 4.23 (FONDAMENTALE):}
+\begin{enumerate}
+    \item[A)] Se Tutti gli autovalori di $A$ hanno parte reale $< 0 \implies x_E=0$ è SIA STABILE che ASINTOTICAMENTE STABILE.
+    \item[B)] Se almeno $1 \lambda$ ha $\text{Re}(\lambda) > 0 \implies$ EQ. È INSTABILE.
+    \item[C)] Se $\text{Re}(\lambda) \le 0 \implies x_E=0$ è STABILE se e solo se $\forall \lambda_k$ con $\text{Re}(\lambda_k) = 0$ esiste autovettori lin. indip. in numero pari alla molteplicità algebrica $\nu_k$ di $\lambda_k$ (cioè molteplicità geometrica = molteplicità algebrica).
+\end{enumerate}
+
+\subsection{Esempi e Esercizi}
+
+\textbf{Ex 4.16 Stabilità:}
+Si consideri il sys. $\dot{x} = Ax$ con $A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ (Antisimmetrica).
+C'è $\exists 2$ autovalori complessi e coniugati: $\lambda_{1,2} = \pm i$. Quindi $\text{Re}(\lambda) = 0$.
+$\lambda_1 = i$, autovettore $V_1 = \binom{1}{-i}$. $\lambda_2 = -i$, autovettore $V_2 = \binom{1}{+i}$.
+Non serve ricorrere ad autovettori generalizzati. L'eq. è stabile ma NON asintoticamente stabile.
+Sono lin. ind? Si. $\implies$ Caso C del thm.
+
+\textbf{Ex 4.17 Instabilità:}
+Si consideri il sys. $\dot{x} = Ax$ con $A = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, cioè $\begin{cases} \dot{x}_1 = x_2 \\ \dot{x}_2 = 0 \end{cases}$ (MOTO GALILEIANO $\ddot{x}_1=0$).
+$A$ ha $1! \lambda$ ($\lambda_1 = \lambda_2 = 0$) con $\nu_L = 2$ ma $\mu_L = 1$!
+Autovettore indipendente $\binom{1}{0} \implies$ Thm 4.15 C) predice INSTABILITÀ, coerentemente poiché l'integrale generale è $X(t) = c_1 \binom{1}{0} + c_2 \binom{t}{1} \to$ Moto galileiano (che diverge). $\ddot{x}=0 \dots$
+
+\textbf{Ex 4.18 Stabilità Asintotica:}
+Si consideri $\dot{x} = Ax$ con $A = \begin{pmatrix} 0 & +1 \\ +1 & -1 \end{pmatrix}$.
+Gli autovalori sono complessi e coniugati con $\text{Re}(\lambda) < 0$:
+$$ \lambda_1 = \frac{-1 + i\sqrt{3}}{2}, \quad \lambda_2 = \frac{-1 - i\sqrt{3}}{2} $$
+(è il sys. dyn. di 4.22. Osc. Arm. Smorzato).
+CASO: Thm 4.15 A.
+Infatti: $X(t) = c_1 e^{-t/2} \cos(\frac{\sqrt{3}}{2}t) + c_2 e^{-t/2} \sin(\frac{\sqrt{3}}{2}t) \to 0$ è la sol. esplicita del moto.
+
+\subsection{Cambiamo Punto di Vista: Stesso Argomento di Pag 107}
+Classificazione dei Ritratti di Fase in $\mathbb{R}^2$.
+
+1) $[A]$ ha $2\lambda$ reali e 2 autovalori indipendenti, allora il sys. ammette le due soluzioni:
+$$ X_1(t) = e^{\lambda_1 t} V_1 \land X_2(t) = e^{\lambda_2 t} V_2 $$
+
+2) $[A]$ ha $2\lambda \in \mathbb{C}$, $\lambda_{1,2} = \alpha \pm i\beta$ e due autovettori complessi coniugati $V \pm iW$. Allora il sys ammette come base di soluzioni:
+$$ X_1(t) = e^{\alpha t}[\cos(\beta t)V - \sin(\beta t)W], \quad X_2(t) = e^{\alpha t}[\cos(\beta t)W + \sin(\beta t)V] $$
+
+3) $[A]$ ha $1!$ autovalore degenere $\lambda$ e non ha due autovettori indipendenti. Allora, detto $V_1$ un autovettore, si risolve il sistema $[A-\lambda I]V_2 = V_1$ e il sys ammette come base di soluzioni:
+$$ X_1(t) = e^{\lambda t} V_1, \quad X_2(t) = e^{\lambda t}(tV_1 + V_2) $$
+
+\subsubsection{Classificazione (Figure)}
+\textbf{A) CASO DI DUE AUTOVALORI REALI E DI SEGNO CONCORDE: NODO}
+(Instabile $\lambda > 0$, Stabile $\lambda < 0$).
+$X(t) = x_0 e^{\lambda t}$, $Y(t) = y_0 e^{\mu t}$. Da cui, invertendo la prima $t = \frac{1}{\lambda} \ln(x/x_0)$ si ha che le traiettorie sono $y^\lambda = C x^\mu$ e sono rette se $\lambda = \mu$.
+
+\textbf{B) DUE AUTOVALORI REALI, DI SEGNO OPPOSTO: SELLA}
+Assumo $\lambda > 0$ e $\mu < 0$. Sono instabili.
+$X(t) = x_0 e^{\lambda t}$, $Y(t) = y_0 e^{-|\mu| t}$.
+Che danno luogo a traiettorie iperboliche: $Y = C/x^{|\mu/\lambda|}$.
+
+\textbf{C) DUE AUTOVALORI IMMAGINARI PURI E CONIUGATI: CENTRO}
+$X(t) = A \cos(\omega t + \phi)$, $Y(t) = A \sin(\omega t + \phi)$.
+Le orbite sono circonferenze (o ellissi): $X^2 + Y^2 = A^2$.
+
+\textbf{D) DUE AUTOVALORI COMPLESSI E CONIUGATI: FUOCO}
+(Attrattivo $\alpha < 0$ o repulsivo $\alpha > 0$).
+$X(t) = A e^{\alpha t}(\dots)$, $Y(t) = A e^{\alpha t}(\dots)$.
+Le traiettorie sono SPIRALI.
+Se $\alpha > 0$ spirali instabili. Se $\alpha < 0$ spirali stabili.
+
+Questa è la SEZIONE 4.3.1 delle Dispense "SISTEMI LINEARI A coefficienti COSTANTI".
+
+\subsection{Il Piano Traccia-Determinante (2D)}
+Considerato il sys. dyn. in $\mathbb{R}^2$, $\dot{x} = Ax$ con $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$.
+Gli autovalori del suo $P(\lambda)$ si possono scrivere:
+$$ \lambda^2 - (a+d)\lambda + (ad-bc) = \lambda^2 - T\lambda + D = 0 $$
+Con $T = \text{Traccia di } A = (a+d)$ e $D = \text{determinante di } A = (ad-bc)$.
+Allora:
+$$ \lambda_{\pm} = \frac{1}{2} (T \pm \sqrt{T^2 - 4D}) $$
+Inoltre $\lambda_+ + \lambda_- = T$ e $\lambda_+ \lambda_- = D$.
+Classificazione nel piano $(T, D)$:
+\begin{itemize}
+    \item Parabola $T^2 - 4D = 0$: discrimine tra reale e complesso.
+    \item $D < 0$: \textbf{Saddle} (Sella).
+    \item $D > 0, T^2 - 4D > 0$ (Sopra parabola):
+        \begin{itemize}
+            \item $T < 0$: \textbf{Real Sink} (Nodo Stabile).
+            \item $T > 0$: \textbf{Real Source} (Nodo Instabile).
+        \end{itemize}
+    \item $D > 0, T^2 - 4D < 0$ (Dentro parabola):
+        \begin{itemize}
+            \item $T < 0$: \textbf{Spiral Sink} (Fuoco Stabile).
+            \item $T > 0$: \textbf{Spiral Source} (Fuoco Instabile).
+            \item $T = 0$: \textbf{Center} (Centro).
+        \end{itemize}
+\end{itemize}

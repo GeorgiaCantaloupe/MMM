@@ -1,0 +1,135 @@
+\contentsline {section}{\numberline {1}Lesson 1}{5}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Definizioni}{5}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Separazione di variabili}{8}{subsection.1.2}%
+\contentsline {section}{\numberline {2}Lezione 2 - 26/12/25}{8}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Disuguaglianza di Gronwall}{8}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Esercizi sulla separazione delle variabili}{10}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Analisi qualitativa}{10}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}(}{12}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Stabilità dei punti di equilibrio}{13}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Lezione 3}{15}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Esistenza di soluzioni per $ \dot {x}= f(x)$ 1D}{15}{subsection.3.1}%
+\contentsline {section}{\numberline {4}Lezione 4}{16}{section.4}%
+\contentsline {subsection}{\numberline {4.1}stima dei Tempi di percorrenza}{16}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Esistenza e unicità di sistemi dinamici del tipo: $\dot {x} = f(x,t)$}{17}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Frattura fra determinismo e prevedibilità}{19}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}1.6 Equaioni Differenziali del primo ordine in $\mathbb {R}$}{19}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Lesson 5}{21}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Sec 1.6: Equazioni Differenziali Lineari del Primo Ordine}{22}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Metodo della Variazione delle Costanti per trovare W}{23}{subsection.5.2}%
+\contentsline {subsubsection}{\numberline {5.2.1}Sec 1.7: Studio Qualitativo e Soluzioni: Esempi}{26}{subsubsection.5.2.1}%
+\contentsline {section}{\numberline {6}Lesson 6}{30}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Cap. 3: Sistemi di Eq. Diff. Lineari}{30}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Focus sull'Omogenea}{30}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Thm 3.2 Integrale Generale}{31}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Ex. 3.3 Determinazione delle costanti}{31}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Sec. 3.1 Eq. Diff. Lin. a Coefficienti Costanti}{32}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}Lemma 3.4 Termini Non Omogenei Tipici della Meccanica}{34}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Esercizi}{35}{subsection.6.7}%
+\contentsline {subsection}{\numberline {6.8}Ex 3.5}{35}{subsection.6.8}%
+\contentsline {subsection}{\numberline {6.9}Ex 3.6}{36}{subsection.6.9}%
+\contentsline {subsection}{\numberline {6.10}Ex. 3.8 Determinate l'integrale generale di}{39}{subsection.6.10}%
+\contentsline {subsection}{\numberline {6.11}Ex. 3.9 Determinare l'integrale generale di}{39}{subsection.6.11}%
+\contentsline {subsection}{\numberline {6.12}Ex 3.10 Si determini l'integrale generale di}{40}{subsection.6.12}%
+\contentsline {subsection}{\numberline {6.13}Esercizio: Portate a 1 sol di base (RANDOM Degenero Again)}{41}{subsection.6.13}%
+\contentsline {section}{\numberline {7}Lesson 7}{41}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Sec III.2: Sistemi Lineari Omogenei}{41}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Thm 3.17 (Principio di Sovrapposizione)}{42}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Lemma 3.18 (Collega $S$ a $\mathbb {R}^N$)}{42}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Thm 3.21 La dimensione di S è N}{42}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}L'oscillatore armonico come sistema dinamico (Approccio agli Autovalori)}{44}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7.6}Esercizi}{45}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7.7}Esercizio 1: Risolvere il sistema e determinare le soluzioni limitate su $[0, +\infty )$}{45}{subsection.7.7}%
+\contentsline {subsection}{\numberline {7.8}Esercizio 2: Si dia l'integrale generale (Caso Degenere)}{46}{subsection.7.8}%
+\contentsline {subsection}{\numberline {7.9}Esercizio 3: Si dia l'integrale generale di}{46}{subsection.7.9}%
+\contentsline {subsection}{\numberline {7.10}Esercizio 4: Risolvere il seguente sistema e determinare le soluzioni limitate su $(-\infty , 0]$}{47}{subsection.7.10}%
+\contentsline {section}{\numberline {8}Lesson 8}{48}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Sec III.2: Sistemi Lineari Omogenei}{48}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Thm 3.17 (Principio di Sovrapposizione)}{48}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Lemma 3.18 (Collega $S$ a $\mathbb {R}^N$)}{49}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Thm 3.21 La dimensione di S è N}{49}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Ex. 3.23: Il Sistema Dinamico del Moto Armonico}{50}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}L'oscillatore armonico come sistema dinamico (Approccio agli Autovalori)}{51}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}Esercizio 1: Risolvere il sistema e determinare le soluzioni limitate su $[0, +\infty )$}{52}{subsection.8.7}%
+\contentsline {subsection}{\numberline {8.8}Esercizio 1: Risolvere il sistema e determinare le soluzioni limitate su $[0, +\infty )$}{52}{subsection.8.8}%
+\contentsline {subsection}{\numberline {8.9}Esercizio 2: Si dia l'integrale generale (Caso Degenere)}{53}{subsection.8.9}%
+\contentsline {subsection}{\numberline {8.10}Esercizio 3: Si dia l'integrale generale di}{53}{subsection.8.10}%
+\contentsline {subsection}{\numberline {8.11}Esercizio 4: Risolvere il seguente sistema e determinare le soluzioni limitate su $(-\infty , 0]$}{54}{subsection.8.11}%
+\contentsline {section}{\numberline {9}Lesson 9}{55}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Esercizio 1: Autovalori Reali Distinti e Soluzioni Limitate}{55}{subsection.9.1}%
+\contentsline {subsection}{\numberline {9.2}Esercizio 2: Caso Degenere (Rango non massimo)}{57}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Esercizio 3: Autovalori Complessi Coniugati (Immaginari Puri)}{58}{subsection.9.3}%
+\contentsline {subsection}{\numberline {9.4}Richiamo: L'Oscillatore Armonico come Sistema Dinamico}{59}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Esercizio 4: Autovalori Complessi con Parte Reale}{60}{subsection.9.5}%
+\contentsline {section}{\numberline {10}Lesson 10}{61}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Esercizio: Soluzioni su semiretta negativa (p. 78)}{61}{subsection.10.1}%
+\contentsline {subsection}{\numberline {10.2}Digressione: Risoluzione ODE scalare con $\lambda $ coincidenti (p. 78 bis)}{61}{subsection.10.2}%
+\contentsline {subsection}{\numberline {10.3}Calcolo dell'Autovettore Generalizzato (p. 79)}{62}{subsection.10.3}%
+\contentsline {subsection}{\numberline {10.4}Verifiche dei conti (p. 79 check A)}{62}{subsection.10.4}%
+\contentsline {subsection}{\numberline {10.5}Verifiche dei conti con altra scelta di V (p. 79 check B)}{62}{subsection.10.5}%
+\contentsline {subsection}{\numberline {10.6}Sec III.3: Matrici Risolventi e di Transizione (p. 90)}{63}{subsection.10.6}%
+\contentsline {subsection}{\numberline {10.7}Def 3.25 Matrice di Transizione (p. 91)}{63}{subsection.10.7}%
+\contentsline {subsection}{\numberline {10.8}Thm 3.27 (p. 92)}{63}{subsection.10.8}%
+\contentsline {subsection}{\numberline {10.9}Thm 3.30 Proprietà Algebriche della Matrice di Transizione (p. 93)}{64}{subsection.10.9}%
+\contentsline {subsection}{\numberline {10.10}Thm 3.32 e Esempio 3.27 (p. 94)}{64}{subsection.10.10}%
+\contentsline {subsection}{\numberline {10.11}Continuazione Esempio 3.27 (p. 95)}{64}{subsection.10.11}%
+\contentsline {section}{\numberline {11}Lesson 11}{65}{section.11}%
+\contentsline {subsection}{\numberline {11.1}Esercizio: Soluzioni Limitate su $(-\infty , 0]$ (Pag. 76-77)}{65}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Metodo Classico (ODE)}{67}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Metodo Sistemi Dinamici}{67}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Recap: Come si calcola l'inversa $A^{-1}$ di A?}{68}{subsection.11.4}%
+\contentsline {subsection}{\numberline {11.5}Metodo Sys. Dyn.}{69}{subsection.11.5}%
+\contentsline {subsection}{\numberline {11.6}Esercizio (Pag. 83-84)}{70}{subsection.11.6}%
+\contentsline {subsection}{\numberline {11.7}Esercizio con Sovrapposizione (Pag. 85-86)}{70}{subsection.11.7}%
+\contentsline {subsection}{\numberline {11.8}Esercizio con Forzante Cosinusoidale (Pag. 86)}{71}{subsection.11.8}%
+\contentsline {section}{\numberline {12}Lesson 12}{71}{section.12}%
+\contentsline {subsection}{\numberline {12.1}Thm 3.33: Matrice Esponenziale}{71}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}Thm 3.35}{71}{subsection.12.2}%
+\contentsline {subsection}{\numberline {12.3}Metodo di calcolo dell'esponenziale di Matrice}{73}{subsection.12.3}%
+\contentsline {subsection}{\numberline {12.4}Matrice esponenziale per l'Oscillatore Armonico}{77}{subsection.12.4}%
+\contentsline {section}{\numberline {13}Lesson 13}{77}{section.13}%
+\contentsline {subsection}{\numberline {13.1}4.1 Richiami e preliminari su Sistemi Autonomi}{77}{subsection.13.1}%
+\contentsline {subsection}{\numberline {13.2}Integrazione: Gallavotti Capitolo Due - Aspetti Qualitativi dei Moti Unidimensionali}{78}{subsection.13.2}%
+\contentsline {subsection}{\numberline {13.3}Soluzioni Periodiche}{79}{subsection.13.3}%
+\contentsline {subsection}{\numberline {13.4}Ex 4.4 Still Harmonies, Conserved Quantities}{79}{subsection.13.4}%
+\contentsline {subsection}{\numberline {13.5}Def 4.9 Integrale Primo}{80}{subsection.13.5}%
+\contentsline {subsection}{\numberline {13.6}4.2 Equilibrio}{80}{subsection.13.6}%
+\contentsline {subsection}{\numberline {13.7}Definizioni di Stabilità}{81}{subsection.13.7}%
+\contentsline {subsection}{\numberline {13.8}Oscillatore Smorzato}{81}{subsection.13.8}%
+\contentsline {subsection}{\numberline {13.9}4.3 Equilibrio per sistemi lineari a coeff. costanti}{81}{subsection.13.9}%
+\contentsline {subsection}{\numberline {13.10}Esempi e Esercizi}{82}{subsection.13.10}%
+\contentsline {subsection}{\numberline {13.11}Cambiamo Punto di Vista: Stesso Argomento di Pag 107}{82}{subsection.13.11}%
+\contentsline {subsubsection}{\numberline {13.11.1}Classificazione (Figure)}{82}{subsubsection.13.11.1}%
+\contentsline {subsection}{\numberline {13.12}Il Piano Traccia-Determinante (2D)}{83}{subsection.13.12}%
+\contentsline {section}{\numberline {14}Lesson 14}{83}{section.14}%
+\contentsline {subsection}{\numberline {14.1}Esercizio 1}{83}{subsection.14.1}%
+\contentsline {subsection}{\numberline {14.2}Esercizio 2}{84}{subsection.14.2}%
+\contentsline {subsection}{\numberline {14.3}Esercizio 3}{84}{subsection.14.3}%
+\contentsline {subsection}{\numberline {14.4}Esercizio 4}{85}{subsection.14.4}%
+\contentsline {subsection}{\numberline {14.5}Esercizio 5}{85}{subsection.14.5}%
+\contentsline {subsection}{\numberline {14.6}Esercizio 6}{86}{subsection.14.6}%
+\contentsline {subsection}{\numberline {14.7}Teorema 4.29: Stabilità Lineare}{87}{subsection.14.7}%
+\contentsline {subsection}{\numberline {14.8}Esercizio 7}{87}{subsection.14.8}%
+\contentsline {subsubsection}{\numberline {14.8.1}7.a)}{87}{subsubsection.14.8.1}%
+\contentsline {subsubsection}{\numberline {14.8.2}7.b)}{87}{subsubsection.14.8.2}%
+\contentsline {subsection}{\numberline {14.9}Esercizio 8}{88}{subsection.14.9}%
+\contentsline {subsection}{\numberline {14.10}Sec IV.4: Stabilità alla Liapunov}{89}{subsection.14.10}%
+\contentsline {subsection}{\numberline {14.11}Esempio: Pendolo con e senza attrito}{89}{subsection.14.11}%
+\contentsline {subsection}{\numberline {14.12}Ex 4.43: Pendolo Dissipativo}{89}{subsection.14.12}%
+\contentsline {section}{\numberline {15}Lesson 15}{90}{section.15}%
+\contentsline {subsection}{\numberline {15.1}Ex. 4.44: Due Masse}{90}{subsection.15.1}%
+\contentsline {subsection}{\numberline {15.2}Ex 4.49}{91}{subsection.15.2}%
+\contentsline {subsection}{\numberline {15.3}Teorema 4.50: Criterio di Stabilità di Dirichlet}{91}{subsection.15.3}%
+\contentsline {subsection}{\numberline {15.4}Teorema 4.54: Versione Alternativa del Criterio di Dirichlet}{91}{subsection.15.4}%
+\contentsline {subsection}{\numberline {15.5}Thm 4.56: Stabilità Asintotica e Dissipazione}{92}{subsection.15.5}%
+\contentsline {subsection}{\numberline {15.6}Thm 4.58: Criterio di Instabilità}{92}{subsection.15.6}%
+\contentsline {subsection}{\numberline {15.7}IV.7: Diagramma di Fase e Spazio delle Fasi}{93}{subsection.15.7}%
+\contentsline {subsection}{\numberline {15.8}Mappa Logistica: Il Chaos Deterministico}{94}{subsection.15.8}%
+\contentsline {subsection}{\numberline {15.9}1) Partiamo da numeri interi}{94}{subsection.15.9}%
+\contentsline {subsection}{\numberline {15.10}2) E quelli con la virgola?}{94}{subsection.15.10}%
+\contentsline {subsection}{\numberline {15.11}Mappa Logistica $X \in [0,1]$}{94}{subsection.15.11}%
+\contentsline {subsection}{\numberline {15.12}Perché succede? Per $r=4$ (Chaos pieno)}{94}{subsection.15.12}%
+\contentsline {subsection}{\numberline {15.13}Studiamo la Mappa Logistica per $r=4$}{95}{subsection.15.13}%
+\contentsline {subsection}{\numberline {15.14}Entropia di Boltzmann e Riduzionismo Statistico}{96}{subsection.15.14}%
+\contentsline {section}{\numberline {16}Approfondimenti}{97}{section.16}%
+\contentsline {subsection}{\numberline {16.1}Teorema delle Funzioni Implicite (Teorema di Dini)}{97}{subsection.16.1}%

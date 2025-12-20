@@ -1,0 +1,265 @@
+\lesson{15}
+
+Dirichlet ha 1 valore storico. Studiamo in $\mathbb{R}^N$:
+\begin{equation}
+    \ddot{\underline{Y}} = f(\underline{Y}, \dot{\underline{Y}}) \tag{4.55}
+\end{equation}
+Con condizioni iniziali:
+\begin{equation}
+    \underline{Y}(0) = \underline{Y}_0, \quad \dot{\underline{Y}}(0) = \underline{\dot{Y}}_0 \tag{4.56, 4.57}
+\end{equation}
+$f \in C(A)$, $A \subset \mathbb{R}^{2N}$ aperto, $f$ localmente Lipschitziana.
+
+\subsection{Ex. 4.44: Due Masse}
+Due masse $m_1, m_2$ che si muovono sulla retta, soggette a forze elastiche e dissipative tali che:
+\begin{equation}
+\tag{4.58}
+\begin{cases}
+    m_1 \ddot{y}_1 = -k y_1 - k(y_1 - y_2) - b \dot{y}_1 \\
+    m_2 \ddot{y}_2 = -k(y_2 - 3a) - k(y_2 - y_1) - b \dot{y}_2
+\end{cases}
+\end{equation}
+(Forze elastiche tra loro e verso il centro per $m_1$, e verso $3a$ per $m_2$).
+
+\textbf{Nota:} Chiaramente il sistema di ODE qui su $\mathbb{R}^N$ è equivalente a 1 sys. dyn. del I ord. in $\mathbb{R}^{2N}$. Basta usare la trasformazione:
+\begin{equation}
+\underline{X} = (x_1, x_2) = (\underline{Y}, \dot{\underline{Y}}) \in \mathbb{R}^{2N} \implies \begin{cases} \dot{\underline{X}} = \Phi(\underline{X}) := (x_2, f(x_1, x_2)) \\ \underline{X}(0) = (\underline{Y}_0, \dot{\underline{Y}}_0) \end{cases} \tag{4.61}
+\end{equation}
+
+\textbf{Def 4.45:} Un punto $Y_{eq} \in \mathbb{R}^N$ (tale che $(Y_{eq}, 0) \in A$) si dice "di equilibrio" o "fisso" per il sys. dyn. autonomo (4.55) se e solo se $f(Y_{eq}, 0) = 0$.
+
+\textbf{Def 4.46 (Stabilità):} Il punto fisso $Y_{eq} \in \mathbb{R}^N$ si dice "stabile" se $\forall \epsilon > 0, \exists \delta > 0$ tale che se:
+$$ |Y_0 - Y_{eq}|^2 + |\dot{Y}_0|^2 < \delta^2 $$
+allora l'unica soluzione massimale $\varphi(t)$ di (4.55-4.57) risulta definita (almeno) su $[0, +\infty)$ e soddisfa:
+$$ |\varphi(t) - Y_{eq}|^2 + |\dot{\varphi}(t)|^2 < \epsilon^2, \quad \forall 0 < t < +\infty $$
+Altrimenti il punto fisso si dice "INSTABILE".
+
+\textbf{Def 4.47 (Stabilità Asintotica):} Il punto fisso si dice "ASINTOTICAMENTE STABILE" se è stabile e, inoltre, $\exists d > 0$:
+$$ \text{se } |Y_0 - Y_{eq}|^2 + |\dot{Y}_0|^2 < d^2 \implies \lim_{t \to +\infty} \varphi(t) = Y_{eq} \land \lim_{t \to +\infty} \dot{\varphi}(t) = 0 $$
+
+\textbf{Oss 4.48:} Il punto $Y_{eq} \in \mathbb{R}^N$ è di equilibrio per il sys. (4.55) (stabile e/o asintoticamente) se e solo se il punto $(Y_{eq}, 0) \in \mathbb{R}^{2N}$ lo è per (4.61).
+
+\subsection{Ex 4.49}
+Il sys. dyn. dell'ex 4.44 ha il campo al I membro:
+$$ f(Y, \dot{Y}) = (-ky_1 - k(y_1 - y_2) - b\dot{y}_1, \ -k(y_2 - 3a) - k(y_2 - y_1) - b\dot{y}_2) $$
+Per determinare i Punti Fissi richiedo $f(Y, 0) = 0$ ed ottengo:
+$$ \begin{cases} -2y_1 + y_2 = 0 \\ y_1 - 2y_2 = -3a \end{cases} \implies \exists! \text{ sol. } \begin{cases} y_1 = a \\ y_2 = 2a \end{cases} $$
+Esiste un unico punto di equilibrio $Y_e = (a, 2a)$ (come fisicamente intuitivo: equi-posizionate, stesse molle/masse).
+
+\subsection{Teorema 4.50: Criterio di Stabilità di Dirichlet}
+
+\textbf{Ipotesi:} $f$ non dipende da $\dot{y}$ e per $Y \in A \subset \mathbb{R}^N$ aperto si ha:
+$$ f(Y) = -\nabla U(Y) \quad \text{con } U \in C^2(A) $$
+($U$ è il potenziale, $\nabla U$ è la forza conservativa).
+
+\textbf{Ipotesi:} $U$ ha 1 massimo isolato in $Y_{eq} \in A$.
+(Attenzione: in fisica spesso si usa $F = -\nabla V$ dove $V$ è il potenziale, qui $f = \nabla U$, quindi $U = -V$. Un massimo di $U$ corrisponde a un minimo del potenziale fisico $V$).
+
+\textbf{Tesi:} $Y_{eq}$ è un punto di Equilibrio Stabile per (4.55).
+
+\textbf{Proof:}
+$Y_{eq}$ è un punto di equilibrio perché $f(Y_{eq}) = \nabla U(Y_{eq}) = 0$.
+Per dimostrare che è stabile uso l'Oss. 4.48 $\to$ Dimostro che è stabile per il sys. dyn. (4.61) e lo faccio costruendo 1 funzione di Lyapunov. Quale uso? L'ENERGIA!
+(Come di prassi, riscalo il potenziale per avere $W(0,0)=0$, la i pot. def. a meno di costanti).
+$$ W(x_1, x_2) = \frac{1}{2}|x_2|^2 - U(x_1) + U(Y_{eq}) $$
+Infatti vale $W(Y_{eq}, 0) = 0$. Inoltre:
+$$ W(x_1, x_2) \ge \frac{1}{2}|x_2|^2 \ge 0 \quad (\text{se } x_2 \neq 0) $$
+$$ W(x_1, x_2) = -U(x_1) + U(Y_{eq}) \ge 0 \quad (\text{poiché } Y_{eq} \text{ è massimo per } U) $$
+Calcoliamo la derivata orbitale:
+$$ \nabla W \cdot \Phi(x) = (-\nabla U(x_1), x_2) \cdot (x_2, f(x_1)) = -\nabla U(x_1) \cdot x_2 + x_2 \cdot f(x_1) $$
+Poiché $f(x_1) = \nabla U(x_1)$, si ha:
+$$ = -\nabla U(x_1) \cdot x_2 + x_2 \cdot \nabla U(x_1) = 0 \quad \square $$
+
+\subsection{Teorema 4.54: Versione Alternativa del Criterio di Dirichlet}
+E se le ODE del II ordine sono dissipative? Uso ancora l'Energia Meccanica come funzione di Lyapunov per mostrare l'asintotica stabilità del punto fisso.
+
+Sia $Y_{eq}$ 1 P.F. del sys. dyn. (4.55).
+\textbf{Hp:} $\exists 2$ funzioni $T \in C(B)$ e $U \in C(B_1)$ con $B \subset A$ sfera aperta di centro $(Y_{eq}, 0)$ e $B_1 := \{ z \in \mathbb{R}^N : (z, 0) \in B \}$.
+E tali che valga:
+1) $T > 0$ in $B \setminus \{(Y_{eq}, 0)\}$ e $T=0$ in $\{(Y_{eq}, 0)\}$.
+2) $Y_{eq}$ è 1 massimo relativo del "potenziale" $U$ con $U(Y_{eq}) = 0$.
+3) Presa la sol. $\psi(t)$ del sys (4.55), la funzione
+$$ t \to T(\psi, \dot{\psi}) - U(\psi) = E(\psi, \dot{\psi}) $$
+è non crescente.
+
+\textbf{Tesi:} Allora $Y_{eq}$ è Stabile.
+
+\textbf{Proof:} Ovvia, ricalca nel caso delle hp di Lyapunov.
+
+\textbf{Esempio 4.55:} Calcoliamo la derivata dell'Energia $E(\psi, \dot{\psi})$ relativa all'ex. 4.44.
+$$ \frac{d}{dt} \left[ T(\psi, \dot{\psi}) - U(\psi) \right] = m_1 \dot{\psi}_1 \ddot{\psi}_1 + m_2 \dot{\psi}_2 \ddot{\psi}_2 + k \psi_1 \dot{\psi}_1 + k(\psi_1 - \psi_2)(\dot{\psi}_1 - \dot{\psi}_2) + k(\psi_2 - 3a)\dot{\psi}_2 $$
+Sostituendo le equazioni del moto:
+$$ = \dot{\psi}_1 [ -k\psi_1 - k(\psi_1 - \psi_2) - b\dot{\psi}_1 ] + \dot{\psi}_2 [ -k(\psi_2 - 3a) - k(\psi_2 - \psi_1) - b\dot{\psi}_2 ] + \dots $$
+I termini conservativi si elidono e rimane:
+$$ \frac{d}{dt} E = -b\dot{\psi}_1^2 - b\dot{\psi}_2^2 = -b|\dot{\Psi}|^2 \le 0 \implies \text{Stabile, ok!} $$
+
+\subsection{Thm 4.56: Stabilità Asintotica e Dissipazione}
+Supponiamo che in $A = A_1 \times A_2$, $A_1, A_2 \subset \mathbb{R}^N$ aperti, valga:
+$$ f(Y, \dot{Y}) = \nabla U(Y) + a(\dot{Y}) $$
+con $U \in C^2(A_1)$ e $a$ loc. lip. in $A_2$.
+\textbf{Hp:} $U$ ha 1! punto critico $Y_{eq}$ in $A_1$ che è 1 Massimo isolato.
+\textbf{Hp:} $0 \in A_2$ e vale $a(\dot{Y})\dot{Y} < 0$ per $\dot{Y} \neq 0$.
+\textbf{Tesi:} $Y_{eq}$ è 1 punto fisso ASINTOTICAMENTE stabile per (4.55).
+\textbf{Proof:} Basta verificare le hp del Thm di Lyapunov (vedi $\dot{W} < 0$).
+
+\subsection{Thm 4.58: Criterio di Instabilità}
+Supponiamo che $f \equiv f(Y)$ (non dipende da $\dot{Y}$) e che per $Y \in A_1 \subset \mathbb{R}^N$ aperto valga $f(Y) = \nabla U(Y)$.
+Allora se la matrice Hessiana $D^2U$ calcolata in $Y=Y_{eq}$ ha anche 1! autovalore positivo $\to Y_{eq}$ è instabile per il sys. dyn. (4.55).
+
+\textbf{Proof:} Basta notare che il campo delle direzioni è $\Phi(x) = (x_2, \nabla U(x_1))$ e farne lo Jacobiano in $(Y_{eq}, 0)$:
+$$ \frac{\partial \Phi}{\partial X} = \begin{pmatrix} 0 & Id \\ HU(Y_{eq}) & 0 \end{pmatrix} $$
+Per vedere che il linearizzato $\dot{\Phi}$ e l'Hessiano di $U(x)$ sono parenti stretti.
+Allora posso usare il Thm 4.29 di stabilità lineare finché mi interesso alla instabilità!
+
+\newpage
+
+\subsection{IV.7: Diagramma di Fase e Spazio delle Fasi}
+Considerato 1 sys dyn del II ORD in $\mathbb{R}^1$ (Moti Meccanici sulla retta).
+Si ha ovviamente:
+$$ m\ddot{x} = f(x) \quad \text{e} \quad E = \frac{1}{2}m\dot{\phi}(t)^2 - U(\varphi(t)) = \text{costante} $$
+Allora risulta comodo rappresentare il Moto nello spazio delle Fasi $\{(x, \dot{x})\}$. Tramite il Diagramma di Fase (già visto): facciamo esempi.
+
+\begin{itemize}
+    \item \textbf{V(x) Quadratico (Buca):} Orbite chiuse concentriche (ellissi). Centro.
+    \item \textbf{V(x) Doppia Buca (Double Well):} Due centri separati da un punto di sella. Orbite a forma di "otto" (traiettoria omoclinica/eteroclinica) che separa le oscillazioni in una buca da quelle che le comprendono entrambe.
+    \item \textbf{V(x) Cubico:} Una buca e una collina. Orbite chiuse nella buca, traiettorie aperte altrove. Punto di sella instabile che separa i regimi.
+\end{itemize}
+(Vedi disegni nel manoscritto).
+
+\newpage
+
+\subsection{Mappa Logistica: Il Chaos Deterministico}
+Vogliamo mettere $\dot{X} = r X(1-X)$ su 1 PC.
+Subito ci serve BINARIZZARE NUMERI IN BASE DIECI.
+La mappa è NON-lineare. Competizione (biologica ecc).
+
+\subsection{1) Partiamo da numeri interi}
+48 in Binario?
+$$ 48 \to 110000 $$
+Procedura:
+$48 / 2 = 24$ (R=0)
+$24 / 2 = 12$ (R=0)
+$12 / 2 = 6$ (R=0)
+$6 / 2 = 3$ (R=0)
+$3 / 2 = 1$ (R=1)
+$1 / 2 = 0$ (R=1)
+Leggo dal basso: 110000.
+
+Esempio: 2210 in Binario?
+$2210/2 = 1105$ (R=0)
+$1105/2 = 552$ (R=1)
+$552/2 = 276$ (R=0)
+... e così via.
+Quindi $2210 \to 100010100010$.
+
+\subsection{2) E quelli con la virgola?}
+Dopo la virgola, invece di dividere $\times 2$, Moltiplico per 2 (e se viene $>1$ levo 1 e mi fermo solo se ottengo esattamente 1 (o finisce), altrimenti è periodico in binario).
+
+Esempio: 10,6 in binario?
+$10 \to 1010$ (Parte intera).
+Ma 0,6?
+$0.6 \times 2 = 1.2 \to \boxed{1}, 0.2$
+$0.2 \times 2 = \boxed{0}.4$
+$0.4 \times 2 = \boxed{0}.8$
+$0.8 \times 2 = 1.6 \to \boxed{1}, 0.6$ STOP (Tornato a 0.6).
+Quindi $0.6$ è periodico: $\overline{1001}$.
+$$ 10.6 = 1010, 1001\overline{1001} $$
+
+Esempio: 12,125.
+Parte intera $12 \to 1100$.
+Parte decimale 0,125:
+$0.125 \times 2 = \boxed{0}.250$
+$0.250 \times 2 = \boxed{0}.5$
+$0.5 \times 2 = \boxed{1}.0$ STOP.
+$12,125 = 1100,001$.
+
+Esempio: 24,25 (il Doppio).
+$24 \to 11000$.
+$0.25 \to 0,01$.
+$24,25 = 11000,01$.
+
+\textbf{Nota: Binary Shift.}
+Moltiplicare per 2 è uguale a "Far scorrere il Nostro Codice Verso destra" (shift a sinistra delle cifre rispetto alla virgola).
+
+\subsection{Mappa Logistica $X \in [0,1]$}
+$$ X(t+1) = r X(t)[1 - X(t)] \quad \text{Iterazione Grafica} $$
+Grafico $X_{t+1}$ vs $X_t$ (Parabola). Bisettrice $y=x$.
+Se $r < 3$: Punto fisso stabile.
+Se $r > 3$: Biforcazioni (Period doubling).
+Se $r > 3.57$: Muro di Feigenbaum: CHAOS DETERMINISTICO.
+Cerchiate in rete: "Mappa Logistica".
+
+\subsection{Perché succede? Per $r=4$ (Chaos pieno)}
+Si capisce bene (e c'entra con il PdC e l'errore finito).
+
+\textbf{Preambolo Trigonometrico:}
+$$ \cos(2\alpha) = 1 - 2\sin^2(\alpha) = 1 - 2[1 - \cos^2(\alpha)] = 2\cos^2(\alpha) - 1 $$
+Da cui:
+$$ \cos^2(\alpha) = \frac{\cos(2\alpha) + 1}{2} $$
+Ci servirà tra poco.
+
+\subsection{Studiamo la Mappa Logistica per $r=4$}
+$$ X_{t+1} = 4 X_t (1 - X_t) $$
+Uso la sostituzione:
+$$ X_t = \frac{1 - \cos(Q_t)}{2} $$
+Quindi:
+$$ \frac{1 - \cos(Q_{t+1})}{2} = 4 \left[ \frac{1 - \cos(Q_t)}{2} \right] \left[ 1 - \frac{1 - \cos(Q_t)}{2} \right] $$
+$$ = 4 \left[ \frac{1 - \cos(Q_t)}{2} \right] \left[ \frac{2 - 1 + \cos(Q_t)}{2} \right] $$
+$$ \implies \frac{1 - \cos(Q_{t+1})}{2} = (1 - \cos(Q_t))(1 + \cos(Q_t)) $$
+$$ \implies \frac{1 - \cos(Q_{t+1})}{2} = 1 - \cos^2(Q_t) $$
+$$ \implies [1 - \cos(Q_{t+1})] = 2[1 - \cos^2(Q_t)] $$
+Ora uso $\cos^2(Q_t) = \frac{\cos(2Q_t)+1}{2}$.
+$$ [1 - \cos(Q_{t+1})] = 2 \left[ 1 - \left\{ \frac{\cos(2Q_t)+1}{2} \right\} \right] = 2 \left[ \frac{2 - 1 - \cos(2Q_t)}{2} \right] $$
+$$ \implies 1 - \cos(Q_{t+1}) = 1 - \cos(2Q_t) $$
+Cioè:
+$$ \cos(Q_{t+1}) = \cos(2Q_t) $$
+È 1 BINARY SHIFT!
+Allora Dopo 1 Numero di iterazioni pari alla precisione Numerica (strumento di misura, R-Trouble), divento 1 Generatore RANDOM! (Perdita totale dell'informazione sulla condizione iniziale).
+
+\newpage
+
+\subsection{Entropia di Boltzmann e Riduzionismo Statistico}
+$S$ come misura del disordine.
+$$ S = k \ln \Gamma $$
+dove $\Gamma$ è dato dal "Numero di Microstati che contribuisce a 1 Macrostato". Non si capisce nulla, facciamo 1 esempio.
+
+\textbf{Modello di Ehrenfest:}
+Studio 1 "sacco". $N = N_a + N_b$.
+Numero di configurazioni:
+$$ \Gamma = \binom{N}{N_a} = \binom{N}{N_b} $$
+$$ S_1 = \ln \binom{N}{N_a} = \ln \frac{N!}{N_a! N_b!} = \ln N! - \ln N_a! - \ln N_b! $$
+Ora uso Stirling ($N$ è grande) $\ln x! \sim x \ln x - x$.
+$$ S = N \ln N - N - (N_a \ln N_a - N_a) - (N_b \ln N_b - N_b) $$
+I termini lineari si cancellano ($N - N_a - N_b = 0$).
+Studio $S/N = s$ (densità di entropia) $\to$ "perché è meglio".
+$$ s = \frac{S}{N} = \frac{1}{N} [ N \ln N - N_a \ln N_a - N_b \ln N_b ] $$
+$$ = \frac{1}{N} [ (N_a + N_b) \ln N - N_a \ln N_a - N_b \ln N_b ] $$
+$$ = \frac{1}{N} [ -N_a \ln \left(\frac{N_a}{N}\right) - N_b \ln \left(\frac{N_b}{N}\right) ] $$
+Chiamo $\rho_a = \frac{N_a}{N}$ e $\rho_b = \frac{N_b}{N}$.
+Ma $\rho_a + \rho_b = 1$, quindi $\rho_b = (1-\rho)$.
+$$ s = -\rho \ln \rho - (1-\rho) \ln(1-\rho) $$
+Espressione di Gibbs.
+
+\textbf{Nota Storica: Shannon e Von Neumann}
+Se $N \to \infty$, $\rho_a \to P_a$.
+$$ S = -P \ln P - (1-P) \ln(1-P) \quad \text{(Entropia di Shannon)} $$
+Quando è massima $S$?
+$$ \frac{dS}{dP} = 0 \to -\ln P - 1 + \ln(1-P) + 1 = 0 \to \ln\left(\frac{1-P}{P}\right) = 0 \implies \frac{1-P}{P} = 1 \implies P = 1/2 $$
+MASSIMO DISORDINE.
+
+Ora introduco l'ENERGIA: Voglio che $\exists \langle E \rangle$.
+Moltiplicatori di Lagrange:
+$$ S_{\lambda, \beta} = -\sum_i P_i \ln P_i - \lambda (\sum P_i - 1) - \beta (\sum P_i U_i - E) $$
+Massimizzando si ottiene la distribuzione canonica di Boltzmann:
+$$ P_{eq} = \frac{e^{-\beta E_i}}{Z}, \quad Z = \sum e^{-\beta E_i} $$
+
+\textbf{Schema di Riduzione:} $E$ è 1 forma quadratica ($A \Rightarrow B \land C \Rightarrow D \implies A+C \Rightarrow B+D$) es. Molla! (Legge di Hooke! Alla Bilancia del Mercato).
+$F_1 = m_1 g \to -kx_1$, $F_2 = m_2 g \to -kx_2$.
+$F_{tot} = (m_1+m_2)g = M_{tot}g = -k(x_1+x_2) = -k x_{tot}$. Ok.
+$$ E = \frac{1}{2} k X^2 \to P \sim \frac{e^{-\frac{\beta k}{2} X^2}}{\text{Normalizzazione}} $$
+È 1 Gaussiana come da Teorema del Limite Centrale (TLC)!
+
+Quale sequenza è più probabile nella lotteria?
+$[+1, +1, +1, +1, +1, +1, +1, +1]$
+$[+1, -1, +1, -1, +1, -1, +1, -1]$
+(Sono equiprobabili microscopicamente, ma macroscopicamente la seconda appartiene a un insieme con maggiore entropia/molteplicità).

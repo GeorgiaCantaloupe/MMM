@@ -1,0 +1,322 @@
+\lesson{5}
+
+\section*{Take Home Message}
+
+\subsection*{Sez 1.6 Eq. Diff I Ord: Nucleo e Variazione Costante}
+\begin{itemize}
+    \item Theory Nucleo Risolutivo e Metodo Variazione Costante.
+    \item Ex. 1.55 ($\dot{x} + tx = t$) con $f$ generico, separazione delle parti, sol vsr (?)
+\end{itemize}
+
+\subsection*{Sez 1.7 Studio Qualitativo e Stime dei Tempi}
+\begin{itemize}
+    \item Ex. 1.66 (per casa) S.Q. e $\Delta t$ (impostato) $\dot{x} = kx^2$
+    \item Ex. 1.67 (per casa) S.Q. e $\Delta t$ (impostato) Logistica con decimazione
+    \item Ex. 1.70 (per casa) $\dot{x} = ax^2 - bx^3$ sq. e $\Delta t$ (Giocate!)
+    \item Ex. Nucleo di $\dot{y} + \sin(x)y = \sin(x)$ (Svolto qui)
+    \item Ex. Nucleo di $\dot{y} + \frac{1}{x}y = x^2, x>0$ (Svolto qui)
+\end{itemize}
+
+\subsection*{Sez 1.8 Confronti}
+\begin{itemize}
+    \item Thm 1.67 (Thm del Confronto)
+    \item Ex. 1.58 (Resistenza variabile)
+    \item Thm 1.72 (Esplosione in tempo finito)
+    \item Oss. 1.64 (Esplosione di $\dot{x}=x^2$ con thm 1.72)
+\end{itemize}
+
+\newpage
+
+\subsection{Sec 1.6: Equazioni Differenziali Lineari del Primo Ordine}
+Studiamo:
+\begin{equation}
+    \dot{X}(t) + a_0(t)X(t) = g(t) \tag{1.84}
+\end{equation}
+con $(a_0, g) \in C(I)$.
+\begin{itemize}
+    \item Se $g=0 \rightarrow$ Equazione Omogenea.
+    \item Se $g \neq 0 \rightarrow$ Equazione Completa (o non omogenea).
+\end{itemize}
+
+La (1.84) è lineare perché l'operatore $L$ è lineare, cioè:
+$$ L := (\frac{d}{dt} + a_0) \rightarrow Lx = \dot{x} + a_0 x $$
+$$ L(k_1 x_1 + k_2 x_2) = k_1 L(x_1) + k_2 L(x_2) $$
+
+\textbf{Nota:} Se $x_1$ ed $x_2$ sono soluzioni della completa $\rightarrow$ allora $x_1 - x_2$ risolve l'omogenea associata:
+$$ (\dot{x}_1 - \dot{x}_2) + a(t)(x_1 - x_2) = g(t) - g(t) = 0 $$
+Inoltre se $W$ è soluzione della completa e $Z$ della omogenea associata, allora $Z+W$ risolve la completa:
+$$ 
+\begin{cases}
+\dot{W} + aW = g \\
+\dot{Z} + aZ = 0
+\end{cases}
+\rightarrow \frac{d}{dt}(W+Z) + a(t)(W+Z) = g(t)
+$$
+
+L'integrale generale avrà la forma:
+$$ X(t) = C Z(t) + W(t) $$
+dove $CZ(t)$ è l'integrale generale dell'omogenea e $W(t)$ è un integrale particolare della completa.
+
+\textbf{Intanto troviamo la $Z$:} da $\dot{Z} = -aZ$ si vede subito che:
+$$ Z(t) = e^{-\int_{t_0}^t a_0(\tau) d\tau} $$
+Verifica:
+$$ \dot{Z} = \frac{d}{dt} \left( e^{-\int_{t_0}^t a_0(\tau) d\tau} \right) = e^{-\int_{t_0}^t a_0(\tau) d\tau} \cdot \frac{d}{dt} \left[ -\int_{t_0}^t a_0(\tau) d\tau \right] = -a_0(t) e^{\dots} = -a_0 Z $$
+
+\newpage
+
+\subsection{Metodo della Variazione delle Costanti per trovare W}
+Ansatz $W(t) = C(t)Z(t)$ e l'ODE è $\dot{W} + a_0(t)W = g(t)$.
+$$ \dot{C}Z + C\dot{Z} + a_0 C Z = g(t) $$
+Poiché $C(\dot{Z} + a_0 Z) = 0$ (dato che Z risolve l'omogenea), rimane:
+$$ \dot{C}Z = g(t) $$
+Già sappiamo $Z$ dal previo calcolo, quindi:
+$$ \dot{C}(t) = g(t) e^{\int_{t_0}^t a_0(\tau) d\tau} \rightarrow C(t) = C_0 + \int_{t_0}^t g(s) e^{\int_{t_0}^s a_0(\tau) d\tau} ds $$
+Dove la costante di integrazione è ininfluente, prendo $C_0 = 0$ (c'è già $X(t) = CZ + W$).
+
+L'integrale generale si legge quindi:
+\begin{equation}
+    X(t) = C e^{-\int_{t_0}^t a_0(\tau) d\tau} + e^{-\int_{t_0}^t a_0(\tau) d\tau} \int_{t_0}^t g(s) e^{\int_{t_0}^s a_0(\tau) d\tau} ds \tag{1.86}
+\end{equation}
+La parte con l'integrale è il \textbf{Nucleo Risolvente}.
+
+\subsection*{Ex. 1.55}
+Si consideri e si risolva la seguente ODE per $t \in I \subset \mathbb{R}$ ($t_0=0$):
+$$ \dot{x} + tx = t $$
+Si risolve tutto con le variabili separabili.
+
+\textbf{Sol 1) Con l'integrale generale (1.86) è immediato avere ($t_0=0$):}
+$$ X(t) = C_1 e^{-t^2/2} + e^{-t^2/2} \int_0^t s e^{s^2/2} ds $$
+Ponendo $\frac{s^2}{2} = y \implies s ds = dy$:
+$$ = C_1 e^{-t^2/2} + e^{-t^2/2} (e^{t^2/2} - 1) = 1 + (C_1 - 1)e^{-t^2/2} $$
+
+\textbf{Sol 2) Trovo l'omogenea a variabili separabili e poi perturbo la costante.}
+Omogenea: $\dot{x} + tx = 0 \implies \frac{dx}{x} = -t dt \implies \ln|x(t)| = -t^2/2 + c$
+$$ \rightarrow X(t) = \tilde{C} e^{-t^2/2} $$
+
+\newpage
+
+\textbf{Metodo Due: Sep. Var. per Om. Ass. più Perturbo la Costante}
+\begin{enumerate}
+    \item $\dot{X} + tX = t \rightarrow \dot{X}_{om} + t X_{om} = 0$ (Omogenea associata).
+    \item Cerco $W(t) = \psi(t) \cdot X_{om}(t)$.
+    \item $X(t) = X_{om} + W$.
+\end{enumerate}
+
+2.1) Risolviamo l'omogenea associata a separazione variabili:
+$$ \frac{dX_{om}}{dt} + t X_{om} = 0 \implies \frac{dX_{om}}{X_{om}} = -t dt $$
+$$ \ln X_{om} = -\frac{t^2}{2} + \tilde{c} \rightarrow X_{om}(t) = e^{-t^2/2 + \tilde{c}} = C_0 e^{-t^2/2} $$
+
+2.2) Cerchiamo l'integrale particolare della completa $W(t) = \psi(t) X_{om}$.
+Se $W = \psi X_{om} \rightarrow \dot{W} = \dot{\psi}X_{om} + \psi \dot{X}_{om}$. Quindi in $\dot{W} + tW = t$:
+$$ \dot{\psi}X_{om} + \psi \dot{X}_{om} + t \psi X_{om} = t $$
+Rimaneggiando con $\psi [\dot{X}_{om} + t X_{om}] = 0$ (sol. om. associata):
+$$ \frac{d\psi}{dt} = X_{om}^{-1} t = K e^{t^2/2} t \rightarrow \psi(t) = K \int_0^t e^{\tau^2/2} \tau d\tau $$
+Cioè $\psi(t) = K [e^{t^2/2} - 1] \implies W = X_{om} \psi$.
+$$ W(t) = C_1 e^{-t^2/2} K [e^{t^2/2} - 1] = \tilde{C} [1 - e^{-t^2/2}] $$
+E quindi $X_{tot} = X_{om} + W$ si legge:
+$$ X(t) = C_0 e^{-t^2/2} + \tilde{C}[1 - e^{-t^2/2}] = e^{-t^2/2}[C_0 - \tilde{C}] + \tilde{C} $$
+Divido tutte le costanti per $\tilde{C}$ ed ottengo:
+$$ X(t) = e^{-t^2/2} \left[ \frac{C_0}{\tilde{C}} - 1 \right] + 1 \implies X(t) = 1 + [C-1]e^{-t^2/2} $$
+
+\newpage
+
+\textbf{Metodo Tre: Sep. Variabili da Soli}
+$$ \dot{X} + tX = t \rightarrow \frac{dx}{dt} = t(1-x) $$
+$$ \frac{dx}{(1-x)} = t dt \rightarrow \text{pongo } Y = (1-x) \rightarrow dx = -dY $$
+$$ \int \frac{dY}{Y} = - \int t dt \rightarrow \ln Y(t) = - \frac{t^2}{2} + \tilde{C} $$
+Quindi $Y(t) = C e^{-t^2/2}$. Da cui:
+$$ X(t) = 1 - C e^{-t^2/2} $$
+
+Adesso realizziamo che le Tre Soluzioni sono funzionalmente identiche mediante lo studio del problema di Cauchy che ci fissa univocamente le costanti dell'integrale generale.
+
+\subsection*{Studio di Annessi Problemi di Cauchy}
+Le tre soluzioni sono:
+\begin{enumerate}
+    \item $X_1(t) = 1 + [C_1 - 1]e^{-t^2/2}$
+    \item $X_2(t) = 1 + [C_2 - 1]e^{-t^2/2}$
+    \item $X_3(t) = 1 - C_3 \exp(-t^2/2)$
+\end{enumerate}
+
+\textbf{Primo PdC: Specifica Cassa $X(0) = 1$}
+\begin{itemize}
+    \item Per $X_1$: $1 + (C_1 - 1) \cdot 1 = 1 \rightarrow C_1 = 1$
+    \item Per $X_2$: $1 + (C_2 - 1) \cdot 1 = 1 \rightarrow C_2 = 1$
+    \item Per $X_3$: $1 - C_3 \cdot 1 = 1 \rightarrow C_3 = 0$
+\end{itemize}
+
+\textbf{Secondo PdC: Caso generale $X(0) = A$}
+\begin{itemize}
+    \item Per $X_1$: $1 + (C_1 - 1) = A \rightarrow C_1 = A$
+    \item Per $X_2$: $1 + (C_2 - 1) = A \rightarrow C_2 = A$
+    \item Per $X_3$: $1 - C_3 = A \rightarrow C_3 = 1 - A$
+\end{itemize}
+
+\newpage
+
+\subsubsection{Sec 1.7: Studio Qualitativo e Soluzioni: Esempi}
+
+\subsection*{Ex 1.66}
+Si faccia il ritratto di fase (integrato mediante sol. esplicita) e si calcoli (esistimi anche) il tempo di percorrenza $x \in (1/2, 1)$ per il sistema dinamico:
+$$ \dot{X} = Kx^2 \quad (\text{Popolazione sopramalthusiana } k>0, \text{anche } x > 0) $$
+$Kx^2 = 0 \rightarrow$ zero è l'unico punto fisso ed è semi-instabile (instabile a destra).
+
+\textbf{Risolviamo:}
+$$ \frac{dx}{dt} = kx^2 \implies \frac{dx}{x^2} = k dt \implies \int_{x_0}^x \frac{dx}{x^2} = k \int_{t_0}^t dt \implies -\frac{1}{x} - (-\frac{1}{x_0}) = k t $$
+Quindi:
+$$ \frac{x-x_0}{x x_0} = kt \rightarrow x_0 = x - x_0 x k t \rightarrow x(t) = \frac{x_0}{1 - x_0 k t} $$
+Ecco la presenza dell'asintoto a $T_c = \frac{1}{k x_0}$.
+
+Se ora studio il Tempo di percorrenza:
+1) Siccome ho la soluzione esplicita, la calcolo direttamente della soluzione imponendo $X(t_1) = 1 = \frac{1/2}{1 - 1/2 k \overline{t}}$ e questo sostituisce $\overline{t} = 1/K$ (con $x=1, x_0=0.5$).
+$$ \Delta T \text{ per } x \in (1/2, 1) $$
+
+Ma io devo anche stimarlo.
+Nell'intervallo $(1/2, 1)$ stimo il campo delle direzioni.
+\textbf{Dal Basso:} con la retta tangente al punto $x=1/2$.
+\textbf{Dall'Alto:} con la secante per $x=0.5$ ed $x=1$.
+$f(x) = kx^2$.
+
+\textbf{BASSO:} espando $f(x)$ al primo ordine di Taylor in $x_0 = 0.5$.
+$$ f(x) \approx f(x_0) + f'(x_0)(x-x_0) = \frac{k}{4} + 2k \frac{1}{2} (x - \frac{1}{2}) = kx - k/4 $$
+
+\textbf{ALTO:} Secante che tocca $f(x)$ in $x=1/2 \to f=k/4$ e $x=1 \to f=k$.
+Retta che passa per i punti $X_1 = (1/2, k/4)$, $X_2 = (1, k)$.
+$$ \frac{x-x_1}{x_2-x_1} = \frac{f-f_1}{f_2-f_1} \implies \dots \implies \frac{3}{2}kx - \frac{k}{2} = f_{\Delta} $$
+
+Quindi per la stima in questo intervallo:
+$$ kx - \frac{1}{4}k \le f(x) \le \frac{3}{2}kx - \frac{1}{2}k $$
+$K$ in evidenza.
+
+Con immediata uscita si trova:
+$$ \int_{1/2}^1 \frac{dx}{(x-1/4)} \ge \int k dt \implies \overline{t} \le \frac{1}{k} \ln 3 \approx \frac{0.989}{k} $$
+Ed analoagmente:
+$$ \int \frac{dx}{\frac{3}{2}x - \frac{1}{2}} \le \int k dt \implies \overline{t} \ge \frac{1}{k} \frac{2}{3} \ln 4 \approx \frac{0.924}{k} $$
+
+Quindi:
+$$ 0.924 \le k \overline{t} \le 1.099 $$
+
+\newpage
+
+\subsection*{Ex 1.67 Modello Logistico con Decimazione}
+Studiamo ora, per $c \in \mathbb{R}^+$, il sistema dinamico (solo per $x>0$):
+$$ \dot{x} = x(1-x) - c \quad (\text{Tasso di Decimazione}) $$
+
+Studio $f(x) = x(1-x) - c = 0$ per trovare i punti d'equilibrio.
+\begin{itemize}
+    \item $\alpha) \quad c > 1/4 \implies \nexists$ punti d'equilibrio, si estingue tutto sempre.
+    \item $\beta) \quad c = 1/4 \implies \exists!$ punto d'equilibrio $x_e = 1/2$.
+    \item $\gamma) \quad c < 1/4 \implies \exists 2$ punti d'equilibrio $x_{e1} = \frac{1-\sqrt{1-4c}}{2}, x_{e2} = \frac{1+\sqrt{1-4c}}{2}$.
+\end{itemize}
+
+Ritratti di fase (vedi disegno nelle note).
+
+\textbf{Risolviamo integrando a variabili separabili nel CASO $\alpha$: $c > 1/4$}
+Utilizzeremo $\int \frac{dx}{x^2+1} = \arctan(x) + C$.
+Il campo è $\dot{x} = f(x) = -x^2 + x - c = - [ (x-1/2)^2 + (c-1/4) ]$.
+
+$$ \int_{x_0}^x \frac{dx}{f(x)} = \int dt \implies \int \frac{ds}{[(s-1/2)^2 + (c-1/4)]} = -t $$
+Pongo $\frac{s-1/2}{\sqrt{c-1/4}} = Y \implies ds = dy \sqrt{c-1/4}$.
+$$ \int \frac{dy \sqrt{c-1/4}}{y^2 (c-1/4) + (c-1/4)} = \frac{1}{\sqrt{c-1/4}} \int \frac{dy}{y^2+1} = \frac{-t}{\sqrt{c-1/4}} \dots $$
+Soluzione con arcotangente:
+$$ \arctan\left[ \frac{x-1/2}{\sqrt{c-1/4}} \right] \bigg|_{x_0}^x = -\sqrt{c-1/4} \, t $$
+
+\textbf{CASO $\beta$: $c = 1/4$}
+$$ \int_{x_0}^x \frac{dx}{(x-1/2)^2} = -t \quad \text{pongo } Y = (x-1/2) \dots $$
+$$ -\frac{1}{Y} \bigg|_{x_0}^x = - \left[ \frac{1}{x-1/2} - \frac{1}{x_0-1/2} \right] = -t $$
+è la soluzione.
+
+\textbf{CASO $\gamma$: $c < 1/4$}
+Conviene decomporre così:
+$$ \int_{x_0}^x \frac{ds}{(s-1/2)^2 - (\sqrt{1/4-c})^2} = t $$
+$$ \implies \int \left[ \frac{1}{s-1/2 - \sqrt{1/4-c}} - \frac{1}{s-1/2 + \sqrt{1/4-c}} \right] ds = -2t \sqrt{1/4-c} $$
+Parti dell'integrale a destra e sinistra che si ottiene quello di sopra. La cui soluzione si scrive nei logaritmi:
+$$ \log \left( \frac{x(t) - x_{e2}}{x_0 - x_{e2}} \right) - \log \left( \frac{x(t) - x_{e1}}{x_0 - x_{e1}} \right) = -2t \sqrt{1/4-c} $$
+
+\newpage
+
+\subsection*{Ex 1.70}
+Una popolazione ha tasso di crescita pari al quadrato e al cubo del numero di individui $x \ge 0$, cioè:
+$$ x(t+\Delta t) - x(t) = a x^2(t) \Delta t - b x^3(t) \Delta t, \quad (a,b) > 0 $$
+Si tracci il Ritratto di Fase.
+L'ODE da gestire è $\dot{X} = ax^2 - bx^3$.
+Per trovare i punti fissi di $\dot{X} = f(X)$ studio $f(X) = 0$.
+Cioè $x^2(a-bx)=0 \implies x=0$ (molteplicità 2) e $x_{e2} = a/b$.
+Quindi si fa subito il grafico (vedi note).
+
+Inoltre:
+$$ \int \frac{dx}{x^2(a-bx)} = - \frac{b x \ln(a-bx) + a - bx \ln x}{a^2 x} $$
+Si calcola anche qui e si sanno stime i tempi relativi.
+Provate Voi a Fare 1 stima del Tempo di percorrenza; Giostrate con questi strumenti.
+
+\subsection*{Altri Esercizi}
+
+\subsection*{Ex 1.61}
+Si considera il sys dyn 1D per la variazione di pressione vs $z$ dove "$z$" è la quota:
+$$ \begin{cases} \frac{dP}{dz} = -\frac{g}{RT} P \quad (\text{esempio 1.16}) \\ P(z=0) = P_0 \leftarrow \text{livello del mare} \end{cases} $$
+1) Ritratto di fase.
+2) A che $\Delta$ (quota $\tilde{z}$) si dimezza la pressione $P(z) \leftarrow$ dimezza $\frac{P_0}{2}$?
+
+Dall'essere $P(z) = P_0 e^{-\frac{g}{RT}z}$ si ha subito:
+$$ P(\tilde{z}) = \frac{P_0}{2} = P_0 e^{-\frac{g}{RT}\tilde{z}} \rightarrow \tilde{z} = \frac{RT}{g} \ln 2 $$
+
+\subsection*{Ex 1.63 (serve x cacciare le distribuzioni Scale-Free)}
+Gli isotopi radioattivi decadono con legge:
+$$ \dot{N} = -\frac{1}{\tau} N $$
+Mostrare perché $\tau$ si chiama "TEMPO di decadimento".
+$\rightarrow$ introdurre il concetto di scala caratteristica e poi violarlo...
+$$ N(t) = N_0 e^{-t/\tau} \quad \leftarrow \text{Tempo caratteristico (qui "Di decadimento")} $$
+
+\newpage
+
+\subsection*{Esercizio Extra: Risolvere EDO con Nucleo Risolutivo}
+\begin{equation}
+\frac{dy}{dx} + \sin(x) \cdot y = \sin(x) \tag{E1}
+\end{equation}
+È 1 EDO del I ORD a coefficienti continui in $\mathbb{R}$.
+La formula risolutiva è:
+$$ y(x) = e^{-A(x)} \int e^{A(x)} g(x) dx $$
+Dove $A(x) = \int \sin(x) dx = -\cos(x) + c$ (prendo $c=0$). $g(x) = \sin(x)$.
+Da cui:
+$$ y(x) = e^{\cos(x)} \int e^{-\cos(x)} \sin(x) dx $$
+Pongo $t = -\cos(x) \implies dt = \sin(x) dx$.
+Da cui $I = \int e^t dt = e^t + c$. Quindi:
+$$ y(x) = e^{\cos(x)} [e^{-\cos(x)} + C] = 1 + C e^{\cos(x)} $$
+VERIFICA:
+$\frac{dy}{dx} = -C \sin(x) e^{\cos(x)}$.
+$\frac{dy}{dx} + \sin(x)[1 + C e^{\cos(x)}] = \sin(x)$.
+$-C \sin(x) e^{\cos(x)} + \sin(x) + C \sin(x) e^{\cos(x)} = \sin(x)$. OK.
+
+\subsection*{Cerchiamo Soluzioni Costanti (E2)}
+Una soluzione è costante se $\frac{dy}{dx} = 0$, cioè:
+$$ -C \sin(x) e^{\cos(x)} = 0 \quad \forall x \in \mathbb{R} \implies C = 0 $$
+Quindi l'unica sol. costante è $y(x) = 1, \forall x \in \mathbb{R}$.
+
+\textbf{Cerchiamo Soluzioni illimitate}
+Poiché $\cos(x) \le 1 \rightarrow e^{\cos(x)} \le e$.
+Allora:
+$$ |y(x)| = |1 + C e^{\cos(x)}| \le 1 + |C| |e^{\cos(x)}| \le 1 + |C|e $$
+e questo è vero $\forall x \in \mathbb{R}$.
+$\rightarrow$ quindi non esistono soluzioni divergenti.
+
+\newpage
+
+\subsection*{Esercizio: Risolvere l'EDO con Nucleo risolutivo e Determinare se esistono le sol. tali che (E3)}
+1) $\lim_{x \to +\infty} \frac{y(x)}{x^2} = 1$ e 2) $\lim_{x \to 0^+} xy(x) = 1$.
+
+$$ \frac{dy}{dx} + \frac{1}{x}y = x^2, \quad x > 0 $$
+È 1 EDO I ord. a coefficienti continui sugli intervalli $J=(-\infty, 0)$ e $I=(0, +\infty)$; solo il secondo, I, va studiato ($x>0$ per hp).
+$$ y(x) = e^{-A(x)} \int e^{A(x)} g(x) dx $$
+dove $g(x)=x^2$ e $A(x) = \int \frac{1}{x} dx = \ln x + c$.
+Allora $\int e^{\ln x} x^2 dx = \int x^3 dx = \frac{x^4}{4} + C$. da cui:
+$$ y(x) = e^{-\ln x} \left[ \frac{x^4}{4} + C \right] = \frac{1}{x} \left[ \frac{x^4}{4} + C \right] = \frac{x^3}{4} + \frac{C}{x} = y(x) $$
+
+1) $\lim_{x \to +\infty} \frac{y(x)}{x^2} = \lim_{x \to +\infty} \frac{1}{x^2} \left[ \frac{x^3}{4} + \frac{C}{x} \right] = \lim_{x \to +\infty} \left( \frac{x}{4} + \frac{C}{x^3} \right) = +\infty$.
+$\rightarrow \nexists$ sol. per il punto 1).
+
+2) $\lim_{x \to 0^+} xy(x) = \lim_{x \to 0^+} x \left[ \frac{x^3}{4} + \frac{C}{x} \right] = \lim_{x \to 0^+} \left[ \frac{x^4}{4} + C \right] = C$.
+$\rightarrow$ l'unica sol. per il punto 2) è data da $C=1$.
+
+\subsection*{Nota: Paracadute}
+È interessante studiare anche il Paracadute d'Aristotele come sys dyn 1-D e fame il Ritratto di Fase.
+Dall'essere $m\dot{v} = mg - \beta v \implies \dot{v} = f(v)$.
+Si vede subito che l'unico punto fisso $f(v)=0$ è la velocità limite $v_{lim} = \frac{mg}{\beta}$.

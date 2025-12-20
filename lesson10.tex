@@ -1,0 +1,200 @@
+\lesson{10}
+
+\subsection{Esercizio: Soluzioni su semiretta negativa (p. 78)}
+Si diano le soluzioni definite su $(-\infty, 0]$ del sistema:
+$$
+\begin{cases}
+    \dot{X} = 3X + Y \\
+    \dot{Y} = -X + Y
+\end{cases}
+$$
+Il polinomio caratteristico di $A = \begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$ è:
+$$ \det \begin{pmatrix} 3-\lambda & 1 \\ -1 & 1-\lambda \end{pmatrix} = (3-\lambda)(1-\lambda) + 1 = \lambda^2 - 4\lambda + 4 = (\lambda-2)^2 = 0 $$
+Quindi si ha un autovalore coincidente $\lambda_1 = \lambda_2 = 2$ con molteplicità algebrica due.
+L'autovettore ha molteplicità geometrica 1? Troviamo l'autospazio relativo a $\lambda=2$ risolvendo per $\underline{U}$ l'eq:
+$$ (A - 2I)\underline{U} = \underline{0} \implies \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix} \begin{pmatrix} X \\ Y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} $$
+Corrispondente all'eq. $X+Y=0$. Da cui, prendendo ad esempio $X=1 \to Y=-1$:
+$$ \underline{U} = \begin{pmatrix} 1 \\ -1 \end{pmatrix} \implies \text{l'autospazio } V_2 \text{ ha dimensione 1 (molteplicità geometrica = 1)} $$
+
+Allora l'integrale generale sarà della forma:
+$$ \begin{pmatrix} X(t) \\ Y(t) \end{pmatrix} = C_1 e^{2t} \underline{U} + C_2 e^{2t} [\underline{U}t + \underline{V}] $$
+Dove ora $\underline{V}$ è 1 autovettore generalizzato, cioè 1 soluzione del sistema $(A-2I)\underline{V} = \underline{U}$.
+
+\subsection{Digressione: Risoluzione ODE scalare con $\lambda$ coincidenti (p. 78 bis)}
+(Questo va prima di 78 per avere aggancio postumo).
+Risolviamo l'ODE con due $\lambda$ coincidenti prima di risolvere 1 sys di ODE con questa caratteristica.
+$$ \ddot{X} + 4\dot{X} + 4X = 0 \quad \text{Dare l'integrale generale} $$
+Ansatz $X(t) = e^{\lambda t} \to \dot{X} = \lambda e^{\lambda t}, \ddot{X} = \lambda^2 e^{\lambda t}$.
+$$ P(\lambda) = \lambda^2 + 4\lambda + 4 = 0 \to \lambda_{1,2} = \frac{-4 \pm \sqrt{16-4 \cdot 4}}{2} = -2 $$
+Allora l'I.G. in questo caso (Caso Degenere) è:
+$$ X(t) = C_1 e^{-2t} + C_2 t e^{-2t} $$
+Verifichiamo:
+$\dot{X} = -2C_1 e^{-2t} - 2C_2 t e^{-2t} + C_2 e^{-2t}$.
+$\ddot{X} = 4C_1 e^{-2t} + 4C_2 t e^{-2t} - 2C_2 e^{-2t} - 2C_2 e^{-2t} = 4C_1 e^{-2t} + 4C_2 t e^{-2t} - 4C_2 e^{-2t}$.
+Verifichiamo che $\ddot{X} + 4\dot{X} + 4X = 0$:
+$$ [4C_1 e^{-2t} + 4C_2 t e^{-2t} - 4C_2 e^{-2t}] + 4[-2C_1 e^{-2t} - 2C_2 t e^{-2t} + C_2 e^{-2t}] + 4[C_1 e^{-2t} + C_2 t e^{-2t}] = 0 $$
+Metto in evidenza $e^{-2t}$ e scrivo:
+$$ e^{-2t} [ 4C_1 + 4C_2 t - 4C_2 - 8C_1 - 8C_2 t + 4C_2 + 4C_1 + 4C_2 t ] = 0 $$
+Termini noti: $4C_1 - 8C_1 + 4C_1 = 0$.
+Termini con $t$: $4C_2 t - 8C_2 t + 4C_2 t = 0$.
+Termini $C_2$: $-4C_2 + 4C_2 = 0$.
+Ok, torna che è sol.
+
+\subsection{Calcolo dell'Autovettore Generalizzato (p. 79)}
+Riprendendo dal sistema a p. 78: $(A-2I)\underline{V} = \underline{U} = \binom{1}{-1}$.
+$$ \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix} \begin{pmatrix} X \\ Y \end{pmatrix} = \begin{pmatrix} 1 \\ -1 \end{pmatrix} \leftarrow \text{Devo risolvere il sys non omogeneo} $$
+Cioè l'eq $X+Y=1$.
+Se, per es., prendo $X=0 \to Y=1 \implies \underline{V} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$.
+Le soluzioni del sistema differenziale sono dunque:
+$$ \begin{pmatrix} X(t) \\ Y(t) \end{pmatrix} = C_1 e^{2t} \begin{pmatrix} 1 \\ -1 \end{pmatrix} + C_2 e^{2t} \left[ t \begin{pmatrix} 1 \\ -1 \end{pmatrix} + \begin{pmatrix} 0 \\ 1 \end{pmatrix} \right], \quad C_1, C_2 \in \mathbb{R} $$
+Ovvero (Integrale Generale):
+$$
+\begin{cases}
+    X(t) = C_1 e^{2t} + C_2 e^{2t} t \\
+    Y(t) = -C_1 e^{2t} - C_2 e^{2t} t + C_2 e^{2t}
+\end{cases}
+$$
+
+Oss: se cerco sol. limitate nella semiretta Negativa, per $e^{2t}$ con $t \in (-\infty, 0]$ non c'è problema, ma il contributo lineare in $t$ Diverge $\to C_2 = 0$.
+Allora la sol. che cerco è:
+$$
+\boxed{
+\begin{cases}
+    X(t) = C_1 e^{2t} \\
+    Y(t) = -C_1 e^{2t}
+\end{cases}
+}
+$$
+
+\subsection{Verifiche dei conti (p. 79 check A)}
+Verifichiamo che i conti tornino.
+$\dot{X} = 3X+Y$, $\dot{Y} = -X+Y$.
+Ove $\begin{cases} X = C_1 e^{2t} + C_2 t e^{2t} \\ Y = -C_1 e^{2t} - C_2 t e^{2t} + C_2 e^{2t} \end{cases}$.
+Derivate:
+$\dot{X} = 2C_1 e^{2t} + C_2 e^{2t} + 2C_2 t e^{2t}$.
+$\dot{Y} = -2C_1 e^{2t} - C_2 e^{2t} - 2C_2 t e^{2t} + 2C_2 e^{2t} = -2C_1 e^{2t} + C_2 e^{2t} - 2C_2 t e^{2t}$.
+
+Vediamo se $\dot{X} = 3X+Y$:
+$3X+Y = 3C_1 e^{2t} + 3C_2 t e^{2t} - C_1 e^{2t} - C_2 t e^{2t} + C_2 e^{2t} = e^{2t}(2C_1 + C_2 + 2C_2 t)$.
+Confrontando con $\dot{X}$ sopra: OK.
+
+Vediamo se $\dot{Y} = -X+Y$:
+$-X+Y = -C_1 e^{2t} - C_2 t e^{2t} - C_1 e^{2t} - C_2 t e^{2t} + C_2 e^{2t} = e^{2t}(-2C_1 - 2C_2 t + C_2)$.
+Confrontando con $\dot{Y}$ sopra: OK.
+La Verifica Torna.
+
+\subsection{Verifiche dei conti con altra scelta di V (p. 79 check B)}
+E se avessi scelto $\underline{V} = \binom{1}{0}$ invece di $\binom{0}{1}$? (che soddisfa $X+Y=1$).
+Va bene lo stesso. L'I.G. è:
+$$ \begin{pmatrix} X(t) \\ Y(t) \end{pmatrix} = \tilde{C}_1 e^{2t} \begin{pmatrix} 1 \\ -1 \end{pmatrix} + \tilde{C}_2 e^{2t} \left[ t \begin{pmatrix} 1 \\ -1 \end{pmatrix} + \begin{pmatrix} 1 \\ 0 \end{pmatrix} \right] $$
+Cioè:
+$$ X(t) = \tilde{C}_1 e^{2t} + \tilde{C}_2 e^{2t}(t+1) $$
+$$ Y(t) = -\tilde{C}_1 e^{2t} - \tilde{C}_2 e^{2t} t $$
+Calcoliamo:
+$\dot{X} = 2\tilde{C}_1 e^{2t} + 2\tilde{C}_2 e^{2t}(t+1) + \tilde{C}_2 e^{2t}$.
+$\dot{Y} = -2\tilde{C}_1 e^{2t} - 2\tilde{C}_2 e^{2t} t - \tilde{C}_2 e^{2t}$.
+
+Parte Uno $\dot{X} \stackrel{?}{=} 3X+Y$:
+$3\tilde{C}_1 e^{2t} + 3\tilde{C}_2 e^{2t}(t+1) - \tilde{C}_1 e^{2t} - \tilde{C}_2 e^{2t} t = 2\tilde{C}_1 e^{2t} + 2\tilde{C}_2 t e^{2t} + 3\tilde{C}_2 e^{2t}$.
+Ed $\dot{X} = (2\tilde{C}_1 + 2\tilde{C}_2 t + 2\tilde{C}_2 + \tilde{C}_2)e^{2t}$. OK!
+
+Parte Due $\dot{Y} \stackrel{?}{=} -X+Y$:
+$-\tilde{C}_1 e^{2t} - \tilde{C}_2(t+1)e^{2t} - \tilde{C}_1 e^{2t} - \tilde{C}_2 t e^{2t} = e^{2t}[-2\tilde{C}_1 - 2\tilde{C}_2 t - \tilde{C}_2]$.
+Confrontando con $\dot{Y}$: OK.
+
+\subsection{Sec III.3: Matrici Risolventi e di Transizione (p. 90)}
+Premettiamo 1 Lemma di Algebra Lineare.
+\textbf{Lemma 3.24:} Siano $A$ matrice $N \times N$ e $B$ matrice $N \times P$.
+Sia $P = AB$, allora le colonne della matrice prodotto $P$ sono combinazioni lineari delle colonne di $A$.
+Proof: Se chiamiamo $Col_j(P) = (P_{ij})_{i=1}^N$ la $j$-esima colonna di $P$, si ha:
+$Col_j(P) = (P_{ij})_{i=1}^N = \left( \sum_{h=1}^N a_{ih} b_{hj} \right)_{i=1}^N = \sum_{h=1}^N b_{hj} (a_{ih})_{i=1}^N = \sum_{h=1}^N b_{hj} Col_h(A)$.
+
+Esempio: $A = \begin{pmatrix} 2 & 3 \\ 3 & 2 \end{pmatrix}, B = \begin{pmatrix} 1 & \pi \\ \pi & 1 \end{pmatrix} \implies P = \begin{pmatrix} 2+3\pi & 2\pi+3 \\ 3+2\pi & 3\pi+2 \end{pmatrix}$.
+
+Allora l'INTEGRALE GENERALE (3.41), che è $\underline{X}(t) = \sum_{i=1}^N c_i \underline{X}_i(t)$ per $t \in J$, si può scrivere nella forma:
+$$ \underline{Y} = Y(t) \underline{C} $$
+dove $Y(t)$ è 1 matrice le cui colonne sono $N$ soluzioni linearmente indipendenti di 3.23 (cioè $\dot{X} = A(t)X$) -- dette Wronskiano -- e $\underline{C} \in \mathbb{R}^N$ è 1 vettore colonna di scalari.
+$$ Y = \begin{pmatrix} y_{1}^1 & y_{1}^2 \dots \\ \vdots & \ddots \end{pmatrix} $$
+
+\subsection{Def 3.25 Matrice di Transizione (p. 91)}
+Una matrice $Y \in C^1(J)$ le cui colonne costituiscono 1 base di $S$ (spazio delle soluzioni) si dice \textbf{MATRICE RISOLVENTE} del sys. (3.23).
+Se inoltre $Y$ soddisfa $Y(t_0) = Id$ per $1 t_0 \in J$, allora $Y$ si dice Matrice Risolvente Canonica o \textbf{MATRICE DI TRANSIZIONE} e si indica con $\Phi(t, t_0)$.
+
+Il prossimo lemma è molto importante perché mostra che dato una matrice risolvente $Y$ qualunque, si può subito ricavare una matrice di transizione come $Y(t)Y(t_0)^{-1}$.
+
+\textbf{Lemma 3.26:} Sia $Y$ una matrice risolvente di (3.23) e sia $B$ matrice $N \times N$ non-singolare ($\det(B) \neq 0$) a coeff. costanti reali. Allora anche $YB$ è 1 matrice risolvente di (3.23).
+\textbf{Proof:} Ovviamente $YB$ non è singolare visto che $\det(YB) = \det(Y(t)) \det B \neq 0$ (per hp e per thm 3.17 e Liouville).
+Basta mostrare che Tutte le colonne di $YB$ sono soluzioni di (3.23), ma questo è conseguenza banale del Lemma 3.24 e Thm 3.17 (Combinazione lineare di soluzioni è ancora soluzione). $\square$
+
+\subsection{Thm 3.27 (p. 92)}
+Una conseguenza è allora il prossimo THM, che restituisce 1 modo canonico di scrivere le soluzioni di problemi di Cauchy.
+Sia $t_0 \in J$, sia $\Phi(t, t_0)$ una matrice di transizione per (3.23) in $t_0$.
+Allora l'unica soluzione di:
+\begin{equation}
+    \dot{X}(t) = A(t)X(t) \quad \text{con } X(t_0) = X_0 \in \mathbb{R}^N \tag{3.48}
+\end{equation}
+è:
+\begin{equation}
+    X(t) = \Phi(t, t_0)X_0, \quad t \in J \tag{3.49}
+\end{equation}
+Inoltre questa matrice è UNICA (la matrice di transizione è unica insomma).
+
+\textbf{Proof:} Che la $X$ definita in (3.49) sia 1 soluzione di (3.23) segue subito dal lemma (3.24), inoltre combinazione lineare dei vettori colonna di $\Phi$ che sono soluzioni.
+$X(t_0) = \Phi(t_0, t_0)X_0 = Id X_0 = X_0$.
+Quindi la $X$ è effettivamente l'unica soluzione di (3.48).
+Siano poi $\Phi(t, t_0)$ e $\tilde{\Phi}(t, t_0)$ entrambe matrici di transizione, allora le due funzioni $X(t)$ e $\tilde{X}(t)$ obbediscono:
+$X(t) = \Phi(t, t_0)X_0$ e $\tilde{X}(t) = \tilde{\Phi}(t, t_0)X_0$.
+Ma per il thm di unicità queste devono coincidere $\forall t \in J \implies \Phi \equiv \tilde{\Phi}$. $\square$
+
+\subsection{Thm 3.30 Proprietà Algebriche della Matrice di Transizione (p. 93)}
+Un altro modo pratico per costruire la matrice di transizione è costruirla "per colonne": la $h$-esima colonna è la soluzione $X_h(t)$ del problema $\dot{X}_h = A(t)X$ con $X(t_0) = e_h$ per $h \in \{1, \dots, N\}$, ove $e_h$ è l'$h$-esimo vettore di base di $\mathbb{R}^N$.
+
+\textbf{Thm 3.30:} Siano $\tau, t_0, t_1 \in J$. Indichiamo con $\Phi(\tau, t)$ la matrice di transizione in $\tau \in J$. Allora vale:
+\begin{equation}
+    \Phi(\tau, t_0) = \Phi(\tau, t_1) \Phi(t_1, t_0) \tag{3.56}
+\end{equation}
+Inoltre:
+\begin{equation}
+    \Phi(t_0, t_1)^{-1} = \Phi(t_1, t_0) \tag{3.57}
+\end{equation}
+
+\textbf{Proof:} Consideriamo la soluzione $X$ del problema di Cauchy (3.48).
+Per $X_0 \in \mathbb{R}^N$ vale ovviamente $X(t_1) = \Phi(t_1, t_0)X_0$.
+D'altronde per $\tau \in J$ vale $X(\tau) = \Phi(\tau, t_1)X(t_1) = \Phi(\tau, t_1)\Phi(t_1, t_0)X_0$.
+Ma questo prova la (3.56).
+Poi la (3.57) segue dalla (3.56) banalmente: ponendo $\tau = t_0$ in (3.56):
+$\Phi(t_0, t_0) = Id = \Phi(t_0, t_1)\Phi(t_1, t_0)$.
+Cioè la (3.57) segue dall'unicità della soluzione. $\square$
+
+\subsection{Thm 3.32 e Esempio 3.27 (p. 94)}
+\textbf{Thm 3.32:} La matrice di transizione $Y(t) = \Phi(t, t_0), t \in J$, è l'unica soluzione del problema di Cauchy matriciale:
+$$ \dot{Y} = A(t)Y, \quad Y(t_0) = Id $$
+
+\textbf{Esempio 3.27 (Still Harmonic Motion)}
+L'eq. diff II ord. $\ddot{X} + X = 0$ si scrive come sistema ponendo $x_2 = -\dot{x}_1$:
+$\implies \dot{X} = AX$ con $A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$.
+$\det(A-\lambda I) = 0 \implies \lambda^2 = -1 \implies \lambda_{1,2} = \pm i$.
+Le sol. sono quindi nella base di $\sin$ e $\cos$:
+$$ X(t) = \begin{pmatrix} x_1 \\ -\dot{x}_1 \end{pmatrix} = \begin{pmatrix} c_1 \\ c_2 \end{pmatrix} \cos t + \begin{pmatrix} -c_2 \\ c_1 \end{pmatrix} \sin t = c_1 \begin{pmatrix} \cos t \\ \sin t \end{pmatrix} + c_2 \begin{pmatrix} -\sin t \\ \cos t \end{pmatrix} $$
+$$ X_1(t) = \begin{pmatrix} \cos t \\ \sin t \end{pmatrix}, \quad X_2(t) = \begin{pmatrix} -\sin t \\ \cos t \end{pmatrix} $$
+La matrice risolvente è ottenuta accostando le soluzioni:
+$$ \Phi(t, 0) = (X_1 X_2) = \begin{pmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{pmatrix} $$
+(Questa è la matrice di transizione per $t_0 = 0$).
+
+\subsection{Continuazione Esempio 3.27 (p. 95)}
+Se $X_0 = \binom{x_{01}}{x_{02}}$, allora:
+$$ X(t) = \Phi(t, 0) X_0 = \begin{pmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{pmatrix} \begin{pmatrix} x_{01} \\ x_{02} \end{pmatrix} $$
+$$
+\begin{cases}
+    X_1(t) = x_{01} \cos t - x_{02} \sin t \\
+    X_2(t) = x_{01} \sin t + x_{02} \cos t
+\end{cases}
+$$
+Ed ora, per prendere dimestichezza, applichiamo il thm 3.30 per trovare $\Phi(t, t_0)$ generale:
+$$ \Phi(t, t_0) = \Phi(t, 0)\Phi(t_0, 0)^{-1} = \Phi(t, 0)\Phi(0, t_0) $$
+$$ = \begin{pmatrix} \cos t & -\sin t \\ \sin t & \cos t \end{pmatrix} \begin{pmatrix} \cos t_0 & \sin t_0 \\ -\sin t_0 & \cos t_0 \end{pmatrix} $$
+Facendo il prodotto righe per colonne:
+$$ = \begin{pmatrix} \cos t \cos t_0 + \sin t \sin t_0 & \cos t \sin t_0 - \sin t \cos t_0 \\ \sin t \cos t_0 - \cos t \sin t_0 & \sin t \sin t_0 + \cos t \cos t_0 \end{pmatrix} $$
+Usando le formule di addizione/sottrazione (MEMO: $\cos(\alpha-\beta) = \dots$):
+$$ = \begin{pmatrix} \cos(t-t_0) & -\sin(t-t_0) \\ \sin(t-t_0) & \cos(t-t_0) \end{pmatrix} $$
+Come era ovvio, per i sistemi AUTONOMI (invarianti per traslazione temporale), la matrice di transizione dipende solo da $(t-t_0)$.

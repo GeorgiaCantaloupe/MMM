@@ -1,0 +1,227 @@
+\lesson{9}
+
+
+\subsection{Esercizio 1: Autovalori Reali Distinti e Soluzioni Limitate}
+\textbf{Testo:} Risolvere il sistema e determinare le soluzioni che rimangono limitate su $[0, +\infty)$.
+\begin{equation}
+\begin{cases}
+    \dot{X} = 3X - 2Y \\
+    \dot{Y} = 2X - 2Y
+\end{cases}
+\end{equation}
+Non è 1 eq. diff. del II ordine (Non vi devo aspettare le derivate successive...).
+
+La matrice dei coefficienti del sistema lineare è:
+$$ A = \begin{pmatrix} 3 & -2 \\ 2 & -2 \end{pmatrix} $$
+Calcoliamo gli autovalori imponendo $\det(A-\lambda I) = 0$:
+$$ \left| \begin{pmatrix} 3-\lambda & -2 \\ 2 & -2-\lambda \end{pmatrix} \right| = 0 \implies (3-\lambda)(-2-\lambda) + 4 = 0 $$
+$$ \implies \lambda^2 - \lambda - 6 + 4 = \lambda^2 - \lambda - 2 = 0 $$
+Le radici sono $\lambda_{1,2} = -1, +2$.
+
+Allora l'integrale generale è:
+$$ \begin{pmatrix} X(t) \\ Y(t) \end{pmatrix} = C_1 e^{2t} \underline{U} + C_2 e^{-t} \underline{V} $$
+Con $\underline{U}$ e $\underline{V}$ autovettori relativi a $\lambda_1 = +2$ e $\lambda_2 = -1$ rispettivamente. CALCOLIAMOLI.
+
+\textbf{Per $\lambda = 2$:} Risolvo il sys associato $A - 2I = 0$:
+$$ \begin{pmatrix} 1 & -2 \\ 2 & -4 \end{pmatrix} \begin{pmatrix} X \\ Y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies X - 2Y = 0 \implies \underline{U} = \begin{pmatrix} 2 \\ 1 \end{pmatrix} $$
+
+\textbf{Per $\lambda = -1$:} Risolvo il sys associato $A + I = 0$:
+$$ \begin{pmatrix} 4 & -2 \\ 2 & -1 \end{pmatrix} \begin{pmatrix} X \\ Y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies 4X - 2Y = 0 \implies \underline{V} = \begin{pmatrix} 1 \\ 2 \end{pmatrix} $$
+(Nota: Le righe sono linearmente dipendenti, come deve essere).
+
+Da cui l'INTEGRALE GENERALE è:
+$$ \begin{pmatrix} X(t) \\ Y(t) \end{pmatrix} = C_1 e^{2t} \begin{pmatrix} 2 \\ 1 \end{pmatrix} + C_2 e^{-t} \begin{pmatrix} 1 \\ 2 \end{pmatrix} $$
+Cioè:
+\begin{equation}
+\begin{cases}
+    X(t) = 2C_1 e^{2t} + C_2 e^{-t} \\
+    Y(t) = C_1 e^{2t} + 2C_2 e^{-t}
+\end{cases}
+\end{equation}
+
+\textbf{Condizione di limitatezza:}
+Però sulla semiretta positiva $[0, +\infty)$, la componente in $e^{2t}$ esplode. Quindi le soluzioni che rimangono limitate in $t \in \mathbb{R}^+$ sono solo quelle con $C_1 = 0$.
+Allora la soluzione cercata è:
+$$
+\boxed{
+\begin{cases}
+    X(t) = C_2 e^{-t} \\
+    Y(t) = 2C_2 e^{-t}
+\end{cases}
+}
+$$
+
+\textbf{Verifichiamo che la sol. è giusta per sostituzione:}
+$X = C_2 e^{-t} \implies \dot{X} = -C_2 e^{-t}$
+$Y = 2C_2 e^{-t} \implies \dot{Y} = -2C_2 e^{-t}$
+
+Eq 1: $3X - 2Y = 3(C_2 e^{-t}) - 2(2C_2 e^{-t}) = -C_2 e^{-t} = \dot{X}$. OK.
+Eq 2: $2X - 2Y = 2(C_2 e^{-t}) - 2(2C_2 e^{-t}) = -2C_2 e^{-t} = \dot{Y}$. OK.
+
+\newpage
+
+\subsection{Esercizio 2: Caso Degenere (Rango non massimo)}
+\textbf{Testo:} Si dia l'integrale generale di:
+\begin{equation}
+\begin{cases}
+    \dot{X}_1 = X_1 + 2X_2 \\
+    \dot{X}_2 = -2X_1 - 4X_2
+\end{cases}
+\end{equation}
+La matrice dei coefficienti è $A = \begin{pmatrix} 1 & 2 \\ -2 & -4 \end{pmatrix}$.
+Mi aspetto RANGO 1, quindi $\lambda=0$. (Nota: che non vuol dire autovettori siano Lin. Dip. Se gli autovalori sono distinti, gli autovettori sono sempre Lin. Indip.).
+
+Polinomio caratteristico:
+$$ \det(A-\lambda I) = 0 \implies (1-\lambda)(-4-\lambda) + 4 = 0 $$
+$$ \implies \lambda^2 + 3\lambda = \lambda(\lambda+3) = 0 $$
+Autovalori: $\lambda_1 = 0, \quad \lambda_2 = -3$.
+
+L'integrale generale ha quindi la forma:
+$$ \begin{pmatrix} X_1(t) \\ X_2(t) \end{pmatrix} = C_1 e^{0t} \underline{V} + C_2 e^{-3t} \underline{U} = C_1 \underline{V} + C_2 e^{-3t} \underline{U} $$
+
+\textbf{Calcolo gli autovettori:}
+\begin{itemize}
+    \item Per $\lambda = 0$:
+    $$ \begin{pmatrix} 1 & 2 \\ -2 & -4 \end{pmatrix} \begin{pmatrix} X_1 \\ X_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} $$
+    Corrisponde all'unica eq. $X_1 + 2X_2 = 0$. Una scelta possibile è $\underline{V} = \begin{pmatrix} -2 \\ 1 \end{pmatrix}$.
+
+    \item Per $\lambda = -3$:
+    $$ \begin{pmatrix} 4 & 2 \\ -2 & -1 \end{pmatrix} \begin{pmatrix} X_1 \\ X_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} $$
+    Corrisponde all'unica eq. $-2X_1 - X_2 = 0$ (oppure $4X_1 + 2X_2 = 0$). Una scelta possibile è $\underline{U} = \begin{pmatrix} 1 \\ -2 \end{pmatrix}$.
+\end{itemize}
+
+Quindi una scelta possibile è:
+$$
+\begin{pmatrix} X_1(t) \\ X_2(t) \end{pmatrix} = C_1 \begin{pmatrix} -2 \\ 1 \end{pmatrix} + C_2 \begin{pmatrix} 1 \\ -2 \end{pmatrix} e^{-3t}
+$$
+ovvero:
+$$
+\boxed{
+\begin{cases}
+    X_1(t) = -2C_1 + C_2 e^{-3t} \\
+    X_2(t) = C_1 - 2C_2 e^{-3t}
+\end{cases}
+}
+$$
+
+\newpage
+
+\subsection{Esercizio 3: Autovalori Complessi Coniugati (Immaginari Puri)}
+\textbf{Testo:} Si dia l'integrale generale di:
+\begin{equation}
+\begin{cases}
+    \dot{X}_1 = X_1 + 2X_2 \\
+    \dot{X}_2 = -2X_1 - X_2
+\end{cases}
+\end{equation}
+Matrice $A = \begin{pmatrix} 1 & 2 \\ -2 & -1 \end{pmatrix}$.
+Polinomio caratteristico:
+$$ |A-\lambda I| = 0 \implies (1-\lambda)(-1-\lambda) + 4 = 0 \implies \lambda^2 - 1 + 4 = \lambda^2 + 3 = 0 $$
+$$ \implies \lambda_{1,2} = \pm i\sqrt{3} $$
+
+Autovalori complessi coniugati $\to$ l'I.G. è della forma:
+$$ \begin{pmatrix} X_1(t) \\ X_2(t) \end{pmatrix} = C_1 \left[ \cos(\sqrt{3}t)\underline{Q}_1 - \sin(\sqrt{3}t)\underline{Q}_2 \right] + C_2 \left[ \sin(\sqrt{3}t)\underline{Q}_1 + \cos(\sqrt{3}t)\underline{Q}_2 \right] $$
+Dove $\underline{Q}_1$ e $\underline{Q}_2$ sono parte reale ($\underline{Q}_1$) ed immaginaria ($\underline{Q}_2$) dell'autovettore.
+Prendo $\lambda = +i\sqrt{3}$ e risolvo per l'autovettore:
+$$ [A - i\sqrt{3}I] = \begin{pmatrix} 1-i\sqrt{3} & 2 \\ -2 & -1-i\sqrt{3} \end{pmatrix} \begin{pmatrix} V_x \\ V_y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} $$
+che corrisponde all'equazione $(1-i\sqrt{3})V_x + 2V_y = 0$.
+Se pongo $V_x = 2 \implies 2V_y = -2(1-i\sqrt{3}) \implies V_y = -1 + i\sqrt{3}$.
+$$ \implies V = \begin{pmatrix} 2 \\ -1 + i\sqrt{3} \end{pmatrix} = \underbrace{\begin{pmatrix} 2 \\ -1 \end{pmatrix}}_{\underline{Q}_1} + i \underbrace{\begin{pmatrix} 0 \\ \sqrt{3} \end{pmatrix}}_{\underline{Q}_2} $$
+Allora $\underline{Q}_1 = \begin{pmatrix} 2 \\ -1 \end{pmatrix}$, $\underline{Q}_2 = \begin{pmatrix} 0 \\ \sqrt{3} \end{pmatrix}$. Scriviamo l'I.G.:
+
+$$ \begin{pmatrix} X_1 \\ X_2 \end{pmatrix} = C_1 \left[ \cos(\sqrt{3}t) \begin{pmatrix} 2 \\ -1 \end{pmatrix} - \sin(\sqrt{3}t) \begin{pmatrix} 0 \\ \sqrt{3} \end{pmatrix} \right] + C_2 \left[ \sin(\sqrt{3}t) \begin{pmatrix} 2 \\ -1 \end{pmatrix} + \cos(\sqrt{3}t) \begin{pmatrix} 0 \\ \sqrt{3} \end{pmatrix} \right] $$
+
+Cioè:
+$$
+\begin{cases}
+    X_1 = 2C_1 \cos(\sqrt{3}t) + 2C_2 \sin(\sqrt{3}t) \\
+    X_2 = -C_1 \cos(\sqrt{3}t) - C_1 \sqrt{3} \sin(\sqrt{3}t) - C_2 \sin(\sqrt{3}t) + C_2 \sqrt{3} \cos(\sqrt{3}t)
+\end{cases}
+$$
+
+\textbf{Verifica:} è vero che $\dot{X}_1 = X_1 + 2X_2$?
+$\dot{X}_1 = -2\sqrt{3}C_1 \sin(\sqrt{3}t) + 2\sqrt{3}C_2 \cos(\sqrt{3}t)$.
+Calcoliamo $X_1 + 2X_2$:
+$2C_1 \cos(\dots) + 2C_2 \sin(\dots) + 2[-C_1 \cos(\dots) - \sqrt{3}C_1 \sin(\dots) - C_2 \sin(\dots) + \sqrt{3}C_2 \cos(\dots)]$
+I termini $2C_1 \cos$ e $-2C_1 \cos$ si cancellano. Idem per i termini in $C_2 \sin$.
+Rimane: $-2\sqrt{3}C_1 \sin(\sqrt{3}t) + 2\sqrt{3}C_2 \cos(\sqrt{3}t)$.
+OK, torna.
+
+\newpage
+
+\subsection{Richiamo: L'Oscillatore Armonico come Sistema Dinamico}
+(Analisi degli autovalori per il sistema dell'oscillatore armonico $\ddot{x}+x=0$)
+Matrice del sistema:
+$$ A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \implies |A-\lambda I| = \lambda^2 + 1 = 0 \implies \lambda_{1,2} = \pm i $$
+Soluzione in seni e coseni:
+$$ X(t) = c_1 e^{it} \underline{U}_1 + c_2 e^{-it} \underline{U}_2 $$
+Cerchiamo l'autovettore perché i $\lambda$ sono complessi coniugati.
+$$ \begin{pmatrix} -i & -1 \\ 1 & -i \end{pmatrix} \begin{pmatrix} V_x \\ V_y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies -iV_x = V_y $$
+\begin{itemize}
+    \item Hp 1: Scelgo $V_x = 1 \implies V_y = -i$.
+    $Q_{Re} = \binom{1}{0}, Q_{Im} = \binom{0}{-1}$.
+    $X_1(t) = \binom{1}{0} \cos t - \binom{0}{-1} \sin t = \binom{\cos t}{\sin t}$.
+    $X_2(t) = \binom{0}{-1} \cos t + \binom{1}{0} \sin t = \binom{\sin t}{-\cos t}$.
+    $$ \underline{X}(t) = a_1 \underline{X}_1 + a_2 \underline{X}_2 = a_1 \begin{pmatrix} \cos t \\ \sin t \end{pmatrix} + a_2 \begin{pmatrix} \sin t \\ -\cos t \end{pmatrix} $$
+    Verifica $X_2 = -\dot{X}_1$? Si, ok.
+
+    \item Hp 2: Scelgo $V_y = 1 \implies V_x = i$.
+    $Q_{Re} = \binom{0}{1}, Q_{Im} = \binom{1}{0}$.
+    $X_1(t) = \binom{0}{1} \cos t - \binom{1}{0} \sin t = \binom{-\sin t}{\cos t}$.
+    $X_2(t) = \binom{1}{0} \cos t + \binom{0}{1} \sin t = \binom{\cos t}{\sin t}$.
+    $$ \underline{X}(t) = C_1 \underline{X}_1 + C_2 \underline{X}_2 = C_1 \begin{pmatrix} -\sin t \\ \cos t \end{pmatrix} + C_2 \begin{pmatrix} \cos t \\ \sin t \end{pmatrix} $$
+    Verifica $X_2 = -\dot{X}_1$? Si, ok.
+\end{itemize}
+
+\newpage
+
+\subsection{Esercizio 4: Autovalori Complessi con Parte Reale}
+\textbf{Testo:} Risolvere il seguente sistema e determinare le soluzioni limitate su $(-\infty, 0]$.
+\begin{equation}
+\begin{cases}
+    \dot{X} = 2X + Y \\
+    \dot{Y} = -X + 2Y
+\end{cases}
+\end{equation}
+(Oscillatore armonico termini espansivi di simbolo uguale).
+
+L'equazione caratteristica di $A = \begin{pmatrix} 2 & 1 \\ -1 & 2 \end{pmatrix}$ si legge:
+$$ \det \begin{vmatrix} 2-\lambda & 1 \\ -1 & 2-\lambda \end{vmatrix} = (2-\lambda)^2 + 1 = 0 \implies (2-\lambda)^2 = -1 $$
+$$ \implies 2-\lambda = \pm i \implies \lambda_{1,2} = 2 \pm i $$
+
+L'integrale generale è quindi della forma:
+$$ \begin{pmatrix} X(t) \\ Y(t) \end{pmatrix} = C_1 e^{2t} \left[ \cos(t) \underline{U} - \sin(t) \underline{V} \right] + C_2 e^{2t} \left[ \sin(t) \underline{U} + \cos(t) \underline{V} \right] $$
+Dove $\underline{U} + i\underline{V}$ è l'autovettore relativo a $\lambda_1 = 2+i$. Troviamolo.
+
+Risolvo $A - (2+i)I = 0$ cioè:
+$$ \begin{pmatrix} -i & 1 \\ -1 & -i \end{pmatrix} \begin{pmatrix} X \\ Y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \implies -iX + Y = 0 $$
+Da cui ponendo $X=1$ ho $Y=i$.
+L'autovettore è $\begin{pmatrix} 1 \\ i \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \end{pmatrix} + i \begin{pmatrix} 0 \\ 1 \end{pmatrix}$.
+Quindi $\underline{U} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$, $\underline{V} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$.
+
+Ottengo quindi l'INTEGRALE GENERALE:
+$$ \begin{pmatrix} X(t) \\ Y(t) \end{pmatrix} = C_1 e^{2t} \left[ \cos(t) \begin{pmatrix} 1 \\ 0 \end{pmatrix} - \sin(t) \begin{pmatrix} 0 \\ 1 \end{pmatrix} \right] + C_2 e^{2t} \left[ \sin(t) \begin{pmatrix} 1 \\ 0 \end{pmatrix} + \cos(t) \begin{pmatrix} 0 \\ 1 \end{pmatrix} \right] $$
+Cioè:
+\begin{equation}
+\begin{cases}
+    X(t) = C_1 e^{2t} \cos(t) + C_2 e^{2t} \sin(t) = e^{2t} (C_1 \cos t + C_2 \sin t) \\
+    Y(t) = -C_1 e^{2t} \sin(t) + C_2 e^{2t} \cos(t) = e^{2t} (-C_1 \sin t + C_2 \cos t)
+\end{cases}
+\end{equation}
+
+\textbf{Soluzioni Limitate:}
+Ora noto che la funzione $f(t) = e^{2t}$ è limitata per $t \in (-\infty, 0]$ (infatti $\lim_{t \to -\infty} e^{2t} = 0$ e $e^0 = 1$). E lo stesso per $\sin(t)$ e $\cos(t)$.
+Quindi questo qui su, l'integrale generale, è anche la Soluzione generale da cerchiare (nessuna restrizione sulle costanti $C_1, C_2$).
+
+$$
+\boxed{
+\begin{cases}
+    X(t) = e^{2t} (C_1 \cos(t) + C_2 \sin(t)) \\
+    Y(t) = e^{2t} (-C_1 \sin(t) + C_2 \cos(t))
+\end{cases}
+}
+$$
+
+\textbf{Check (Verifica):}
+$\dot{X} = 2e^{2t}(C_1 \cos t + C_2 \sin t) + e^{2t}(-C_1 \sin t + C_2 \cos t) = 2X + Y$. OK.
+$\dot{Y} = 2e^{2t}(-C_1 \sin t + C_2 \cos t) + e^{2t}(-C_1 \cos t - C_2 \sin t) = 2Y - X$. OK.

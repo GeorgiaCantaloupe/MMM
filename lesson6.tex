@@ -1,0 +1,334 @@
+\lesson{6}
+
+\subsection{Cap. 3: Sistemi di Eq. Diff. Lineari}
+
+Le eq. diff. lineari di ordine $n$, sono della forma:
+\begin{equation}
+    LX := X^{(n)} + a_{n-1}(t)X^{(n-1)} + \dots + a_0(t)X = g(t) \tag{3.1}
+\end{equation}
+Dove le $a_j(t), g(t) \in C(I)$ sono funzioni assegnate e continue in $I$.
+
+L'equazione si dice \textbf{OMOGENEA} se $LX = 0 \iff g(t) = 0$.
+
+\textbf{Ex:} Queste equazioni sono tutte lineari, ma solo la II è omogenea:
+$$ \ddot{x} + x = 4\cos(4t), \quad \dot{x} + (\sin t)x = 0 $$
+
+$L$ è 1 operatore Lineare: se $x_1$ ed $x_2$ sono due soluzioni per $t \in I$, allora anche $c_1 x_1 + c_2 x_2$ è 1 soluzione per $t \in I$, infatti $\forall c_i \in \mathbb{R}$:
+$$ L(c_1 x_1 + c_2 x_2 + \dots + c_p x_p) = c_1 Lx_1 + c_2 Lx_2 + \dots + c_p Lx_p $$
+(le lineari non sono idiosincratiche).
+
+Ad esempio $\dot{x} = x(1-x)$ non è lineare e si vede subito che, sebbene $X_1(t)=0$ e $X_2(t)=1$ ($\forall t \in \mathbb{R}$) sono soluzioni, 1 loro C.L. non lo è $\rightarrow$ es. $X_1 + 3X_2 = 3$ non lo è.
+
+\subsection{Focus sull'Omogenea}
+L'integrale generale dell'eq. omogenea si può scrivere come:
+\begin{equation}
+    Z(t) = c_1 z_1 + c_2 z_2 + \dots + c_n z_n \tag{3.4}
+\end{equation}
+($n$ è l'ordine dell'eq).
+A patto che le $z_1, z_2, \dots, z_n$ siano \textbf{LINEARMENTE INDIPENDENTI}.
+$z_1, z_2, \dots, z_n$ sono lin. indip. se la $(3.4) = 0$ se e solo se $c_i = 0 \, \forall i$.
+
+\newpage
+
+\subsection{Thm 3.2 Integrale Generale}
+
+Prefissiamo 1 soluzione $W$ dell'equazione non omogenea (3.1).
+Allora per ogni soluzione $X$ di (3.1) esiste 1 sol. $Z$ dell'eq. omogenea associata tale che $X = Z + W$.
+Viceversa ogni sol $Z$ dell'om. ass. è tale che $Z+W$ risolve (3.1).
+
+\textbf{Proof:} Sia $X$ sol. di (3.1). Posto $Z = X - W$ si ha:
+$$ LZ = LX - LW = g - g = 0 $$
+Viceversa, sia $Z$ sol. del om. ax., posto $X = Z+W$ si ha:
+$$ LX = LZ + LW = 0 + g = g \quad \square $$
+
+Quindi Tutte e sole le soluzioni dell'equazione completa (3.1) si scrivono, per opportune $c_i \in \mathbb{R}$, come:
+$$ X = c_1 z_1 + c_2 z_2 + \dots + c_n z_n + W \quad \leftarrow \text{INTEGRALE GENERALE} $$
+Dove le $z_i$ sono linearmente indipendenti.
+
+In seguito mostreremo che le soluzioni massimali dei problemi di Cauchy associati a queste ODE sono definite sull'intervallo $I$ dove sono definiti e continui i coefficienti ed il termine noto.
+
+\subsection{Ex. 3.3 Determinazione delle costanti}
+Studiamo l'equazione di secondo grado ($n=2$):
+\begin{equation}
+    \ddot{x} + (4t)\dot{x} + (2+4t^2)X = 2e^{-t^2}, \quad t \in I \subseteq \mathbb{R} \tag{3.6}
+\end{equation}
+Candidando:
+$z_1(t) = e^{-t^2}$, $z_2(t) = t e^{-t^2}$, $W(t) = t^2 e^{-t^2}$.
+(Nota: $z_1, z_2$ risolvono l'omogenea solo!)
+
+\newpage
+
+Allora l'INTEGRALE GENERALE di (3.6) si scrive:
+\begin{equation}
+    X(t) = c_1 e^{-t^2} + c_2 t e^{-t^2} + t^2 e^{-t^2} \tag{3.8}
+\end{equation}
+Ora imponiamo 1 problema di Cauchy per (3.6):
+$$
+\begin{cases}
+    X(0) = \alpha \\
+    \dot{X}(0) = \beta
+\end{cases}
+$$
+Imponendo $X(0) = \alpha \rightarrow c_1 = \alpha$.
+Imponendo $\dot{X}(0) = \beta \rightarrow c_2 = \beta$.
+
+\textbf{Nota:} L'integrale (3.8) non è l'unico. Anche ad es:
+$$ X(t) = c_1 e^{-t^2} + c_2 t e^{-t^2} + t^2 e^{-t^2} + 4 t e^{-t^2} $$
+risolve (3.6).
+Ora imponendo il problema di Cauchy $X(0)=\alpha$ e $\dot{X}(0)=\beta$:
+Trovo $c_1 = \alpha$ e $c_2 = \beta - 4$ quindi riottengo la prev. sol.
+$\rightarrow$ Tutto l'es. sopra lo verificano a CASA con tutti i conti!
+
+\subsection{Sec. 3.1 Eq. Diff. Lin. a Coefficienti Costanti}
+(VADEMECUM)
+La forma di queste ODE è:
+\begin{equation}
+    LX = X^{(n)} + a_{n-1}X^{(n-1)} + a_{n-2}X^{(n-2)} + \dots + a_0 X = g(t) \tag{3.10}
+\end{equation}
+con $a_i \in \mathbb{R}$ e $g(t) \in C(I)$.
+
+Studiamo prima l'OM. AX., cioè la (3.10) con $g=0$, e usiamo:
+$$ X(t) = e^{\lambda t} \quad \text{con } \lambda \in \mathbb{C}. $$
+Dopo aver diviso per $e^{\lambda t}$ otteniamo:
+\begin{equation}
+    \lambda^n + a_{n-1}\lambda^{n-1} + a_{n-2}\lambda^{n-2} + \dots + \lambda a_1 + a_0 = 0 \tag{3.11}
+\end{equation}
+Quindi $X(t)=e^{\lambda t}$ è sol. (dell'om. ax.) se e solo se $\lambda$ è 1 soluzione (complessa) di (3.11), che si chiama \textbf{POLINOMIO CARATTERISTICO}.
+Il Teorema fondamentale dell'Algebra ci garantisce che la (3.11) si può risolvere:
+\begin{equation}
+    (\lambda - \lambda_1)^{\nu_1} (\lambda - \lambda_2)^{\nu_2} \dots (\lambda - \lambda_p)^{\nu_p} = 0 \tag{3.12}
+\end{equation}
+
+\newpage
+
+Dove le $\lambda_k, k \in \{1 \dots p\}$ sono radici complesse \underline{DISTINTE} del polinomio caratteristico e le $1 \le \nu_k \le n$ sono le molteplicità algebriche delle radici.
+Se $\nu_k > 1 \rightarrow \exists \nu_k$ radici coincidenti $\lambda_k$.
+In ogni caso si ha $\sum_{k=1}^p \nu_k = n$.
+
+\begin{itemize}
+    \item Se le radici $\lambda_k$ sono tutte distinte $\implies$ le $z_k(t) = e^{\lambda_k t}$ danno le $n$ soluzioni linearmente indipendenti necessarie per costruire l'integrale generale.
+\end{itemize}
+
+\textbf{In questo caso:}
+\begin{itemize}
+    \item Vediamo cosa accade se alcune soluzioni $\lambda_k \in \mathbb{C}$:
+    Siccome il polinomio caratteristico ha coefficienti reali ed è def. in $\mathbb{R}$, allora se $\lambda = \alpha + i\beta$ è radice, anche $\bar{\lambda} = \alpha - i\beta$ è radice.
+\end{itemize}
+
+Ricordando Eulero $e^{i\theta} = \cos \theta + i \sin \theta$ possiamo scrivere:
+$$ e^{\lambda t} = e^{\alpha t} (\cos(\beta t) + i \sin(\beta t)) $$
+D'altronde la funzione complessa $X = U + iV$, con $U, V \in \mathbb{R}$, è 1 sol. dell'om. ax. se e solo se $U$ e $V$ sono soluzioni reali:
+$$ LX = L(U+iV) = LU + iLV $$
+Quindi la coppia di radici $\lambda, \bar{\lambda} = \alpha \pm i\beta$ corrisponde alla coppia di soluzioni reali:
+$$ e^{\alpha t}\cos(\beta t), \quad e^{\alpha t}\sin(\beta t) $$
+
+\newpage
+
+QUINDI SE TUTTE LE RADICI SONO DISTINTE, REALI O COMPLESSE CHE SIANO, SI OTTENGONO LE $n$ SOLUZIONI PER COSTRUIRE LA SOL. GENERALE.
+
+\textbf{Ma se, invece, esistono radici $\lambda$ con molteplicità $\nu > 1$?}
+In totale le soluzioni (diciamo) sono $P < n$.
+Per determinare le mancanti $n-P$ procediamo come segue:
+
+\begin{itemize}
+    \item Se $\lambda \in \mathbb{R}$ ed ha molteplicità $\nu > 1$, considero le $\nu$ soluzioni:
+    $$ e^{\lambda t}, \quad t e^{\lambda t}, \quad \dots, \quad t^{\nu-1} e^{\lambda t} $$
+    es. se $\nu=2$ considero $e^{\lambda t}$ e $t e^{\lambda t}$ (vale anche per la forzante!).
+    
+    \item Se $\lambda = \alpha \pm i\beta$ sono radici complesse coniugate con $\nu > 1$, si considerano le $2\nu$ soluzioni:
+    $$ e^{\alpha t}\cos(\beta t), \quad t e^{\alpha t}\cos(\beta t), \dots, t^{\nu-1} e^{\alpha t}\cos(\beta t) $$
+    $$ e^{\alpha t}\sin(\beta t), \quad t e^{\alpha t}\sin(\beta t), \dots, t^{\nu-1} e^{\alpha t}\sin(\beta t) $$
+\end{itemize}
+In questa maniera si trovano tutte le soluzioni per costruire l'INTEGRALE GENERALE. (E per la sol. particolare?)
+
+\subsection{Lemma 3.4 Termini Non Omogenei Tipici della Meccanica}
+Nella (3.10) sia $g(t) = P(t) e^{\alpha t} [ C_1 \cos(bt) + C_2 \sin(bt) ]$
+Con $P(t)$ polinomio reale di grado $m \ge 0$, $(C_1, C_2, \alpha, b) \in \mathbb{R}$.
+$\implies \exists$ una sol. particolare dell'eq. completa ed è:
+$$ W(t) = t^\nu e^{\alpha t} [ Q_1(t) \cos(bt) + Q_2(t) \sin(bt) ] $$
+dove se $\lambda_k = \alpha \pm ib$ è 1 sol. dell'om. ax. si prende il suo $\nu_k$:
+se $\nu_k=1$ (sol. univoche) $\rightarrow \nu=0 \rightarrow t^\nu=1$.
+$Q_1$ e $Q_2$ sono polinomi di grado $M$ (uguale a $P(t)$).
+
+\newpage
+
+\subsection{Esercizi}
+
+\subsection{Ex 3.5}
+\begin{equation}
+\begin{cases}
+    \ddot{x} + \omega^2 x = e^{-\gamma t} \tag{3.15} \\
+    X(0)=0 \wedge \dot{X}(0)=0
+\end{cases}
+\end{equation}
+$\omega, \gamma > 0$ e $\in \mathbb{R}$.
+Oscillatore armonico con FORZANTE esponenziale.
+
+Iniziamo dall'om. ax., poi tramite 1 sol. particolare, sommeremo ed avremo L'INTEGRALE GENERALE.
+Il polinomio caratteristico è:
+$$ \lambda^2 + \omega^2 = 0 \implies \text{che ha radici complesse coniugate } \lambda_{1,2} = \pm i\omega $$
+$$ \rightarrow Z(t) = C_1 \cos(\omega t) + C_2 \sin(\omega t) $$
+
+Q: Di intuito: se volevo mettere una molla e $e^{-\alpha t}$ come avrei dovuto modificare la ODE? ($\rightarrow$ metto dentro l'attrito!)
+
+ORA spostiamoci alla soluzione particolare.
+Usiamo il Lemma 3.4 con $P(t)=1$, $C_1=1$, $b=0$, $\alpha=-\gamma$.
+Quindi cerchiamo 1 sol. particolare della forma $W(t) = A e^{-\gamma t}$.
+Sostituendo nella (3.15) si ottiene:
+$$ A(-\gamma)^2 e^{-\gamma t} + A \omega^2 e^{-\gamma t} = e^{-\gamma t} \implies A = \frac{1}{\gamma^2 + \omega^2} $$
+Allora l'INTEGRALE GENERALE è:
+$$ X(t) = C_1 \cos(\omega t) + C_2 \sin(\omega t) + \frac{e^{-\gamma t}}{\gamma^2 + \omega^2} $$
+Imponiamo che rispetti ora il problema di Cauchy:
+$$ 
+\begin{cases}
+    X(0) = C_1 + \frac{1}{\gamma^2 + \omega^2} = 0 \implies C_1 = -\frac{1}{\gamma^2 + \omega^2} \\
+    \dot{X}(0) = \omega C_2 - \frac{\gamma}{\gamma^2 + \omega^2} = 0 \implies C_2 = \frac{\gamma}{\omega} \frac{1}{\gamma^2 + \omega^2}
+\end{cases}
+$$
+ da cui:
+$$ X(t) = \frac{e^{-\gamma t} - \cos(\omega t)}{(\gamma^2 + \omega^2)} + \frac{\gamma}{\omega} \frac{\sin(\omega t)}{(\gamma^2 + \omega^2)} $$
+Sol. del problema di Cauchy.
+Guarda la (3.16): ha senso? si.
+
+\newpage
+
+\subsection{Ex 3.6}
+\begin{equation}
+    \ddot{x} + \omega^2 x = F_0 \cos(\Omega t) \tag{3.21}
+\end{equation}
+$$ X(0)=0 \wedge \dot{X}(0)=0 $$
+$\omega, \Omega, F_0 > 0 \in \mathbb{R}$. Eq. DI RISONANZA (quando $\Omega \to \omega$).
+
+L'om. associata è, come prima, derivante da $\lambda^2 + \omega^2 = 0$ ed è $Z(t) = C_1 \cos(\omega t) + C_2 \sin(\omega t)$.
+Per trovare la sol. particolare della completa usiamo il Lemma 3.4 con $P(t)=1$, $C_1=F_0$, $C_2=0$, $b=\Omega$ e $\alpha=0$.
+Ma distinguiamo i casi: $\omega = \Omega$ da $\omega \neq \Omega$.
+
+\textbf{CASO NON RISONANTE $\Omega \neq \omega$}
+Cerco sol. particolare tipo $W(t) = A \cos(\Omega t) + B \sin(\Omega t)$ e metto in (3.21) $\rightarrow -A\Omega^2 \cos(\Omega t) - B\Omega^2 \sin(\Omega t) + \omega^2 [ A \cos(\Omega t) + B \sin(\Omega t) ] = F_0 \cos(\Omega t)$.
+Quindi $B=0$ e $A = \frac{F_0}{\omega^2 - \Omega^2}$.
+Quindi l'integrale generale non risonante è:
+$$ X(t) = C_1 \cos(\omega t) + C_2 \sin(\omega t) + \frac{F_0}{\omega^2 - \Omega^2} \cos(\Omega t) \quad \text{INTEGRALE GENERALE} $$
+Imponiamo Cauchy $C_1 + \frac{F_0}{\omega^2 - \Omega^2} = 0$ e $\omega C_2 = 0$. Da cui la sol:
+\begin{equation}
+    X(t) = \frac{F_0}{\omega^2 - \Omega^2} \left( \cos(\Omega t) - \cos(\omega t) \right)
+\end{equation}
+Soluzione NON Risonante.
+
+\textbf{CASO RISONANTE $\omega = \Omega$}
+(Con la previa formula si otterrebbe $A \to \infty$...)
+Cerco 1 soluzione particolare del tipo (Perché la forzante coincide con 1 autofunzione):
+$$ W(t) = t [ A \cos(\Omega t) + B \sin(\Omega t) ] $$
+
+\newpage
+
+$$ W(t) = t [ A \cos(\omega t) + B \sin(\omega t) ], \quad \ddot{W} + \omega^2 W = F \cos(\omega t) $$
+Facciamo le derivate.
+$\dot{W} = [ A \cos(\omega t) + B \sin(\omega t) ] + t \omega [ B \cos(\omega t) - A \sin(\omega t) ]$
+$\ddot{W} = \omega [ B \cos(\omega t) - A \sin(\omega t) ] + \omega [ B \cos(\omega t) - A \sin(\omega t) ] - t \omega^2 [ B \sin(\omega t) + A \cos(\omega t) ]$.
+cioè:
+$\ddot{W} = 2\omega [ B \cos(\omega t) - A \sin(\omega t) ] - t \omega^2 [ B \sin(\omega t) + A \cos(\omega t) ]$.
+
+Scrivo l'eq $\ddot{W} + \omega^2 W = F \cos(\omega t) \rightarrow$ principio di identità dei polinomi.
+$$ 2\omega [ B \cos(\omega t) - A \sin(\omega t) ] - t \omega^2 [ B \sin(\omega t) + A \cos(\omega t) ] + \omega^2 t [ A \cos(\omega t) + B \sin(\omega t) ] = F \cos(\omega t) $$
+Rimane:
+$$ 2\omega [ B \cos(\omega t) - A \sin(\omega t) ] = F \cos(\omega t) $$
+Da cui:
+$$ A=0 \quad \text{e} \quad B = \frac{F}{2\omega} $$
+
+\newpage
+
+Sostituendo l'ansatz di $W(t)$ nella (3.21) si trova:
+$$ 2\omega [ B \cos(\omega t) - A \sin(\omega t) ] = F \cos(\omega t) $$
+da cui $A=0$ e $B = \frac{F}{2\omega}$. Quindi l'integrale della completa è:
+$$ X(t) = C_1 \cos(\omega t) + C_2 \sin(\omega t) + \frac{F_0}{2\omega} t \sin(\omega t) $$
+
+\textbf{Nota:} l'ampiezza delle oscillazioni ora cresce nel tempo ed è sfasato di $\pi/2$ rispetto alla portante.
+
+Imponiamo il dato di Cauchy: viene $C_1=0$ e $\omega C_2 = 0$ da cui la soluzione del problema di Cauchy è:
+\begin{equation}
+    X(t) = \frac{F_0}{2\omega} t \sin(\omega t)
+\end{equation}
+
+\subsection*{Ex. 3.7}
+Si determini l'integrale generale di
+$$ \dot{X} - tX = t^3 $$
+Sol: Poiché è lineare si può fare con i metodi risolutivi standard.
+Ma qui proviamo a usare il lemma 3.4 (lo stesso anche se qui i coeff non sono costanti).
+Intanto per l'om. ax. $\rightarrow \ln|Z(t)| = t^2/2 + c \rightarrow Z(t) = c_1 e^{t^2/2}$.
+
+Per il lemma 3.4 prendo $P(t)=t^3, c_1=1, b=\alpha=0$. Quindi imposto 1 sol. particolare $W(t) = A_0 + A_1 t + A_2 t^2 + A_3 t^3$ che sostituito nell'ODE dà:
+$A_1 + 2A_2 t + 3A_3 t^2 - A_0 t - A_1 t^2 - A_2 t^3 - A_3 t^4 = t^3$.
+Da cui segue $A_3 = 0$ (perché c'è $t^4$ a sx ma non a dx?), no wait $A_3=0$ leads to problems? Ah, $t^4$ term is implicitly zero on RHS.
+Wait, $A_2 t^3 = t^3 \implies A_2 = -1$.
+$A_1 = 3A_3 = 0, A_0 = 2A_2 = -2$.
+Da cui la sol. generale:
+$$ X(t) = C_1 e^{t^2/2} - 2 - t^2 $$
+OK TORNA (fai la derivata e controlla).
+
+\newpage
+
+\subsection{Ex. 3.8 Determinate l'integrale generale di}
+$$ \dddot{x} - 6\ddot{x} + 11\dot{x} - 6x = 0 $$
+L'ode è lineare e omogenea e a coefficienti costanti quindi si studia il polinomio caratteristico:
+$$ \lambda^3 - 6\lambda^2 + 11\lambda - 6 = 0 $$
+È di III grado. $\exists 1$ radice facile? Si, $\lambda=1$. Allora:
+$$ \lambda^3 - 6\lambda^2 + 11\lambda - 6 = (\lambda-1)(\lambda^2 - 5\lambda + 6) = 0 $$
+Da cui $\lambda_1 = 1$, $\lambda_2 = 2$, $\lambda_3 = 3$ e quindi l'integrale generale è:
+\begin{equation}
+    X(t) = c_1 e^t + c_2 e^{2t} + c_3 e^{3t}
+\end{equation}
+
+\subsection{Ex. 3.9 Determinare l'integrale generale di}
+$$ \dddot{x} - x = 0 $$
+L'ode è lineare, omogenea e a coefficienti costanti, quindi si studia il polinomio caratteristico:
+$$ \lambda^3 - 1 = 0 $$
+Da cui si vede che 1 soluzione è $\lambda=1$. Quindi:
+$\lambda^3 - 1 = (\lambda - 1)(\lambda^2 + \lambda + 1) = 0 \implies \lambda_1 = 1, \lambda_{2,3} = \frac{-1 \pm i\sqrt{3}}{2}$.
+Quindi l'integrale generale è:
+\begin{equation}
+    X(t) = c_1 e^t + c_2 e^{-t/2} \cos\left(\frac{\sqrt{3}}{2}t\right) + c_3 e^{-t/2} \sin\left(\frac{\sqrt{3}}{2}t\right)
+\end{equation}
+
+\newpage
+
+\subsection{Ex 3.10 Si determini l'integrale generale di}
+$$ \ddot{x} - 3\dot{x} + 2x = t $$
+L'eq è lineare, a coeff costanti ma non omogenea.
+Il polinomio caratteristico è $\lambda^2 - 3\lambda + 2 = 0$.
+Da cui $\lambda_1 = 1$ e $\lambda_2 = 2$. Quindi per l'om. ax. $\implies Z(t) = c_1 e^t + c_2 e^{2t}$.
+
+Per la sol. particolare della completa usiamo il Lemma 3.4 con $P(t)=t, C_1=1, b=\alpha=0 \implies W(t) = A_0 + A_1 t$ (da sostituire nell'ODE).
+$-3A_1 + 2A_1 t + 2A_0 = t$.
+Da cui (principio di identità dei polinomi):
+$2A_1 = 1 \implies A_1 = \frac{1}{2}$ e $A_0 = \frac{3}{2}A_1 = \frac{3}{4}$.
+Per cui l'integrale generale è:
+\begin{equation}
+    X(t) = c_1 e^t + c_2 e^{2t} + \frac{1}{2}t + \frac{3}{4}
+\end{equation}
+
+\newpage
+
+\subsection{Esercizio: Portate a 1 sol di base (RANDOM Degenero Again)}
+a) Integrare $\ddot{x} + 4x = \cos(2t)$.
+b) Scrivere il sys. equivalente associato al probl. di Cauchy $X(0)=1, \dot{X}(0)=1$.
+
+a) Eq. car. OM. AX. $\lambda^2 + 4 = 0 \rightarrow \lambda^2 = -4 \rightarrow \lambda_{1,2} = \pm i2$.
+b) Soluzioni dell'om. ax. sono quindi:
+$$ X(t) = c_1 \cos(2t) + c_2 \sin(2t) $$
+Ora la forzante è proprio $\cos(2t) \rightarrow$ cerco sol. degenere del tipo $U(t) = A t \cos(2t) + B t \sin(2t)$.
+Calcolando $\dot{U}, \ddot{U}$ e sostituendo nell'ODE si ha:
+$A=0$ e $B=1/4$. L'integrale generale è allora:
+\begin{equation}
+    X(t) = c_1 \cos(2t) + c_2 \sin(2t) + \frac{t}{4}\sin(2t)
+\end{equation}
+
+b) Chiamo $X=x_1$ ed $\dot{X}=x_2$.
+$$
+\begin{cases}
+    \dot{x}_1 = x_2 \\
+    \dot{x}_2 = -4x_1 + \cos(2t)
+\end{cases}
+\implies A = \begin{pmatrix} 0 & 1 \\ -4 & 0 \end{pmatrix}, \quad B = \begin{pmatrix} 0 \\ \cos(2t) \end{pmatrix}
+$$
+La matrice Wronskiana del sistema omogeneo associato è:
+$$ W(t) = \begin{pmatrix} x_{comp1} & x_{comp2} \\ \dot{x}_{comp1} & \dot{x}_{comp2} \end{pmatrix} = \begin{pmatrix} \cos(2t) & \sin(2t) \\ -2\sin(2t) & 2\cos(2t) \end{pmatrix} $$

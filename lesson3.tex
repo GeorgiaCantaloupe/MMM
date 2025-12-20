@@ -10,7 +10,7 @@ Take Home Messages:
 % OCR-extracted content from 14 pages - requires extensive manual correction
 % Mathematical formulas extracted from handwritten notes
 
-\subsection{Esistenza di soluzioni per $ \dot{x}= f(x)$ 1D}
+\subsection{Esistenza di soluzioni per \texorpdfstring{$ \dot{x}= f(x)$}{x'=f(x)} 1D}
 
 \begin{theorem}(1.36)(esistenza di soluzioni in 1D)
     Il problema di Cauchy:
@@ -44,142 +44,58 @@ Take Home Messages:
     \end{itemize}
 \end{proof}
 
-\begin{definition}
-    S
+\begin{definition}(Lipschitz)
+    \begin{itemize}
+        \item Sia $ f: I \to \mathbb{R} $. con I aperto  allora la funzione si dice 
+    globalmente lipschitz se $\exists  L>0 : |f(x) - f(y)| \leq L|x-y|  \forall x,y \in I $
+        \item Si dice localmente lipschitz se, per ogni compatto $ K \subset I $  esiste $ L_k >0 $ tale che
+         \begin{equation}
+            | f(x) - f(y)| \leq L_k |x-y| \forall x,y \in I_k \subseteq I
+         \end{equation}
+    \end{itemize}
 \end{definition}
-% Page 1 - Introduction
-% OCR: "Tecniche DI STA..." (likely "Stabilità")
-% TODO: Add introduction content
+$L_i \quad L_k$ costanti di lipschitz.
 
-% Page 2-3 - Equazioni e variabili
-% OCR suggests differential equations with variables x(t)
-
-% OCR fragments: x(1-x), VAR, f(t)
-Considerare l'equazione:
-% TODO: Verify and complete
-$$x'(t) = f(x)$$
-
-% Page 3 - Analisi
-% OCR: "x(1-x) = ..." suggests logistic-type equation
-$$x(1-x) = \cdots$$
-
-% TODO: Complete analysis
-
-% Page 4 - Teorema (Thm. 1.22?)
-\subsection{Teorema di Stabilità}
-
-\begin{theorem}
-% OCR: "Thm. 1.22 ... Paraboli"
-% TODO: Extract theorem statement
-Sia $x \in C(\mathbb{R})$. % TODO: verify domain
-
-Se:
-\begin{itemize}
-\item $f'(x) < 0$ % TODO: verify condition
-\item % TODO: add other conditions
-\end{itemize}
-
-Allora:
-% TODO: add conclusions
-\end{theorem}
-
-% OCR suggests: "ASSURDO" - proof by contradiction
+\begin{lemma}(1.41)
+    Sia $ f \in C^1 (I) \quad con \quad I \subset \mathbb{R} $ allora f è sempre localmente lipschitz in I.
+    ed è anche globalmente lipschitz se $ f' $ è limitata in I.
+    \begin{equation}
+       \exists L>0 : |f'(x)| \leq L \quad \forall x \in I
+    \end{equation}
+\end{lemma}
 \begin{proof}
-Per assurdo, supponiamo che % TODO: complete
-% TODO: extract proof steps
+    per il teorema di lagrange
+    \begin{equation}
+        |f(x) - f(y)| = |f'(c)||x-y| ; (x,y) \in I\\
+        \rightarrow L:= \sup |f'(x)| \quad x \in I < \infty
+    \end{equation}
 \end{proof}
 
-% Page 5-6 - Soluzioni
-\subsection{Soluzioni e Integrali}
-
-% OCR: "x(t) = x_0 e^{...}"
-Soluzione della forma:
-% TODO: verify exponential form
-$$x(t) = x_0 e^{\int \cdots dt}$$
-
-% Page 6 - 
-% OCR suggests: interval notation, conditions
-% TODO: Extract specific conditions
-
-% Page 7 - Equazioni differenziali
-\subsection{Equazioni Differenziali}
-
-% OCR: "dx = ...", "V=0", integral expressions
-Equazione:
-$$\frac{dx}{dt} = f(x,t)$$
-
-% OCR suggests: "Valor = ... V(0) = 0"
-Condizioni iniziali:
-$$V(0) = 0$$
-
-% TODO: Complete equation and solution
-
-% Page 8 - Corollario (Cor. 1.34?)
-\begin{corollary}
-% OCR: "Cor. 1.34 ... Criteri di Liapunov"
-% Criterio di Liapunov (Lyapunov)
-% TODO: Extract Lyapunov criterion
-\end{corollary}
-
-% Page 9 - Definizioni
-\subsection{Definizioni}
-
-\begin{definition}
-% OCR: "Def ... LIPSCHITZ"
-% Condizione di Lipschitz
-Sia $L: I \to \mathbb{R}^n$. % TODO: verify
-
-Si dice che $f$ soddisfa la condizione di \textbf{Lipschitz} se:
-$$|f(x) - f(y)| \leq L|x - y|$$
-
-per qualche costante $L > 0$ (costante di Lipschitz). % TODO: verify
-\end{definition}
-
-% Page 10 - Criteri
-\subsection{Criteri}
-
-% OCR: "CRITERIO ... Lipschitz"
-% TODO: Extract Lipschitz criterion conditions
-
-\begin{theorem}[Criterio di Lipschitz]
-% TODO: Complete theorem statement
-Se $f \in C^1$ % TODO: add domain and conditions
-allora $f$ soddisfa la condizione di Lipschitz locale.
+\begin{theorem}(1.42)(esistenza e unicità tramite lipschitz)
+    Sia $ f: I \to \mathbb{R} $ con $I_0$ aperto,  $ f \in C(I_0) $ e localmente lipschitz in $I_0$.
+    Allora il problema di Cauchy:
+    \[
+        \begin{cases}
+            \dot{x} = f(x) \\
+            x(0) = x_0
+        \end{cases}
+    \]
+    ammette una ed una sola soluzione locale.
 \end{theorem}
+rivedi e completa
 
-% Page 11 - 
-% OCR: "x = ... dalla ..."
-% TODO: Extract additional results
 
-% Page 12 - Teorema A
-\subsection{Teorema}
 
-\begin{theorem}
-% OCR: "Teorema A ... Grönwall"
-% Likely refers to Grönwall's inequality (Disuguaglianza di Grönwall)
-% TODO: Extract Grönwall theorem statement
-\end{theorem}
+    
 
-% Page 13-14 - Separazione delle variabili
-\subsection{Separazione delle Variabili}
+\begin{proof}
+    \begin{itemize}
+        \item STEP1: Esistenza
+        \item STEP2: Unicità
+    \end{itemize}
+\end{proof}
 
-% OCR: "Sep. Var." (Separazione Variabili)
-Metodo di separazione delle variabili:
-% TODO: Add explanation and examples
+rivedi e completa
 
-% OCR: "IND. BARRA AK" (likely initials/signature)
-% End of lesson notes
 
-% ============================================
-% NOTE: This lesson has extremely poor OCR
-% Very limited text extracted (3746 characters total)
-% Major topics detected:
-% 1. Tecniche di stabilità
-% 2. Teoremi (possibly 1.22)
-% 3. Criteri di Liapunov
-% 4. Condizione di Lipschitz
-% 5. Teorema di Grönwall
-% 6. Separazione delle variabili
-%
-% Manual transcription strongly recommended
-% ============================================
+

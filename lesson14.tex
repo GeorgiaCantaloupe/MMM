@@ -1,0 +1,274 @@
+\lesson{14}
+
+\subsection{Esercizio 1}
+Studiare la stabilità della soluzione nulla del sistema:
+\begin{equation}
+\begin{cases}
+\dot{X} = -2X - 3Y \\
+\dot{Y} = X + Y
+\end{cases}
+\end{equation}
+Intanto verifico che $\binom{x}{y} = \binom{0}{0}$ sia soluzione. Ok.
+Allora la matrice del sistema è:
+$$ A = \begin{pmatrix} -2 & -3 \\ 1 & 1 \end{pmatrix} $$
+Calcolo gli autovalori imponendo $\det(A - \lambda I) = 0$:
+$$ \det \begin{pmatrix} -2-\lambda & -3 \\ 1 & 1-\lambda \end{pmatrix} = (-2-\lambda)(1-\lambda) + 3 = \lambda^2 + \lambda + 1 = 0 $$
+Cioè:
+$$ \lambda_{1,2} = \frac{-1 \pm \sqrt{1-4}}{2} = -\frac{1}{2} \pm i\frac{\sqrt{3}}{2} $$
+Poiché la parte reale è negativa ($\text{Re}(\lambda) = -1/2 < 0$):
+$\implies$ Il punto $(0,0)$ è un \textbf{Fuoco, asintoticamente stabile}.
+
+\subsection{Esercizio 2}
+Studiare, al variare di $\alpha \in \mathbb{R}$, la stabilità di $\binom{0}{0}$ per il sistema:
+\begin{equation}
+\begin{cases}
+\dot{X} = -3X + \alpha^2 Y \\
+\dot{Y} = X - 3Y
+\end{cases}
+\end{equation}
+Matrice del sistema:
+$$ A = \begin{pmatrix} -3 & \alpha^2 \\ 1 & -3 \end{pmatrix} $$
+$\binom{0}{0}$ è soluzione $\forall \alpha \in \mathbb{R}$.
+Calcolo $\det(A - \lambda I) = 0$:
+$$ (-3-\lambda)^2 - \alpha^2 = 0 \implies (-3-\lambda)^2 = \alpha^2 \implies -3-\lambda = \pm |\alpha| $$
+Quindi:
+$$ \lambda_1 = -3 - |\alpha| $$
+$$ \lambda_2 = -3 + |\alpha| $$
+Analisi dei segni:
+\begin{itemize}
+    \item $\lambda_1 < 0$ sempre per ogni $\alpha \in \mathbb{R}$.
+    \item $\lambda_2 < 0$ se $|\alpha| < 3$.
+\end{itemize}
+Quindi:
+\begin{itemize}
+    \item Se $|\alpha| < 3 \implies$ \textbf{Asintoticamente Stabile}.
+    \item Se $|\alpha| > 3 \implies \lambda_2 > 0 \implies$ \textbf{Instabile} (la soluzione esplode).
+    \item Se $|\alpha| = 3 \implies \lambda_2 = 0, \lambda_1 = -6 \implies$ \textbf{Stabile} (semplicemente).
+\end{itemize}
+
+\subsection{Esercizio 3}
+Studiare, al variare di $\alpha \in \mathbb{R}$, la stabilità della sol. nulla per il sistema:
+\begin{equation}
+\begin{cases}
+\dot{X} = 2Y \\
+\dot{Y} = -2X + \alpha Y
+\end{cases}
+\end{equation}
+Matrice $A = \begin{pmatrix} 0 & 2 \\ -2 & \alpha \end{pmatrix}$ (antisimmetrica se $\alpha=0$).
+Il punto $(0,0)$ è sol. $\forall \alpha$.
+$$ \det(A - \lambda I) = \det \begin{pmatrix} -\lambda & 2 \\ -2 & \alpha-\lambda \end{pmatrix} = -\lambda(\alpha-\lambda) + 4 = \lambda^2 - \alpha \lambda + 4 = 0 $$
+$$ \lambda_{1,2} = \frac{\alpha \pm \sqrt{\alpha^2 - 16}}{2}, \quad \Delta = \alpha^2 - 16 $$
+
+Casi:
+\begin{itemize}
+    \item[a)] $\Delta = \alpha^2 - 16 < 0 \iff |\alpha| < 4 \implies$ Autovalori complessi coniugati.
+    Dove $\text{Re}(\lambda_1) = \text{Re}(\lambda_2) = \frac{\alpha}{2}$.
+    \begin{itemize}
+        \item Se $\alpha \in (0, 4) \implies \text{Re} > 0 \implies$ \textbf{Instabile} (Fuoco instabile).
+        \item Se $\alpha = 0 \implies \text{Re} = 0 \implies$ \textbf{Stabile} (Centro).
+        \item Se $\alpha \in (-4, 0) \implies \text{Re} < 0 \implies$ \textbf{Asintoticamente Stabile} (Fuoco stabile).
+    \end{itemize}
+
+    \item[b)] $\Delta = \alpha^2 - 16 = 0 \iff \alpha = 4 \lor \alpha = -4$.
+    \begin{itemize}
+        \item Se $\alpha = 4 \implies \lambda_1 = \lambda_2 = 2 > 0 \implies$ \textbf{Instabile} (Nodo improprio instabile).
+        \item Se $\alpha = -4 \implies \lambda_1 = \lambda_2 = -2 < 0 \implies$ \textbf{Asintoticamente Stabile} (Nodo improprio stabile).
+    \end{itemize}
+
+    \item[c)] $\Delta = \alpha^2 - 16 > 0 \implies \lambda_1, \lambda_2$ sono reali e distinti.
+    $\lambda_1 \cdot \lambda_2 = \det A = 4 > 0 \implies \lambda_1$ e $\lambda_2$ hanno lo stesso segno.
+    Inoltre $\lambda_1 + \lambda_2 = \text{Tr } A = \alpha$.
+    \begin{itemize}
+        \item Se $\alpha > 4 \implies$ Somma $>0 \implies$ Entrambi positivi $\implies$ \textbf{Instabile} (Nodo).
+        \item Se $\alpha < -4 \implies$ Somma $<0 \implies$ Entrambi negativi $\implies$ \textbf{Asintoticamente Stabile} (Nodo).
+    \end{itemize}
+\end{itemize}
+
+\subsection{Esercizio 4}
+Al variare di $\alpha \in \mathbb{R}$, studiare la stabilità del sistema:
+$$ \dot{X} = \alpha X - Y $$
+$$ \dot{Y} = X + Y $$
+$$ A = \begin{pmatrix} \alpha & -1 \\ 1 & 1 \end{pmatrix} $$
+Polinomio caratteristico:
+$$ \lambda^2 - (\alpha+1)\lambda + (\alpha+1) = 0 $$
+$$ \lambda_{1,2} = \frac{(\alpha+1) \pm \sqrt{(\alpha+1)^2 - 4(\alpha+1)}}{2} $$
+Discriminante $\Delta = (\alpha+1)(\alpha-3)$.
+$\Delta > 0 \iff \alpha < -1 \lor \alpha > 3$.
+
+Analisi:
+\begin{itemize}
+    \item Per $\alpha = -1 \implies \lambda_1 = \lambda_2 = 0$ con molteplicità geometrica 1 $\implies$ \textbf{Instabile} (non repulsivo).
+    \item Per $\alpha = 3 \implies \lambda_1 = \lambda_2 = \frac{4}{2} = 2 > 0 \implies$ \textbf{Instabile} (Nodo instabile).
+    \item Per $-1 < \alpha < 3 \implies \Delta < 0 \implies$ Complessi. $\text{Re}(\lambda) = \frac{\alpha+1}{2}$.
+    Se $\alpha+1 > 0 \iff \alpha > -1$, allora $\text{Re} > 0 \implies$ \textbf{Instabile} (Fuoco).
+    \item Per $\alpha < -1 \implies$ Reali distinti. $\lambda_1 \cdot \lambda_2 = \alpha+1 < 0 \implies$ Segni opposti $\implies$ \textbf{Instabile} (Sella).
+    \item Per $\alpha > 3 \implies$ Reali distinti. $\lambda_1 \cdot \lambda_2 = \alpha+1 > 0$ e $\lambda_1+\lambda_2 = \alpha+1 > 0 \implies$ Entrambi positivi $\implies$ \textbf{Instabile}.
+\end{itemize}
+
+\subsection{Esercizio 5}
+Dato il sistema, determinare i valori di $\alpha \in \mathbb{R}$ tali che tutte le soluzioni sono limitate in $[0, +\infty)$.
+\begin{equation}
+\begin{cases}
+\dot{X} = X + \alpha^2 Y \\
+\dot{Y} = \frac{1}{\alpha} X + \alpha Y
+\end{cases}
+\quad A = \begin{pmatrix} 1 & \alpha^2 \\ 1/\alpha & \alpha \end{pmatrix} \quad (\text{con } \alpha \neq 0)
+\end{equation}
+$\det(A - \lambda I) = 0 \implies \lambda_1 = 0 \land \lambda_2 = 1+\alpha$.
+Se $\lambda_2 \neq 0$, la soluzione generale è combinazione di $V_1$ (costante) e $e^{\lambda_2 t} V_2$.
+$$ C_1 e^{\lambda_1 t} V_1 + C_2 e^{\lambda_2 t} V_2 = C_1 V_1 + C_2 e^{(1+\alpha)t} V_2 $$
+Affinché tutte le soluzioni siano limitate per $t \in \mathbb{R}^+$, l'esponenziale non deve esplodere, quindi serve $\lambda_2 < 0$ (o $=0$ ma già incluso).
+$$ 1 + \alpha < 0 \implies \alpha < -1 $$
+
+\subsection{Esercizio 6}
+Dato il sistema, determinare $\alpha \in \mathbb{R}$ tali che tutte le soluzioni siano limitate per $t \in [0, +\infty)$.
+$$ \dot{X} = X + \alpha^2 Y, \quad \dot{Y} = X + \alpha Y $$
+$$ A = \begin{pmatrix} 1 & \alpha^2 \\ 1 & \alpha \end{pmatrix} $$
+Polinomio caratteristico: $\lambda^2 - (1+\alpha)\lambda + (\alpha-\alpha^2) = 0$.
+Discriminante $\Delta = (1+\alpha)^2 - 4(\alpha-\alpha^2) = 1 + 2\alpha + \alpha^2 - 4\alpha + 4\alpha^2 = 5\alpha^2 - 2\alpha + 1$.
+Poiché $\Delta < 0$ sempre per $\alpha \in \mathbb{R}$, gli autovalori sono sempre complessi coniugati.
+Bisogna vedere cosa fanno le loro componenti reali:
+$$ \text{Re}(\lambda) = \frac{1+\alpha}{2} $$
+Le soluzioni sono limitate se $\text{Re}(\lambda) \le 0$:
+$$ \frac{1+\alpha}{2} \le 0 \implies \alpha \le -1 $$
+
+\newpage
+
+\subsection{Teorema 4.29: Stabilità Lineare}
+Si consideri il sistema dinamico $\dot{x} = \Phi(x)$, con $\Phi \in C^1(A)$, $A \subset \mathbb{R}^N$. Sia $x_e \in \mathbb{R}^N$ un punto fisso del sistema.
+Consideriamo il sistema linearizzato definito dallo sviluppo al I ordine di Taylor nel punto $x=x_e$:
+$$ \dot{X} = J(x_e) X $$
+dove $J(x_e)$ è la matrice Jacobiana $\left( \frac{\partial \Phi_i}{\partial x_j} \right)$ valutata in $x_e$.
+
+1. Se tutti gli autovalori della matrice dei coefficienti del sistema linearizzato hanno parte reale strettamente negativa $\implies x_e$ è \textbf{asintoticamente stabile}.
+2. Se almeno 1 autovalore della matrice dei coefficienti del sistema linearizzato in $x_e$ ha parte reale positiva $\implies$ il punto di equilibrio $x_e$ è \textbf{instabile}.
+
+\subsection{Esercizio 7}
+Trovare i punti critici dei seguenti sistemi dinamici e studiarne la stabilità (i.e. dei loro linearizzati).
+
+\subsubsection{7.a)}
+\begin{equation}
+\begin{cases}
+\dot{X} = Y \\
+\dot{Y} = -X - Y - (x^2 + y^2)
+\end{cases}
+\end{equation}
+Devo imporre $\dot{X}=0, \dot{Y}=0$:
+$$ \begin{cases} Y=0 \\ -X - Y - (x^2+y^2) = 0 \end{cases} \implies \begin{cases} Y=0 \\ -X - X^2 = 0 \implies -X(1+X)=0 \end{cases} $$
+I punti critici sono $P_1 = (0,0)$ e $P_2 = (-1,0)$.
+
+Calcolo la matrice Jacobiana:
+$$ A(x,y) = \begin{pmatrix} \frac{\partial F_1}{\partial x} & \frac{\partial F_1}{\partial y} \\ \frac{\partial F_2}{\partial x} & \frac{\partial F_2}{\partial y} \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1-2x & -1-2y \end{pmatrix} $$
+
+\textbf{Analisi in $P_1 = (0,0)$:}
+$$ A_{P_1} = \begin{pmatrix} 0 & 1 \\ -1 & -1 \end{pmatrix} $$
+Polinomio caratteristico: $\lambda^2 + \lambda + 1 = 0$.
+Radici: $\lambda_{1,2} = \frac{-1 \pm i\sqrt{3}}{2}$.
+Parte reale $-1/2 < 0 \implies P_1$ è \textbf{asintoticamente stabile} (Fuoco stabile).
+
+\textbf{Analisi in $P_2 = (-1,0)$:}
+$$ A_{P_2} = \begin{pmatrix} 0 & 1 \\ -1-2(-1) & -1 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ 1 & -1 \end{pmatrix} $$
+Polinomio caratteristico: $\lambda^2 + \lambda - 1 = 0$.
+Radici: $\lambda_{1,2} = \frac{-1 \pm \sqrt{1+4}}{2} = \frac{-1 \pm \sqrt{5}}{2}$.
+$\lambda_1 > 0$ e $\lambda_2 < 0$.
+$\implies P_2$ è \textbf{instabile} (Sella).
+
+\subsubsection{7.b)}
+\begin{equation}
+\begin{cases}
+\dot{X} = x^2 + 2y \\
+\dot{Y} = x - y
+\end{cases}
+\end{equation}
+Punti critici:
+$$ \begin{cases} x^2+2y=0 \\ x-y=0 \to x=y \end{cases} \implies x^2+2x=0 \implies x(x+2)=0 $$
+Punti: $P_1 = (0,0)$ e $P_2 = (-2, -2)$.
+
+Matrice Jacobiana:
+$$ A(x,y) = \begin{pmatrix} 2x & 2 \\ 1 & -1 \end{pmatrix} $$
+
+\textbf{Analisi in $P_1 = (0,0)$:}
+$$ A_{P_1} = \begin{pmatrix} 0 & 2 \\ 1 & -1 \end{pmatrix} $$
+Polinomio: $\lambda^2 + \lambda - 2 = 0 \implies (\lambda+2)(\lambda-1)=0$.
+$\lambda_1 = 1 > 0, \lambda_2 = -2 < 0$.
+$\implies P_1$ è \textbf{instabile} (Sella).
+
+\textbf{Analisi in $P_2 = (-2, -2)$:}
+$$ A_{P_2} = \begin{pmatrix} -4 & 2 \\ 1 & -1 \end{pmatrix} $$
+Polinomio: $\lambda^2 + 5\lambda + 2 = 0$.
+Radici: $\lambda_{1,2} = \frac{-5 \pm \sqrt{25-8}}{2} = \frac{-5 \pm \sqrt{17}}{2}$.
+$\sqrt{17} \approx 4.1 \implies$ entrambi gli autovalori sono negativi.
+$\implies P_2$ è \textbf{asintoticamente stabile} (Nodo).
+
+\subsection{Esercizio 8}
+Verificare che l'origine sia un punto di equilibrio per il sistema e discuterne la stabilità al variare di $\alpha \neq +1$.
+\begin{equation}
+\begin{cases}
+\dot{X} = -X + e^{\alpha Y} - 1 = F_1(X,Y) \\
+\dot{Y} = e^{X-Y} - 1 = F_2(X,Y)
+\end{cases}
+\end{equation}
+L'origine $(0,0)$ risulta soluzione poiché $F_1(0,0) = -0 + 1 - 1 = 0$ e $F_2(0,0) = 1 - 1 = 0$.
+
+Costruiamo il linearizzato:
+$$ A = \begin{pmatrix} \frac{\partial F_1}{\partial X} & \frac{\partial F_1}{\partial Y} \\ \frac{\partial F_2}{\partial X} & \frac{\partial F_2}{\partial Y} \end{pmatrix} = \begin{pmatrix} -1 & \alpha e^{\alpha Y} \\ e^{X-Y} & -e^{X-Y} \end{pmatrix} $$
+Valutata in $(0,0)$:
+$$ A_{P_0} = \begin{pmatrix} -1 & \alpha \\ 1 & -1 \end{pmatrix} $$
+Polinomio caratteristico: $( -1-\lambda )^2 - \alpha = 0 \implies (1+\lambda)^2 = \alpha \implies 1+\lambda = \pm \sqrt{\alpha} \implies \lambda = -1 \pm \sqrt{\alpha}$.
+
+Discussione:
+\begin{itemize}
+    \item Se $\alpha < 0 \implies \lambda_{1,2} \in \mathbb{C}$ e $\text{Re}(\lambda) = -1 < 0 \implies$ \textbf{Stabile asintotico} (Fuoco stabile).
+    \item Se $\alpha \in [0, 1[ \implies \sqrt{\alpha} < 1 \implies \lambda_1, \lambda_2 < 0 \implies$ \textbf{Stabile asintotico}.
+    \item Se $\alpha > 1 \implies \sqrt{\alpha} > 1 \implies \lambda_1 = -1+\sqrt{\alpha} > 0 \implies$ \textbf{Instabilità} (Sella).
+\end{itemize}
+
+\newpage
+
+\subsection{Sec IV.4: Stabilità alla Liapunov}
+
+Le funzioni di Lyapunov sono uno strumento cardine per studiare la stabilità dei punti di equilibrio di sistemi dinamici non lineari.
+Assumiamo $\Phi \in C(A)$, $A$ aperto di $\mathbb{R}^N$, $\Phi$ localmente lipschitziana.
+
+\textbf{Def 4.33:} Una funzione $W$ a valori reali si dice \textbf{Funzione di Lyapunov} per il sistema dinamico $\dot{x} = \Phi(x)$ nel punto di equilibrio $x_{eq}$, se valgono i seguenti 3 criteri per una sfera aperta $B \subset \mathbb{R}^N$ di centro $x_{eq}$:
+
+1. $W(x_{eq}) = 0$.
+2. $W(x) > 0, \quad \forall x \in B \setminus \{x_{eq}\}$.
+3. La funzione $\tau \to W(\varphi(t))$ è non crescente, cioè la derivata orbitale:
+$$ \frac{dW}{dt} = \nabla W \cdot \dot{x} = \nabla W \cdot \Phi(x) \le 0 $$
+
+\textbf{Teorema:} Se esiste una funzione di Lyapunov, allora $x_{eq}$ è stabile. Se inoltre la derivata è strettamente negativa ($\dot{W} < 0$ fuori dall'equilibrio), allora è asintoticamente stabile.
+
+\subsection{Esempio: Pendolo con e senza attrito}
+
+L'equazione del moto del pendolo è:
+$$ ml\ddot{Q} + mg\sin Q = 0 \implies \ddot{Q} + \omega^2 \sin Q = 0 \quad (\text{con } \omega^2 = g/l) $$
+Trasformiamo in sistema dinamico ($x_1 = Q, x_2 = \dot{Q}$):
+$$ \begin{cases} \dot{x}_1 = x_2 \\ \dot{x}_2 = -\omega^2 \sin(x_1) \end{cases} $$
+L'origine $(0,0)$ è punto di equilibrio.
+Il linearizzato è $A = \begin{pmatrix} 0 & 1 \\ -\omega^2 & 0 \end{pmatrix}$, autovalori $\pm i\omega$ (Centro stabile ma non asintotico per il linearizzato, caso dubbio per il non lineare).
+
+Uso come funzione di Lyapunov l'\textbf{Energia}:
+$$ W(x) = E(x) = T(x) + U(x) = \frac{1}{2}ml^2 x_2^2 + mgl(1-\cos x_1) $$
+Controlliamo i criteri in una regione $\Omega$ attorno all'origine ($|x_1| < \pi, |x_2| < K$):
+1. $W(0,0) = 0$. Ok.
+2. $W(x) > 0$ per $x \neq 0$ (poiché $1-\cos x > 0$ vicino a 0). Ok.
+3. Derivata orbitale:
+$$ \frac{dW}{dt} = \frac{\partial W}{\partial x_1} \dot{x}_1 + \frac{\partial W}{\partial x_2} \dot{x}_2 = (mgl \sin x_1) x_2 + (ml^2 x_2) (-\omega^2 \sin x_1) $$
+Ricordando $\omega^2 = g/l$:
+$$ = mgl x_2 \sin x_1 - ml^2 x_2 \frac{g}{l} \sin x_1 = mgl x_2 \sin x_1 - mgl x_2 \sin x_1 = 0 $$
+Quindi $\dot{W} \le 0$ è soddisfatta (è $=0$).
+$\implies$ L'equilibrio è \textbf{Stabile}.
+
+\subsection{Ex 4.43: Pendolo Dissipativo}
+$$ \ddot{Q} + b\dot{Q} + \omega^2 \sin Q = 0, \quad b > 0 $$
+Sistema:
+$$ \begin{cases} \dot{x}_1 = x_2 \\ \dot{x}_2 = -\omega^2 \sin x_1 - b x_2 \end{cases} $$
+Linearizzando nell'origine, si trova stabilità asintotica per il teorema 4.29 (autovalori con parte reale negativa grazie a $b>0$).
+
+Se volessi usare Lyapunov? Uso la stessa Energia meccanica $E(x)$.
+$$ W(x) = \frac{1}{2}x_2^2 + \omega^2(1-\cos x_1) $$
+La derivata orbitale diventa:
+$$ \nabla W \cdot \Phi = \omega^2 \sin x_1 \cdot x_2 + x_2 (-\omega^2 \sin x_1 - b x_2) $$
+$$ = \omega^2 x_2 \sin x_1 - \omega^2 x_2 \sin x_1 - b x_2^2 = -b x_2^2 \le 0 $$
+Poiché $\dot{W}$ è negativa (e nulla solo se $x_2=0$, che implica poi il decadimento verso l'equilibrio per il principio di LaSalle), si conferma la \textbf{stabilità asintotica}.

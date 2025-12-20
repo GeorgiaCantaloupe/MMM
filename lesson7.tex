@@ -1,0 +1,272 @@
+\lesson{7}
+
+\subsection{Sec III.2: Sistemi Lineari Omogenei}
+
+Un sistema $N \times N$ di ODE ordinarie (I ordine) si legge:
+\begin{equation}
+    \begin{cases}
+        \dot{x}_1 = a_{11}(t)x_1 + a_{12}(t)x_2 + \dots + a_{1N}(t)x_N \\
+        \dot{x}_2 = a_{21}(t)x_1 + a_{22}(t)x_2 + \dots + a_{2N}(t)x_N \\
+        \vdots \\
+        \dot{x}_N = a_{N1}(t)x_1 + a_{N2}(t)x_2 + \dots + a_{NN}(t)x_N
+    \end{cases} \tag{3.22}
+\end{equation}
+Dove $J$ è l'intervallo di $\mathbb{R}$ come sempre.
+Dove le $a_{ij} \in C^0(J) \subset \mathbb{R}$ e la soluzione $X=(x_1 \dots x_N) \in C^1(J) \subset \mathbb{R}$.
+
+In \textbf{Notazione Matriciale} (3.22) si scrive:
+\begin{equation}
+    \dot{X} = A(t)X \tag{3.23}
+\end{equation}
+ove, per $t \in J$, si ha:
+$$ A(t) = \begin{pmatrix} a_{11}(t) & a_{12}(t) & \dots & a_{1N}(t) \\ a_{21}(t) & a_{22}(t) & \dots & a_{2N}(t) \\ \vdots & \vdots & \ddots & \vdots \\ a_{N1}(t) & a_{N2}(t) & \dots & a_{NN}(t) \end{pmatrix} \quad \text{e} \quad X(t) = \begin{pmatrix} x_1(t) \\ x_2(t) \\ \vdots \\ x_N(t) \end{pmatrix} $$
+
+Chiamiamo per comodità $F(t, X) = A(t)X$.
+Allora $F$ è \textbf{CONTINUO} nel suo Dominio di definizione, lineare in $X$ (ovviamente) e anche localmente Lipschitziano come si vede subito via Cauchy-Schwarz:
+$$ |F(t, x_1) - F(t, x_2)| = |A(t)(x_1 - x_2)| \le |A(t)| |x_1 - x_2| \le L_I |x_1 - x_2| $$
+dove $L_I = \max_{t \in J} \left[ \sum_{ij}^N a_{ij}^2(t) \right]^{1/2}$, questo perché per Schwarz:
+$$ |A(x-y)| = \left[ \sum_{i=1}^N \left| \sum_{j=1}^N a_{ij} (x_j - y_j) \right|^2 \right]^{1/2} \le \dots $$
+Chiamo $S$ lo spazio delle soluzioni di (3.22). $S \subseteq \mathbb{R}^N$ lo spazio dei vettori.
+
+\subsection{Thm 3.17 (Principio di Sovrapposizione)}
+Siano $X_i, i \in (1, \dots, p)$ soluzioni di (3.23). Allora anche una loro Combinazione Lineare $\sum_{i=1}^p c_i X_i$ lo è, $\forall c_i \in \mathbb{R}$.
+
+\begin{proof}
+Ovviamente risulta:
+$$ \frac{d}{dt} \sum_{i=1}^p c_i X_i = \sum_{i}^p c_i \dot{X}_i = \sum_{i}^p c_i A(t)X_i = A(t) \sum_{i}^p c_i X_i \quad \square $$
+\end{proof}
+
+$\rightarrow$ Lo spazio vettoriale $S$ delle soluzioni di 3.23 deve avere 1 base la cui cardinalità coincide con la dimensione dello spazio stesso: Va detto dopo la proof del lemma 3.18.
+
+\textbf{N.B.:} $P$ elementi $X_1 \dots X_p$ di $S$ sono linearmente indipendenti se e solo se da $c_1 X_1 + \dots + c_p X_p = 0$ segue $c_i = 0 \, \forall i$.
+Dobbiamo quindi trovare 1 base in $S$ urgentemente. Useremo il seguente Lemma.
+
+\subsection{Lemma 3.18 (Collega $S$ a $\mathbb{R}^N$)}
+Siano $X_i, i \in (1, \dots, p)$ soluzioni di (3.23). Allora le $X_i$ sono indipendenti in $S$ se e solo se i loro valori $X_i(t_0)$ sono linearmente indipendenti in $\mathbb{R}^N$, fissato $t_0 \in J$ qualunque.
+
+\begin{proof}
+Dimostriamo il contronominale, cioè che le $X_i$ SONO Lin. Dip. in $S$ se e solo se i vettori $X_i(t_0)$ SONO Lin. Dip. in $\mathbb{R}^N$. Lo facciamo in due parti A e B.
+
+\textbf{A)} Assumiamo le $X_i$ Lin. Dip. $\implies \exists P$ scalari non tutti nulli tali che $c_1 X_1(t) + \dots + c_p X_p(t) = 0 \, \forall t \in J$. Calcolo in $t=t_0$ questa uguaglianza e restituisce vettori Lin. Dip. in $\mathbb{R}^N$.
+
+\textbf{B)} Viceversa, supponiamo che i vettori $X_i(t_0)$ sono LIN. DIP. in $\mathbb{R}^N$.
+$\implies \exists P$ scalari $c_i$, non tutti nulli, tali che $c_1 X_1(t_0) + \dots + c_p X_p(t_0) = 0$.
+Definiamo per questa scelta di scalari la funzione:
+$$ \bar{X}(t) = \sum_{i=1}^p c_i X_i(t) \quad t \in J $$
+Allora $\bar{X}$ è sol. di (3.23) per il Thm 3.17 ed assume il dato di Cauchy nullo in $t_0$. QUINDI per il teorema di unicità della soluzione, questa deve essere nulla $\forall t \in J$. Però visto che i $c_i$ non sono tutti nulli, questo implica che le $X_i$ sono Lin. Dip. in $S$. QED.
+\end{proof}
+
+\subsection{Thm 3.21 La dimensione di S è N}
+Sia $\{ v_i \, | \, i \in (1 \dots N) \}$ una base di $\mathbb{R}^N$ (cioè gli $N$ vettori $v_i$ sono Lin. Indip.). Allora le $N$ sol. del Problemi di Cauchy:
+$$
+\begin{cases} \dot{x}_1 = A(t)x_1 \\ x_1(t_0) = v_1 \end{cases}, \dots, \begin{cases} \dot{x}_N = A(t)x_N \\ x_N(t_0) = v_N \end{cases}
+$$
+Costituiscono 1 base in $S$, lo spazio delle soluzioni.
+
+\textbf{Corollario 3.22:} La dimensione di $S$ è $N$.
+
+\textbf{Integrale Generale:} Tutte e sole le sol. di (3.23) si possono scrivere come:
+\begin{equation}
+    X(t) = \sum_{i=1}^N c_i X_i(t), \quad t \in J \tag{3.41}
+\end{equation}
+ove le $X_i$ sono quindi una base di $S$ e $c_i \in \mathbb{R}$.
+
+\begin{proof}[Dimostrazione Thm 3.21]
+A) Per il lemma 3.18 le $X_i$ sono Lin. Indip.
+B) Per il corollario 3.19 la dimensione di $S$ non supera $N$, quindi ho trovato tutte le autofunzioni di base.
+\end{proof}
+
+\subsection*{Ex. 3.23: Il Sistema Dinamico del Moto Armonico}
+Intanto rivediamo l'ODE e la sua soluzione:
+$$ \ddot{x} + x = 0 \rightarrow x(t) = c_1 \cos(t) + c_2 \sin(t) $$
+Scriviamo il sys. dyn.:
+$$
+\begin{cases}
+    \dot{x}_1 = -x_2 \\
+    \dot{x}_2 = x_1
+\end{cases} \implies \text{infatti } \dot{x}_2 = \ddot{x}_1 \text{ e } \dot{x}_2 = x_1 \implies x_1 = -\ddot{x}_1 \rightarrow \ddot{x}_1 + x_1 = 0 \text{ ok}
+$$
+$$ \dot{X} = AX \quad \text{con } A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \rightarrow \text{Matrice ANTISIMMETRICA, Autovalori } \in \mathbb{C} \to \text{Oscilla!} $$
+La soluzione si scrive:
+$$
+\begin{cases}
+    x_1 = a_1 \cos(t) + a_2 \sin(t) \\
+    x_2 = a_1 \sin(t) - a_2 \cos(t)
+\end{cases} \quad \text{Nota che } x_2 = -\dot{x}_1 \text{ ok.}
+$$
+Ora questo posso riscrivertelo come segue (ponendo $a_1 = c_1, -a_2 = c_2$):
+$$ X_c = \begin{pmatrix} c_1 \\ c_2 \end{pmatrix} \cos(t) + \begin{pmatrix} -c_2 \\ c_1 \end{pmatrix} \sin(t) $$
+Oppure:
+$$ X_F = c_1 \begin{pmatrix} \cos(t) \\ \sin(t) \end{pmatrix} + c_2 \begin{pmatrix} -\sin(t) \\ \cos(t) \end{pmatrix} $$
+I vettori sono le \textbf{autofunzioni}:
+\begin{equation}
+    X_1 = \begin{pmatrix} \cos(t) \\ \sin(t) \end{pmatrix}, \quad X_2 = \begin{pmatrix} -\sin(t) \\ \cos(t) \end{pmatrix} \tag{3.45}
+\end{equation}
+
+\textbf{Prop:} Le due (3.45) risolvono i Due problemi di Cauchy:
+$$
+\begin{cases} \dot{X}_1 = AX_1 \\ X_1(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \end{cases}, \quad
+\begin{cases} \dot{X}_2 = AX_2 \\ X_2(0) = \begin{pmatrix} 0 \\ 1 \end{pmatrix} \end{cases}
+$$
+rispecchiando il Teorema 3.21.
+
+Verifichiamo il primo PdC dalle (3.45):
+$$ \dot{X}_1 = \begin{pmatrix} -\sin t \\ \cos t \end{pmatrix} \stackrel{?}{=} A X_1 = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} \cos t \\ \sin t \end{pmatrix} = \begin{pmatrix} -\sin t \\ \cos t \end{pmatrix} \text{ ok!} $$
+Verifichiamo il secondo PdC dalle (3.45):
+$$ \dot{X}_2 = \begin{pmatrix} -\cos t \\ -\sin t \end{pmatrix} \stackrel{?}{=} A X_2 = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} -\sin t \\ \cos t \end{pmatrix} = \begin{pmatrix} -\cos t \\ -\sin t \end{pmatrix} \text{ ok!} $$
+Infine, ricordandoci che $X_1(t)$ e $X_2(t)$ sono vettori, li calcolo a $t=0$:
+$$ X_1(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, \quad X_2(0) = \begin{pmatrix} 0 \\ 1 \end{pmatrix} \rightarrow \text{i VERSORI DI BASE, ok!} $$
+
+\subsection{L'oscillatore armonico come sistema dinamico (Approccio agli Autovalori)}
+$A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix} \rightarrow |A - \lambda I| = \left| \begin{pmatrix} -\lambda & -1 \\ 1 & -\lambda \end{pmatrix} \right| = 0 \rightarrow \lambda^2 + 1 = 0 \rightarrow \lambda_{1,2} = \pm i$.
+Soluzione in seni e coseni.
+$$ X(t) = c_1 e^{it} U_1 + c_2 e^{-it} U_2 $$
+Cerchiamo l'autovettore perché i $\lambda$ sono complessi coniugati.
+$$ \begin{pmatrix} -i & -1 \\ 1 & -i \end{pmatrix} \begin{pmatrix} V_x \\ V_y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \rightarrow -iV_x = V_y $$
+Scelgo $V_x = 1 \implies V_y = -i$. Quindi $Q_{Re} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$, $Q_{Im} = \begin{pmatrix} 0 \\ -1 \end{pmatrix}$.
+(Oppure scelgo $V_y = 1 \implies V_x = i$. $Q_{Re} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$, $Q_{Im} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$).
+
+Usando $V = \begin{pmatrix} 1 \\ -i \end{pmatrix}$:
+$X_1(t) = \begin{pmatrix} 1 \\ 0 \end{pmatrix} \cos t - \begin{pmatrix} 0 \\ -1 \end{pmatrix} \sin t = \begin{pmatrix} \cos t \\ \sin t \end{pmatrix}$.
+$X_2(t) = \begin{pmatrix} 0 \\ -1 \end{pmatrix} \cos t + \begin{pmatrix} 1 \\ 0 \end{pmatrix} \sin t = \begin{pmatrix} \sin t \\ -\cos t \end{pmatrix}$.
+$$ X(t) = c_1 X_1 + c_2 X_2 = c_1 \begin{pmatrix} \cos t \\ \sin t \end{pmatrix} + c_2 \begin{pmatrix} \sin t \\ -\cos t \end{pmatrix} $$
+(Verifica $x_2 = -\dot{x}_1$? Si, ok).
+
+\newpage
+
+\subsection{Esercizi}
+
+\subsection{Esercizio 1: Risolvere il sistema e determinare le soluzioni limitate su $[0, +\infty)$}
+
+$$
+\begin{cases}
+    \dot{X} = 3X - 2Y \\
+    \dot{Y} = 2X - 2Y
+\end{cases}
+$$
+Non è 1 eq. diff. del II ordine (non vi devo aspettare le derivate successive).
+
+La matrice dei coefficienti del sistema lineare è:
+$$ A = \begin{pmatrix} 3 & -2 \\ 2 & -2 \end{pmatrix} \rightarrow \det(A - \lambda I) = 0 \implies \begin{vmatrix} 3-\lambda & -2 \\ 2 & -2-\lambda \end{vmatrix} = 0 $$
+$$ \rightarrow (3-\lambda)(-2-\lambda) + 4 = \lambda^2 - \lambda - 6 + 4 = \lambda^2 - \lambda - 2 = 0 \rightarrow \lambda_{1,2} = -1, +2 $$
+
+Allora l'integrale generale è:
+$$ \begin{pmatrix} X(t) \\ Y(t) \end{pmatrix} = c_1 e^{2t} U + c_2 e^{-t} V $$
+Con $U$ e $V$ autovettori relativi a $\lambda_1 = +2$ e $\lambda_2 = -1$ rispettivamente. CALCOLIAMOLI.
+
+Per $\lambda = 2$: Risolvo il sys associato $A - 2I = 0$:
+$$ \begin{pmatrix} 1 & -2 \\ 2 & -4 \end{pmatrix} \begin{pmatrix} X \\ Y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \rightarrow X - 2Y = 0 \rightarrow U = \begin{pmatrix} 2 \\ 1 \end{pmatrix} $$
+
+Per $\lambda = -1$: Risolvo il sys associato $A + I = 0$:
+$$ \begin{pmatrix} 4 & -2 \\ 2 & -1 \end{pmatrix} \begin{pmatrix} X \\ Y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \rightarrow 4X - 2Y = 0 \rightarrow 2X = Y \rightarrow V = \begin{pmatrix} 1 \\ 2 \end{pmatrix} $$
+(Nota: $U=kV$, sono linearmente indipendenti).
+
+Da cui l'INTEGRALE GENERALE è:
+$$ \begin{pmatrix} X(t) \\ Y(t) \end{pmatrix} = c_1 e^{2t} \begin{pmatrix} 2 \\ 1 \end{pmatrix} + c_2 e^{-t} \begin{pmatrix} 1 \\ 2 \end{pmatrix} $$
+Cioè:
+$$
+\begin{cases}
+    X(t) = 2c_1 e^{2t} + c_2 e^{-t} \\
+    Y(t) = c_1 e^{2t} + 2c_2 e^{-t}
+\end{cases}
+$$
+Però sulla semiretta positiva, la componente in $e^{2t}$ esplode, quindi le sol. che rimangono limitate in $t \in \mathbb{R}^+$ sono solo quelle con $c_1 = 0$.
+Allora la soluzione è:
+$$ X(t) = c_2 e^{-t}, \quad Y(t) = 2c_2 e^{-t} $$
+Verifichiamo che la sol. è giusta per sostituzione.
+$X = c_2 e^{-t} \rightarrow \dot{X} = -c_2 e^{-t}$
+$Y = 2c_2 e^{-t} \rightarrow \dot{Y} = -2c_2 e^{-t}$
+Eq 1: $3X - 2Y = 3c_2 e^{-t} - 4c_2 e^{-t} = -c_2 e^{-t} = \dot{X}$. OK.
+Eq 2: $2X - 2Y = 2c_2 e^{-t} - 4c_2 e^{-t} = -2c_2 e^{-t} = \dot{Y}$. OK.
+
+\subsection{Esercizio 2: Si dia l'integrale generale (Caso Degenere)}
+$$
+\begin{cases}
+    \dot{X}_1 = X_1 + 2X_2 \\
+    \dot{X}_2 = -2X_1 - 4X_2
+\end{cases}
+$$
+(RANGO 1, mi aspetto $\lambda=0$. Che non vuol dire autovettori siano Lin. Dip. (No way, sono sempre Lin. Indip.))
+
+La matrice dei coefficienti è $A = \begin{pmatrix} 1 & 2 \\ -2 & -4 \end{pmatrix}$ ed ha polinomio caratteristico:
+$$ \det(A - \lambda I) = 0 = (1-\lambda)(-4-\lambda) + 4 = \lambda^2 + 3\lambda = \lambda(\lambda + 3) = 0 $$
+Autovalori: $\lambda_1 = 0, \lambda_2 = -3$.
+(Se 1 matrice ha autovalori distinti $\rightarrow$ autovettori sono sempre LIN INDIP).
+
+L'integrale generale ha quindi la forma:
+$$ \begin{pmatrix} X_1(t) \\ X_2(t) \end{pmatrix} = c_1 e^{0t} V + c_2 e^{-3t} U = c_1 V + c_2 e^{-3t} U $$
+
+Calcolo gli autovettori:
+Per $\lambda = 0$:
+$$ \begin{pmatrix} 1 & 2 \\ -2 & -4 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \rightarrow \text{corrisponde all'unica eq. } X_1 + 2X_2 = 0 $$
+Quindi una scelta possibile è $V = \begin{pmatrix} -2 \\ 1 \end{pmatrix}$.
+
+Per $\lambda = -3$:
+$$ \begin{pmatrix} 4 & 2 \\ -2 & -1 \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} $$
+che corrisponde all'unica eq. $-2X_1 - X_2 = 0$ (oppure $4X_1+2X_2=0$ sempre).
+Quindi una scelta possibile è $U = \begin{pmatrix} 1 \\ -2 \end{pmatrix}$.
+
+Quindi:
+$$ \begin{pmatrix} X_1(t) \\ X_2(t) \end{pmatrix} = c_1 \begin{pmatrix} -2 \\ 1 \end{pmatrix} + c_2 \begin{pmatrix} 1 \\ -2 \end{pmatrix} e^{-3t} = \begin{cases} -2c_1 + c_2 \exp(-3t) \\ c_1 - 2c_2 \exp(-3t) \end{cases} $$
+
+\subsection{Esercizio 3: Si dia l'integrale generale di}
+$$
+\begin{cases}
+    \dot{X}_1 = X_1 + 2X_2 \\
+    \dot{X}_2 = -2X_1 - X_2
+\end{cases}
+$$
+$$ A = \begin{pmatrix} 1 & 2 \\ -2 & -1 \end{pmatrix} \rightarrow |A - \lambda I| = 0 \rightarrow (1-\lambda)(-1-\lambda) + 4 = 0 \rightarrow \lambda^2 + 3 = 0 \implies \lambda_{1,2} = \pm i\sqrt{3} $$
+Autovalori complessi coniugati $\rightarrow$ l'I.G. è della forma:
+$$ \begin{pmatrix} X_1(t) \\ X_2(t) \end{pmatrix} = c_1 \left[ \cos(\sqrt{3}t) Q_1 - \sin(\sqrt{3}t) Q_2 \right] + c_2 \left[ \sin(\sqrt{3}t) Q_1 + \cos(\sqrt{3}t) Q_2 \right] $$
+Dove $Q_1$ e $Q_2$ sono parte reale ($Q_1$) ed immaginaria ($Q_2$) dell'autovettore prendendo $\lambda = +i\sqrt{3}$ e risolvo per l'autovettore:
+$$ [A - i\sqrt{3}I] = \begin{pmatrix} 1-i\sqrt{3} & 2 \\ -2 & -1-i\sqrt{3} \end{pmatrix} \begin{pmatrix} V_x \\ V_y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} $$
+che corrisponde all'equazione $(1-i\sqrt{3})V_x + 2V_y = 0$.
+$\rightarrow$ se $V_x = 2 \implies V_y = -1 + i\sqrt{3}$.
+$$ \rightarrow V = \begin{pmatrix} 2 \\ -1 + i\sqrt{3} \end{pmatrix} = \underbrace{\begin{pmatrix} 2 \\ -1 \end{pmatrix}}_{Q_1} + i \underbrace{\begin{pmatrix} 0 \\ \sqrt{3} \end{pmatrix}}_{Q_2} $$
+Allora $Q_1 = \begin{pmatrix} 2 \\ -1 \end{pmatrix}$, $Q_2 = \begin{pmatrix} 0 \\ \sqrt{3} \end{pmatrix}$. Scriviamo l'I.G.:
+$$ \begin{pmatrix} X_1 \\ X_2 \end{pmatrix} = c_1 \left[ \cos(\sqrt{3}t) \begin{pmatrix} 2 \\ -1 \end{pmatrix} - \sin(\sqrt{3}t) \begin{pmatrix} 0 \\ \sqrt{3} \end{pmatrix} \right] + c_2 \left[ \sin(\sqrt{3}t) \begin{pmatrix} 2 \\ -1 \end{pmatrix} + \cos(\sqrt{3}t) \begin{pmatrix} 0 \\ \sqrt{3} \end{pmatrix} \right] $$
+Cioè:
+$$ X_1 = 2c_1 \cos(\sqrt{3}t) + 2c_2 \sin(\sqrt{3}t) $$
+$$ X_2 = -c_1 \cos(\sqrt{3}t) - c_1 \sqrt{3} \sin(\sqrt{3}t) - c_2 \sin(\sqrt{3}t) + c_2 \sqrt{3} \cos(\sqrt{3}t) $$
+Verifica: è vero che eq. $\dot{X}_1 = X_1 + 2X_2$? Check.
+$\dot{X}_1 = -2\sqrt{3}c_1 \sin(\sqrt{3}t) + 2\sqrt{3}c_2 \cos(\sqrt{3}t)$.
+Ed $X_1 + 2X_2 = \dots$ fa conti (Cos terms cancel partially/combine).
+$\cos(\sqrt{3}t)[2c_1 - 2c_1 - 2c_2\sqrt{3} \dots]$ OK.
+
+\subsection{Esercizio 4: Risolvere il seguente sistema e determinare le soluzioni limitate su $(-\infty, 0]$}
+$$
+\begin{cases}
+    \dot{X} = 2X + Y \\
+    \dot{Y} = -X + 2Y
+\end{cases} \quad (\text{oscillatore armonico con termini espansivi di simbolo uguale})
+$$
+L'equazione caratteristica di $A = \begin{pmatrix} 2 & 1 \\ -1 & 2 \end{pmatrix}$ si legge:
+$$ \det \begin{vmatrix} 2-\lambda & 1 \\ -1 & 2-\lambda \end{vmatrix} = (2-\lambda)^2 + 1 = 0 \rightarrow (2-\lambda)^2 = -1 \implies 2-\lambda = \pm i \implies \lambda_{1,2} = 2 \pm i $$
+L'integrale generale è quindi della forma:
+$$ \begin{pmatrix} X(t) \\ Y(t) \end{pmatrix} = c_1 e^{2t} \left[ \cos(t) U - \sin(t) V \right] + c_2 e^{2t} \left[ \sin(t) U + \cos(t) V \right] $$
+Dove $U + iV$ è l'autovettore relativo a $\lambda_1 = 2+i$. Troviamolo.
+Risolvo $A - (2+i)I = 0$ cioè:
+$$ \begin{pmatrix} -i & 1 \\ -1 & -i \end{pmatrix} \begin{pmatrix} X \\ Y \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix} \rightarrow -iX + Y = 0 \implies \text{da cui ponendo } X=1 \text{ ho } Y=i. $$
+L'autovettore è $\begin{pmatrix} 1 \\ i \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \end{pmatrix} + i \begin{pmatrix} 0 \\ 1 \end{pmatrix} \implies U = \begin{pmatrix} 1 \\ 0 \end{pmatrix}, V = \begin{pmatrix} 0 \\ 1 \end{pmatrix}$.
+
+Ottengo quindi l'INTEGRALE GENERALE:
+$$ \begin{pmatrix} X(t) \\ Y(t) \end{pmatrix} = c_1 e^{2t} \left[ \cos(t) \begin{pmatrix} 1 \\ 0 \end{pmatrix} - \sin(t) \begin{pmatrix} 0 \\ 1 \end{pmatrix} \right] + c_2 e^{2t} \left[ \sin(t) \begin{pmatrix} 1 \\ 0 \end{pmatrix} + \cos(t) \begin{pmatrix} 0 \\ 1 \end{pmatrix} \right] $$
+Cioè:
+$$ X(t) = c_1 e^{2t} \cos(t) + c_2 e^{2t} \sin(t) = e^{2t} (c_1 \cos t + c_2 \sin t) $$
+$$ Y(t) = -c_1 e^{2t} \sin(t) + c_2 e^{2t} \cos(t) = e^{2t} (-c_1 \sin t + c_2 \cos t) $$
+
+Ora noto che la funzione $f(t) = e^{2t}$ è limitata per $t \in (-\infty, 0]$ (tende a 0 a $-\infty$ e fa 1 a 0).
+E lo stesso per $\sin(t)$ e $\cos(t)$.
+Quindi questo qui su, l'integrale generale, è anche la Soluzione generale da cerchiare.
+$$
+\boxed{
+\begin{cases}
+    X(t) = e^{2t} (c_1 \cos(t) + c_2 \sin(t)) \\
+    Y(t) = e^{2t} (-c_1 \sin(t) + c_2 \cos(t))
+\end{cases}
+}
+$$
+Torna? check che $\dot{X} = 2X+Y$.
+$\dot{X} = 2e^{2t}(c_1 \cos t + c_2 \sin t) + e^{2t}(-c_1 \sin t + c_2 \cos t) = 2X + Y$. OK.
+$\dot{Y} = 2e^{2t}(-c_1 \sin t + c_2 \cos t) + e^{2t}(-c_1 \cos t - c_2 \sin t) = 2Y - X$. OK.
